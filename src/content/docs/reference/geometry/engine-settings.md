@@ -151,7 +151,8 @@ fine = sphere(10)          # coarse is still drawn as it was made
 still being written. Today it builds:
 
 - cubes, cylinders, cones, spheres and polyhedra, exact (a cylinder's side is two half-faces of
-  one cylindrical surface, a sphere two hemispheres);
+  one cylindrical surface, a sphere two hemispheres); a polyhedron whose triangles pass through
+  each other is refused, where the mesh engine keeps it;
 - the sketches `square`, `circle` (exact), `polygon` and `text` (its glyphs' outlines filled by
   the even-odd rule, as the mesh engine fills them), `square(round_r:)`, `polygon(round_r:)` and
   `polygon(chamfer:)` with their corner arcs exact, and a Path's `close` with its lines and arcs
@@ -170,10 +171,16 @@ still being written. Today it builds:
   with a void) and sweeps along one line or one arc (`sweep`; a path of several segments joins
   its pieces with a boolean); a sketch that passes through one point twice (a hole touching its
   outline) sweeps a solid touching itself, which is refused by design as the booleans refuse
-  it, where the mesh engine keeps it;
+  it, where the mesh engine keeps it; an extrusion no taller than twice the tolerance is refused;
+- any solid it makes (a sweep, a hull, a polyhedron, a scaled part) with two faces lying on each
+  other within the tolerance (a hull or polyhedron flatter than twice the tolerance somewhere, a
+  sketch strip that narrow swept) is refused, as a boolean's result is;
 - every move, turn, uniform scale and mirror (`translate`, `rotate`, `scale`, `mirror`,
   `transform`; a non-uniform scale of a curved part is refused, as its surfaces have no exact
-  form);
+  form); a uniform scale scales the part's tolerance with it, as OpenCASCADE does, so what was
+  within the tolerance stays within it (a boolean of parts at two tolerances works to the larger
+  one); a non-uniform scale that squeezes two faces of a part, or two edges of a sketch, closer
+  than the tolerance allows is refused;
 - the convex hulls of flat-faced solids (`hull`, `batch_hull`);
 - the exact `volume`, `surface_area`, `genus` and `bbox` of all of them (so `align`, `center`
   and `resize` too), and a sketch's `area` and `bbox`;
@@ -184,7 +191,10 @@ still being written. Today it builds:
 - meshes of all of them (STL, glTF, 3MF and OBJ export, `center_of_mass` and the viewer): every
   circle cut on the grid the resolution gives its radius, as the mesh engine cuts it, a free-form
   curve where its certified chords say, curved faces gridded between their edges, every mesh closed,
-  built once per part and kept; the live preview of a very large part (a fine resolution on a big
+  built once per part and kept; a part with a face the engine can't mesh at the resolution (its
+  outline crossing itself where no finer chords help) is refused for an export, `center_of_mass` and
+  a triangle count, the error naming the face, while the preview draws the face roughly filled and
+  warns of the part; the live preview of a very large part (a fine resolution on a big
   sphere, say) is drawn within a preview budget at once, coarser than the part's own mesh, which an
   export always builds;
 - materials (`material`), kept on every face and carried into glTF, 3MF and OBJ exports;
