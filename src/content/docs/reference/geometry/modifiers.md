@@ -166,6 +166,13 @@ cut is the solid just above it, on both engines: `cube(10).slice(0)` is the 10 Ã
 section is a circle, not a polygon); where a section would be an ellipse or another conic (a
 tilted cylinder or cone) or crosses a free-form surface, it raises an error that says so.
 
+With the B-Rep engine, a height within the tolerance of a flat face or a ridge counts as that
+face's height, so the cut is the solid just above it there too. A face that crosses the cutting
+plane while lying almost parallel to it (within the engine's angle tolerance, about 0.8Â°) has no
+clear line where it crosses, so that slice is refused with an error naming the face: slice at a
+height clear of that face. Next to a face a boolean moved onto its neighbour's plane, `slice` and
+`contains?` can disagree within that face's own offset, a few hundred-thousandths of a mm.
+
 **Returns:** `Sketch`.
 
 ```kupcad

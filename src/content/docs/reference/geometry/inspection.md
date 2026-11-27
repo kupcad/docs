@@ -247,8 +247,10 @@ Where the segment from `origin` to `end` (each `[x, y, z]`) meets the solid's su
 | `"crossing"` | `1` where the ray goes into the solid, `-1` where it comes out. |
 
 A ray that only grazes an edge or a corner meets it as a `1` and a `-1` at the same distance,
-which cancel. To measure how much material lies along a ray, sum by crossings rather than count
-hits.
+which cancel. With the B-Rep engine, a ray passing within the tolerance of an edge meets the
+surface there: a single crossing where it goes through, a cancelling pair where it only grazes.
+So it never slips through the seam where a boolean joined two faces. To measure how much
+material lies along a ray, sum by crossings rather than count hits.
 
 **Returns:** Array of Maps.
 

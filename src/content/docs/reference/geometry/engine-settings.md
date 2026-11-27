@@ -187,7 +187,9 @@ still being written. Today it builds:
 - a solid's `contains?`, `ray_cast` and `min_gap`, on its exact geometry: a cylinder's gap is its
   circle's, not its polygon's (the mesh engine's differs from it by up to a chord's sagitta), and a
   ray grazing an edge or a corner, or tangent to a curved face, is an entry and an exit at the same
-  distance, as the mesh engine reports a grazed corner;
+  distance, as the mesh engine reports a grazed corner, and a ray passing within the tolerance of
+  an edge meets the surface there, so it never slips through the seam where a boolean joined two
+  faces;
 - meshes of all of them (STL, glTF, 3MF and OBJ export, `center_of_mass` and the viewer): every
   circle cut on the grid the resolution gives its radius, as the mesh engine cuts it, a free-form
   curve where its certified chords say, curved faces gridded between their edges, every mesh closed,
@@ -209,16 +211,24 @@ still being written. Today it builds:
   exactly half that apart (0.00001: whether they are one plane or one point), which it can
   neither take as touching nor as apart: move one by a hair either way; so is a result with a face
   narrower than 0.00001 (a cut a hair past the tolerance from an edge, the edge's side kept,
-  leaves its ends that thin), a face no part of the engine's may have: move the cut further;
+  leaves its ends that thin), a face no part of the engine's may have: move the cut further; so
+  are two faces almost parallel (within the angle tolerance, about 0.8°) that cross each other
+  where they meet at an edge, and a cut that leaves a corner of one face nearer another part of
+  that face's outline than the tolerance. Each of these is decided alike whichever operand comes
+  first, and when the parts are moved, turned or mirrored. The one exception is far from the
+  origin (millions of mm), where "exactly" covers the coordinates' coarser rounding, so parts a
+  hair from one of these limits can be refused there where they work near the origin;
 - `trim_by_plane` and `split_by_plane` of solids with flat faces, the part on the side the normal
   points to, as the mesh engine cuts them;
 - `decompose`: each solid with the voids inside it (the mesh engine gives a void back as a part of
   its own, inside out);
 - empty shapes (`union([])`, an intersection of parts apart);
 - the `slice` of all of them, its lines and arcs exact (a cylinder's section is a circle), the
-  solid just above the plane as the mesh engine cuts it (a cube sliced at its top is empty); a
-  section that would be an ellipse or another conic (a tilted cylinder or cone) or that crosses
-  a free-form surface is an error that says so;
+  solid just above the plane as the mesh engine cuts it (a cube sliced at its top is empty, and
+  so is one sliced within the tolerance of it); a section that would be an ellipse or another
+  conic (a tilted cylinder or cone) or that crosses a free-form surface is an error that says so,
+  and so is a face crossing the plane almost parallel to it (within about 0.8°), which has no
+  clear line there (see [`slice`](/reference/geometry/modifiers/#slice));
 - STEP files of them, every surface kind as its own STEP entity.
 
 Everything else is a `NotImplementedError` that names what is missing and suggests
