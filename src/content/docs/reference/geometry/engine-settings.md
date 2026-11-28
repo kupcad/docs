@@ -213,8 +213,10 @@ still being written. Today it builds:
   narrower than 0.00001 (a cut a hair past the tolerance from an edge, the edge's side kept,
   leaves its ends that thin), a face no part of the engine's may have: move the cut further; so
   are two faces almost parallel (within the angle tolerance, about 0.8°) that cross each other
-  where they meet at an edge, and a cut that leaves a corner of one face nearer another part of
-  that face's outline than the tolerance. Each of these is decided alike whichever operand comes
+  where they meet at an edge, a cut that leaves a corner of one face nearer another part of
+  that face's outline than the tolerance, and a corner of one part between once and twice the
+  tolerance off another part's face just beside where they cut each other (too near to be apart,
+  too far to lie on it). Each of these is decided alike whichever operand comes
   first, and when the parts are moved, turned or mirrored. The one exception is far from the
   origin (millions of mm), where "exactly" covers the coordinates' coarser rounding, so parts a
   hair from one of these limits can be refused there where they work near the origin;
