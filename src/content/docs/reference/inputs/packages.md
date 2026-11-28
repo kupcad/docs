@@ -1,13 +1,13 @@
 ---
 title: Packages
-description: Depend on KupCAD libraries from git hosts or archives, with kupcad.json, kupcad.lock and kupcad pkg.
+description: Depend on KupCAD libraries from git hosts or archives, with kupcad.pkg.json, kupcad.pkg.lock and kupcad pkg.
 sidebar:
   order: 6
 ---
 
 A package is a folder of KupCAD files, usually a git repository, that a project imports by an
-alias. A project lists its dependencies in `kupcad.json`; `kupcad pkg install` downloads them,
-pins each in `kupcad.lock`, and links them into the project's `.kupcad/pkg/`.
+alias. A project lists its dependencies in `kupcad.pkg.json`; `kupcad pkg install` downloads them,
+pins each in `kupcad.pkg.lock`, and links them into the project's `.kupcad/pkg/`.
 
 ```sh
 kupcad pkg init
@@ -21,7 +21,7 @@ import { LENGTHS } from "hardware/screws.kup"  # another of its files
 bolt(LENGTHS[0])
 ```
 
-## kupcad.json
+## kupcad.pkg.json
 
 ```json
 {
@@ -53,7 +53,7 @@ An import path that doesn't start with `./` or `../` names a package by its alia
 - `import { Screw } from "hardware/screws.kup"` runs another of its files;
 - `import data from "hardware/screws.json"` reads one of its data files.
 
-A package's files are those of its repository. A package's own `kupcad.json` dependencies are
+A package's files are those of its repository. A package's own `kupcad.pkg.json` dependencies are
 installed with it, but a downloaded package may only depend on packages from public git hosts,
 not on a `file:` path, an archive URL or a self-hosted server. A package imports its own
 dependencies by their aliases the same way: they are linked in the package's folder
@@ -68,7 +68,7 @@ packages from there, never from the project's. See
 | A public git host | `<host>/<user>/<repo>[@ref]` on `github.com`, `gitlab.com`, `codeberg.org` or `gitea.com` |
 | A self-hosted GitLab | `gitlab:<host>/<user>/<repo>[@ref]` |
 | A self-hosted Gitea | `gitea:<host>/<user>/<repo>[@ref]` |
-| An archive on disk | `file:<path>`, a `.tar.gz` file in the project's folder (the one `kupcad.json` is in), by a path relative to it |
+| An archive on disk | `file:<path>`, a `.tar.gz` file in the project's folder (the one `kupcad.pkg.json` is in), by a path relative to it |
 | An archive on the web | an `https://` URL of a `.tar.gz` file; `http://` only from a local or intranet host |
 
 An unknown host without a `gitlab:` or `gitea:` prefix is an error, since its API can't be told
@@ -99,12 +99,12 @@ tar czf part.tar.gz -C part .
 | `@=1.2.3` | Exactly that version's tag. |
 
 Version tags are `v1.4.2` or `1.4.2`. Tags that aren't versions, pre-releases included, are
-skipped, and the newest thousand or so tags are searched. `kupcad.lock` keeps the commit a range
-resolved to until the range in `kupcad.json` changes.
+skipped, and the newest thousand or so tags are searched. `kupcad.pkg.lock` keeps the commit a range
+resolved to until the range in `kupcad.pkg.json` changes.
 
-## kupcad.lock
+## kupcad.pkg.lock
 
-`kupcad pkg install` writes `kupcad.lock` beside `kupcad.json`. It pins each dependency to a
+`kupcad pkg install` writes `kupcad.pkg.lock` beside `kupcad.pkg.json`. It pins each dependency to a
 commit (or, for an archive, a content hash) and an `integrity` hash of the package's files:
 
 ```json
@@ -125,10 +125,10 @@ commit (or, for an archive, a content hash) and an `integrity` hash of the packa
 - Every install verifies both cached and downloaded packages against the integrity hash, and
   fails on a mismatch. An entry without an integrity hash is refused.
 - The lockfile format is `1.0.0`. Any `1.x` file is read and saved back as `1.0.0`; another major
-  version, or none, is refused: upgrade kupcad or delete `kupcad.lock`.
+  version, or none, is refused: upgrade kupcad or delete `kupcad.pkg.lock`.
 - The file isn't written when resolving, verifying or linking fails.
 
-Commit `kupcad.lock` with the project, so every checkout installs the same files.
+Commit `kupcad.pkg.lock` with the project, so every checkout installs the same files.
 
 ## The store
 
@@ -152,9 +152,9 @@ kupcad pkg doctor
 
 | Command | Does |
 |---|---|
-| `init` | Writes a new `kupcad.json` in the current directory. Where one exists, it changes nothing and fails. |
-| `add <alias>=<source>` | Installs the dependency and links it, then adds it to `kupcad.json`. A failed `add` leaves the project as it was. |
-| `install` | Installs every dependency of `kupcad.json`, as pinned by `kupcad.lock`, and links them into `.kupcad/pkg/`. Re-resolves only refs that aren't locked or that `kupcad.json` changed. Makes the links match: a dependency taken out of `kupcad.json` is unlinked, and an upgrade's old commit is removed from `.kupcad/pkg/.store`, so `prune` can free its files. |
+| `init` | Writes a new `kupcad.pkg.json` in the current directory. Where one exists, it changes nothing and fails. |
+| `add <alias>=<source>` | Installs the dependency and links it, then adds it to `kupcad.pkg.json`. A failed `add` leaves the project as it was. |
+| `install` | Installs every dependency of `kupcad.pkg.json`, as pinned by `kupcad.pkg.lock`, and links them into `.kupcad/pkg/`. Re-resolves only refs that aren't locked or that `kupcad.pkg.json` changed. Makes the links match: a dependency taken out of `kupcad.pkg.json` is unlinked, and an upgrade's old commit is removed from `.kupcad/pkg/.store`, so `prune` can free its files. |
 | `prune` | Removes from the store what no project uses. A file stays while a project links it, or while it, or a package an install used, is less than 7 days old. `--force` drops the age rule. |
 | `doctor` | Checks the store in four steps: the index's integrity, each file hashed against its name (a changed one removed), stray files named for their own content indexed, and what stopped installs left removed. |
 

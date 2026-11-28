@@ -55,7 +55,7 @@ With `{"width": 40}` in `sizes.json`, `sizes[:width]` is `40`. Meshes (STL, OBJ,
 ## Packages
 
 A library someone else wrote comes as a package: a folder of KupCAD files, usually a git
-repository. The project lists it in `kupcad.json` and installs it:
+repository. The project lists it in `kupcad.pkg.json` and installs it:
 
 ```sh
 kupcad pkg init
@@ -69,7 +69,7 @@ Then it imports like a local file, by its alias:
 import { bolt } from "hardware"
 ```
 
-`kupcad.lock` pins the exact version, so a build is the same on every machine.
+`kupcad.pkg.lock` pins the exact version, so a build is the same on every machine.
 
 ## In the reference
 

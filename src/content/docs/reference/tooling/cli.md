@@ -109,9 +109,9 @@ is cut to 200 bytes, between characters. All the names are settled before any fi
 
 A build reads and writes files from its script's root, where its packages are installed too. For
 a script under the working directory, that is the nearest folder from the script's own up to
-the working directory that holds a `kupcad.json`, else the working directory, so
+the working directory that holds a `kupcad.pkg.json`, else the working directory, so
 `kupcad run proj/main.kup` reads `proj`'s packages as `kupcad run main.kup` does inside `proj`.
-For a script outside it, the nearest folder above the script that holds a `kupcad.json` or
+For a script outside it, the nearest folder above the script that holds a `kupcad.pkg.json` or
 `.kupcad.json`, else the script's own folder. Imports and `import_*` calls can't reach
 outside it, through `..` or through a symbolic link. A script's `export_*` methods write only
 files named for their format (`export_stl` a `.stl`), so neither a script nor a package it
@@ -241,7 +241,7 @@ kupcad pkg prune [--force]
 kupcad pkg doctor
 ```
 
-Manages a project's dependencies (`kupcad.json`, `kupcad.lock`) and the shared package store.
+Manages a project's dependencies (`kupcad.pkg.json`, `kupcad.pkg.lock`) and the shared package store.
 See [Packages](/reference/inputs/packages/).
 
 ## kupcad lsp

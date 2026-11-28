@@ -70,7 +70,7 @@ A key the object lacks is a `KeyError` listing the keys it has. A file that isn'
 (a list of parts, `[...]`) is an `ImportError`: import it whole, without braces.
 
 A byte order mark at the start of the file, which Notepad and PowerShell write, is skipped, as
-it is in a script, `kupcad.json` and a `-P` file.
+it is in a script, `kupcad.pkg.json` and a `-P` file.
 
 ## What a file becomes
 

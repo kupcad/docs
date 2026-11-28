@@ -124,15 +124,15 @@ the command line.
 
 ## Packages
 
-A library used by more than one project is a package: a folder with a `kupcad.json` naming
+A library used by more than one project is a package: a folder with a `kupcad.pkg.json` naming
 it, published as a git repository or a tarball, and imported by its name:
 
 ```kupcad frame="none"
 import { m3_hole } from "hardware/fasteners.kup"
 ```
 
-`kupcad pkg add` writes the dependency and its pinned version into the project's `kupcad.json`
-and `kupcad.lock`, so a build is the same on every machine. [Packages](/reference/inputs/packages/)
+`kupcad pkg add` writes the dependency and its pinned version into the project's `kupcad.pkg.json`
+and `kupcad.pkg.lock`, so a build is the same on every machine. [Packages](/reference/inputs/packages/)
 has the format and the commands.
 
 ## Which step, when

@@ -39,8 +39,8 @@ shape.export_dxf(path)
 An export writes only a file named for its format, in any case: `export_stl` a `.stl`,
 `export_3mf` a `.3mf`, `export_gltf` a `.gltf` or `.glb`, `export_obj` a `.obj`,
 `export_step` a `.step` or `.stp`, `export_svg` a `.svg` and `export_dxf` a `.dxf`. So neither a
-script nor a package it imports can write over the project's scripts, `kupcad.json`,
-`.kupcad.json` or `kupcad.lock`.
+script nor a package it imports can write over the project's scripts, `kupcad.pkg.json`,
+`.kupcad.json` or `kupcad.pkg.lock`.
 
 **Returns:** the receiver.
 
