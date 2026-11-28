@@ -218,7 +218,9 @@ still being written. Today it builds:
   where they meet at an edge, a cut that leaves a corner of one face nearer another part of
   that face's outline than the tolerance, and a corner of one part between once and twice the
   tolerance off another part's face just beside where they cut each other (too near to be apart,
-  too far to lie on it). Each of these is decided alike whichever operand comes
+  too far to lie on it), and two faces that lie in one plane at some corners where they overlap
+  but a hair past the tolerance off it at another, their edges crossing there (move one face onto
+  the other's plane or clear of it). Each of these is decided alike whichever operand comes
   first, and when the parts are moved, turned or mirrored. The one exception is far from the
   origin (millions of mm), where "exactly" covers the coordinates' coarser rounding, so parts a
   hair from one of these limits can be refused there where they work near the origin;
