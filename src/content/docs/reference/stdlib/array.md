@@ -449,6 +449,8 @@ a.sum
 a.sum { |item| ... }
 ```
 
+An Array of Solids, or of Sketches, sums to their union, as `+` adds two: `[a, b, c].sum` is `a + b + c`, one shape.
+
 The items added up, or what the block gives for each; `0` for an empty Array.
 
 **Returns:** `Number`.

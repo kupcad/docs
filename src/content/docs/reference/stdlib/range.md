@@ -62,6 +62,24 @@ to the second.
 
 **Raises:** `ValueError` for a step of 0 or one that isn't finite.
 
+### filter
+
+```kupcad frame="none"
+range.filter { |i| ... }
+range.select { |i| ... }
+range.reject { |i| ... }
+```
+
+The values the block is truthy for (`filter`, or `select`), or false or nil for (`reject`),
+as an Array: an Array's `filter` and `reject` over the Range's values.
+
+**Returns:** an Array.
+
+```kupcad
+puts (0...6).filter { |i| i.even? }.inspect   # [0, 2, 4]
+puts (0...6).reject { |i| i.even? }.inspect   # [1, 3, 5]
+```
+
 ### to_a
 
 ```kupcad frame="none"

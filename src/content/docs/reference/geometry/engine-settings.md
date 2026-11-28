@@ -31,7 +31,8 @@ CAD.config(
   resolution: {               # how finely curves are cut into straight edges
     segments: 0,              # edges per full circle; 0 = from the two rules below
     min_angle: 12,            # at most this many degrees of arc per edge ...
-    min_length: 2,            # ... and edges no shorter than this, whichever gives fewer
+    min_length: 2,            # ... and edges no shorter than this, whichever gives fewer,
+    chord: 0.02,              # ... but never an edge straying further than this from its arc
   },
   max_vertices: 5_000_000,    # most vertices one operation may produce
   manifold: { simplify_coplanar: false },                       # mesh engine only
@@ -67,7 +68,7 @@ The settings in force, as a Map with the keys `CAD.config` takes (groups as nest
 **Returns:** Map.
 
 ```kupcad
-puts CAD.current_config[:resolution].inspect   # {segments: 0, min_angle: 12, min_length: 2}
+puts CAD.current_config[:resolution].inspect   # {segments: 0, min_angle: 12, min_length: 2, chord: 0.02}
 ```
 
 ## CAD.preview?
@@ -97,6 +98,7 @@ thread_turns = CAD.preview? ? 0 : 12
 | `resolution[:segments]` | Number | 0 | Edges per full circle; 0 takes them from `min_angle` and `min_length`. 3 to 2048 otherwise. |
 | `resolution[:min_angle]` | Number | 12 | At most this many degrees of arc per edge. Above 0, at most 180. |
 | `resolution[:min_length]` | Number | 2 | Edges no shorter than this, in mm. Above 0. |
+| `resolution[:chord]` | Number | 0.02 | The most an edge may stray from the arc it stands for (its sagitta), in mm: a small circle gets the segments this takes, up to the angle rule's count. Above 0. |
 | `max_vertices` | Number | 5,000,000 | The most vertices one operation may produce. At least 1. |
 | `manifold[:simplify_coplanar]` | Boolean | `false` | Mesh engine: merge coplanar triangles (within the tolerance) after each boolean, hull and union. |
 | `brep[:max_newton_trials]` | Number | 50 | B-Rep engine: iteration limit of the solvers that project points onto surfaces; 1 to 1,000. |
@@ -109,7 +111,7 @@ thread_turns = CAD.preview? ? 0 : 12
 
 - With `segments` above 0, every full circle gets that many edges.
 - With `segments` 0, a circle of radius `r` gets `360 / min_angle` edges or
-  `2πr / min_length`, whichever is fewer, rounded up: at least 5, at most 2048. Small circles
+  `2πr / min_length`, whichever is fewer, rounded up: at least 5, at most 2048. A circle then gets at least the edges that keep each within `chord` of its arc, `π / acos(1 - chord / r)`, up to the angle rule's count: with the length rule alone a 3.4 mm hole was a 10-gon 3.2 mm across the flats, undersized for its screw; it gets 24 edges now, while a 200 mm cylinder still gets 30. Small circles
   get few edges, large ones up to the angle's limit.
 
 `segments:` on a call overrides the resolution for that call. A rounded corner gets its circle's

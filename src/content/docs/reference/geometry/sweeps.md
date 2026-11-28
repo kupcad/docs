@@ -11,8 +11,7 @@ Sketch only; close or stroke a [Path](/reference/geometry/paths/) first.
 A sweep that turns the profile (a revolve, a twist, a helix) is cut into segments as a circle is:
 `segments:` is the count for a full turn, and a partial turn gets its share. Without
 `segments:`, the count comes from the [resolution](/reference/geometry/engine-settings/#resolution)
-at the profile's farthest point from the axis. `slices:`, where a method takes it, is the count
-itself.
+at the profile's farthest point from the axis. `slices:`, where a method takes it, is the count per full turn of twist, as `segments:` is per full turn.
 
 ## extrude
 
@@ -30,7 +29,7 @@ The sketch pushed straight up along z, from z = 0 to `h`.
 | `twist` | Number | 0 | Degrees the profile turns about the z axis from bottom to top, counter-clockwise when positive. |
 | `scale` | Number | 1 | The top's size against the bottom's, about the sketch's origin: 0 (a point) or more. |
 | `scale_x`, `scale_y` | Number | 1 | The top's scale along x and y alone, 0 or more. `scale:` sets both. |
-| `slices` | Number | 0 | Layers the side is cut into. With 0, a twist gets its share of a full turn's segments, and a straight extrusion none. |
+| `slices` | Number | 0 | Layers the side is cut into, per full turn of twist. With 0, a twist gets its share of a full turn's segments, and a straight extrusion none. |
 
 **Returns:** `Solid`.
 
@@ -91,7 +90,7 @@ turn one of three ways.
 | `twist` | Number | 360 | The total turn, in degrees. |
 | `pitch` | Number | — | The rise per turn, instead of `twist`. |
 | `turns` | Number | — | The number of turns, instead of `twist`. |
-| `slices` | Number | 0 | Layers along the height; 0 gives the twist its share of the segments. |
+| `slices` | Number | 0 | Layers per full turn: `helix(32, pitch: 2, slices: 16)` is 16 turns of 16 slices each. 0 gives each turn the resolution's segments at the profile's farthest point from the axis. |
 
 `helix(20, 3600)`, `helix(20, pitch: 2)` and `helix(h: 20, turns: 10)` are the same ten turns. A
 negative turn winds the other way, the mirror image of the positive one: a left-hand thread.

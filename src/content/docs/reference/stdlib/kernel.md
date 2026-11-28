@@ -157,7 +157,7 @@ assert_near(actual, expected, message = nil, tolerance: CAD.config.tolerance)
 ```
 
 Raises when two numbers differ by more than `tolerance`, naming both and the tolerance:
-`expected 10 within 0.00001, got 10.5`. A measure of a mesh (a volume, a bounding box, a
+`expected 10 within 0.00001, got 10.5`. Two Arrays of numbers compare item by item, a point or a bounding box's size at once. A measure of a mesh (a volume, a bounding box, a
 centre of mass) is never exact, so compare it with this, not with `assert_equal`.
 
 | Parameter | Type | Default | Description |
@@ -177,6 +177,36 @@ isn't a String; `ValueError` for a negative tolerance.
 plate = cube(x: 20, y: 10, z: 2)
 assert_near(plate.volume, 400)
 assert_near(plate.center_of_mass[2], 1, "the plate's middle", tolerance: 0.01)
+assert_near(plate.bbox.size, [20, 10, 2], tolerance: 0.05)
+```
+
+## assert_raises
+
+```kupcad frame="none"
+assert_raises(error_class = StandardError, message = nil) { ... }
+```
+
+Runs its block and raises when nothing was raised in it, when what was raised isn't of
+`error_class` (`StandardError` or below when none is given), or when its message isn't
+`message` (when given). The compiler writes it as a `begin ... rescue`, so it works anywhere
+a block does.
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `error_class` | Class | `StandardError` | The class the error must be, or a class under it. |
+| `message` | String | — | The message the error must have, exactly. |
+| block | — | — | What should raise. It takes no parameters. |
+
+**Returns:** the error raised, for more checks on it.
+
+**Raises:** `AssertionError` when nothing was raised, or the wrong class or message was;
+`TypeError` for an `error_class` that isn't an error class.
+
+```kupcad
+e = assert_raises(ArgumentError, "a size must be greater than zero") do
+  raise ArgumentError, "a size must be greater than zero"
+end
+puts e.message   # a size must be greater than zero
 ```
 
 ## benchmark

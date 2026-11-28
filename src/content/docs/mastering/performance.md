@@ -38,7 +38,7 @@ fewer: a 4 mm hole gets a handful of edges, a 200 mm wheel thirty. Raise it only
 shows, and only by as much as it shows:
 
 ```kupcad
-puts CAD.current_config[:resolution].inspect   # {segments: 0, min_angle: 12, min_length: 2}
+puts CAD.current_config[:resolution].inspect   # {segments: 0, min_angle: 12, min_length: 2, chord: 0.02}
 
 coarse = cylinder(d: 60, h: 10)
 fine = CAD.with_config(resolution: { segments: 96 }) { cylinder(d: 60, h: 10) }

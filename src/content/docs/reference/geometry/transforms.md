@@ -194,6 +194,67 @@ knob = cylinder(d: 10, h: 8)
 puts knob.bbox.z_min                    # 5
 ```
 
+## anchor
+
+```kupcad frame="none"
+shape.anchor(name)
+```
+
+A point on the shape's bounding box, `[x, y, z]`: its `:top`, `:bottom`, `:left`, `:right`,
+`:front`, `:back` or `:center`, joined by `_` for an edge or a corner (`:top_front_left`), as
+a Symbol or a String; or three of -1, 0 and 1 (`[1, 0, -1]` is the bottom right). A Sketch's
+z is 0; an Assembly's box is around all its parts.
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `name` | Symbol, String or Array | — | The anchor: faces by name, or a side along each axis. |
+
+**Returns:** an Array of three Numbers.
+
+**Raises:** `ArgumentError` for a name that isn't an anchor's, or one naming an axis twice
+(`:top_bottom`); `ValueError` for an empty shape, which has no box.
+
+```kupcad
+plate = cube(x: 40, y: 20, z: 4)
+puts plate.anchor(:top).inspect              # [20, 10, 4]
+puts plate.anchor(:top_front_left).inspect   # [0, 0, 4]
+```
+
+## place
+
+```kupcad frame="none"
+place(part, on:, of:, at: nil, offset: nil)
+```
+
+`part` moved so that its `at` anchor meets the `on` anchor of `of`: the part's opposite
+anchor when `at:` is left out, so a part placed on another's top stands on its bottom, and a
+part placed at a front face has its back there; then `offset` further, `[x, y, z]`. Nothing
+turns: a Solid, a Sketch or an Assembly moves as `translate` moves it, which saves the
+arithmetic of `translate(x, y, top)` and its signs.
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `part` | Solid, Sketch or Assembly | — | What to place. |
+| `on:` | anchor | — | The anchor of `of` to place it at. |
+| `of:` | Solid, Sketch or Assembly | — | What to place it on. |
+| `at:` | anchor | the opposite of `on:` | The part's own anchor that meets it. |
+| `offset:` | Array | `[0, 0, 0]` | Moved this much further. |
+
+**Returns:** the part moved, of its own kind.
+
+**Raises:** `ArgumentError` without `on:` or `of:`, or for an anchor that isn't one;
+`TypeError` for a part or a target that isn't a shape; `ValueError` for a Sketch placed where
+it would leave its plane, or an empty target.
+
+```kupcad
+plate = cube(x: 40, y: 20, z: 4)
+bolt = cylinder(d: 3, h: 10)
+on_top = place(bolt, on: :top, of: plate)
+puts on_top.bbox.z_min                                       # 4
+corner = place(cube(2), on: :top_right, of: plate, at: :bottom_left, offset: [1, 0, 0])
+puts corner.bbox.min.inspect                                 # [41, 9, 4]
+```
+
 ## transform
 
 ```kupcad frame="none"

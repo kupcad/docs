@@ -185,7 +185,7 @@ end
 def name(...)
 ```
 
-A `def` at the top level of a file is documented by the comment lines right above it, with
+A `def` at the top level of a file, or in a class or module (listed as `Nut#solid`, a class method as `Nut.sizes`), is documented by the comment lines right above it, with
 nothing but blank space between them and the `def`: `# @doc` says what it does, `# @param name`
 describes a parameter, `# @return` (or `@returns`) what it gives back, and `# @example` holds the
 lines under it. A plain comment documents nothing. The editor's hover shows the block on the
