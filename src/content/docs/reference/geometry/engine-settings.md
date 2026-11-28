@@ -111,7 +111,7 @@ thread_turns = CAD.preview? ? 0 : 12
 
 - With `segments` above 0, every full circle gets that many edges.
 - With `segments` 0, a circle of radius `r` gets `360 / min_angle` edges or
-  `2πr / min_length`, whichever is fewer, rounded up: at least 5, at most 2048. A circle then gets at least the edges that keep each within `chord` of its arc, `π / acos(1 - chord / r)`, up to the angle rule's count: with the length rule alone a 3.4 mm hole was a 10-gon 3.2 mm across the flats, undersized for its screw; it gets 24 edges now, while a 200 mm cylinder still gets 30. Small circles
+  `2πr / min_length`, whichever is fewer, rounded up: at least 5, at most 2048. A circle then gets at least the edges that keep each within `chord` of its arc, `π / acos(1 - chord / r)`, up to the angle rule's count: with the length rule alone a 3.4 mm hole was a 10-gon 3.2 mm across the flats, undersized for its screw; it gets 24 edges now, while a 200 mm cylinder gets 32. An automatic count is rounded up to a multiple of 4, so a quarter arc ends on the axes. Small circles
   get few edges, large ones up to the angle's limit.
 
 `segments:` on a call overrides the resolution for that call. A rounded corner gets its circle's
