@@ -142,6 +142,8 @@ wall = 3                                  # a variable; every number is one kind
 def post(h, d: 6) = cylinder(d: d, h: h)  # a method, one line; def ... end for more
 x > 5 ? a : b                             # a choice; if / elsif / else / end, unless, case
 assert(wall > 1) { "too thin" }           # stop with a message
+assert_near(part.volume, 400)             # within the tolerance; assert_equal for exact values
+test("fits") do ... end                   # a test block, run by kupcad test alone
 puts value.inspect                        # print to the console
 import { bolt } from "./hardware.kup"     # another file's exports
 export bolt, M3

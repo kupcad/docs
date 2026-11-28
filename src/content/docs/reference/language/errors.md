@@ -193,6 +193,7 @@ for the code. The editor gets it as the diagnostic's code, `kupcad check --forma
 | `outside-loop` | A `break` or `next` outside a loop or block, or a `break` in a lambda. |
 | `outside-method` | A `yield`, `block_given?` or `super` outside a method. |
 | `invalid-attribute` | An `attr_reader`, `attr_writer` or `attr_accessor` given something other than a name written as a symbol or a string (`attr_reader(size)`; write `attr_reader(:size)`). |
+| `invalid-test` | A [test block](/reference/language/tests/) somewhere other than the top level of a file (inside a `def`, a class, a block or a branch), a `test(...)` without a block, or one without a name written as a string literal and a block that takes no parameters. |
 | `builtin-redefined` | A built-in, such as `cube`, assigned or redefined. |
 | `import-collision` | An import named like a variable of the file. |
 | `export-before-definition` | An `export` of a name the file sets only further down (`export { w }` above `w = 1`): an export reads its names where it stands, so move it below them. |

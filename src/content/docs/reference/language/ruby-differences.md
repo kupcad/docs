@@ -2,7 +2,7 @@
 title: Differences from Ruby
 description: Where KupCAD's Ruby-like syntax deliberately behaves differently from Ruby, with links to the details.
 sidebar:
-  order: 10
+  order: 11
 ---
 
 KupCAD borrows Ruby's syntax but keeps a simpler model. These differences are design choices,

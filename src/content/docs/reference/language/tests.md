@@ -1,0 +1,72 @@
+---
+title: Tests
+description: Test blocks, test("name") do ... end, which kupcad test runs and everything else compiles to nothing.
+sidebar:
+  order: 10
+---
+
+A file's tests are `test` blocks at its top level: a name and a body that asserts. They are
+compiled to nothing by `kupcad build`, `run` and `watch`, by the editor's preview and when the
+file is imported, so a library's tests live in its own file and cost its users nothing.
+[`kupcad test`](/reference/tooling/cli/#kupcad-test) compiles and runs them.
+
+## test
+
+```kupcad frame="none"
+test("name") do
+  ...
+end
+```
+
+```kupcad
+def bolt(len)
+  cylinder(r: 3, h: len)
+end
+
+test("a bolt is as long as asked") do
+  assert_near(bolt(10).bbox.z_size, 10)
+end
+
+test("a bolt is round") do
+  assert_equal(bolt(10).genus, 0)
+end
+
+puts bolt(10).genus   # 0
+```
+
+| Part | Description |
+|---|---|
+| `"name"` | A string literal: what the report calls the test, and what `--filter` matches. |
+| block | The test's body, without parameters. |
+
+**The body is the file's own code**, run where the block stands, after the file's top level
+has run: it reads the file's variables and methods, private ones included, and sets its
+variables as top-level code does, so a test that changes one changes it for the tests after
+it. The tests run in order; the file's model is left where it is, and nothing is built.
+
+**Each test is on its own.** A failed [`assert`, `assert_equal` or
+`assert_near`](/reference/stdlib/kernel/#assert), any other error raised in the body, and a
+kernel error (a measure of an impossible shape) fail that test, and the next one runs. An
+error that stops the run (a stack overflow, the memory limit, `--timeout`) ends the file,
+which is reported as not run. What a test prints is printed as the file's own output is.
+
+**Only the file run has tests that run.** A file it imports has its `test` blocks compiled to
+nothing, so a library's tests run from its own folder and never from a project that uses it.
+
+**Raises:** the compile error `invalid-test` for a test block inside a `def`, a class, a block
+or a branch, for a `test(...)` without a block, for a name that isn't a string literal, for a
+second argument, and for a block with parameters; `kupcad check` reports it too. `test` is a
+built-in name, as `cube` is: assigning it or writing a `def test` is `builtin-redefined`.
+
+```kupcad frame="none"
+def f
+  test("inside") do     # invalid-test: a test block goes at the top level of a file
+  end
+end
+
+test(:name) do          # invalid-test: the name is a string literal
+end
+```
+
+[kupcad test](/reference/tooling/cli/#kupcad-test) · [assert, assert_equal,
+assert_near](/reference/stdlib/kernel/#assert) · [Keeping it correct](/mastering/keeping-it-correct/)

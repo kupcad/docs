@@ -1,6 +1,6 @@
 ---
 title: 11. Keeping it correct
-description: The tools that catch a wrong model before it is printed — lint, the formatter, assertions and warnings, errors you can rescue, the debugger, and scripts that test scripts.
+description: The tools that catch a wrong model before it is printed — lint, the formatter, assertions and warnings, errors you can rescue, the debugger, and test blocks.
 sidebar:
   order: 11
 ---
@@ -107,24 +107,36 @@ one could answer — the editor, the playground, `kupcad run`, a pipe — it doe
 forgotten `debugger()` never stalls a build. For the editor, `puts` and `.inspect` are the
 tools: `puts section.bbox.inspect` after a suspicious line says what the sketch has become.
 
-## Scripts as tests
+## Tests
 
-A script that asserts and exports nothing is a test. Keep one beside a library and run it in
-CI:
+A test is a `test` block at the top level of a file: a name and a body that asserts. It
+compiles to nothing when the file is built, previewed or imported, and `kupcad test` runs it,
+so a library's tests live in the library's own file, next to what they test, and cost its
+users nothing:
 
 ```kupcad
-import { bolt } from "hardware"
+def bolt(len)
+  cylinder(r: 3, h: len)
+end
 
-shank = bolt(10)
-assert(shank.bbox.z_size == 10) { "bolt(10) must be 10 mm long" }
-assert(shank.contains?([0, 0, 5])) { "bolt(10) must be solid on its axis" }
-puts "hardware: ok"   # hardware: ok
+test("a bolt is as long as asked") do
+  assert_near(bolt(10).bbox.z_size, 10)
+end
+
+test("a bolt is solid on its axis") do
+  assert(bolt(10).contains?([0, 0, 5]))
+end
+
+export { bolt }
 ```
 
-`kupcad run tests.kup` exits 1 if any assertion fails. The step fits next to `check` and
-`fmt --check` in [the CI recipe](/recipes/parts-list-in-ci/). Test what the users of the
-library depend on: that a hole goes through, that a thread's major diameter is what the
-parameter says, that a gear's pitch radius matches its module and teeth.
+`assert_equal` and `assert_near` say what they compared when they fail (`expected 10 within
+0.00001, got 10.5`); a measure of a mesh is never exact, so compare it with `assert_near`. A
+failed assertion, or any other error, fails its own test and the next one runs; `kupcad test`
+reports each and exits 1 when one failed, so the step fits next to `check` and `fmt --check` in
+[the CI recipe](/recipes/parts-list-in-ci/). Test what the users of the library depend on:
+that a hole goes through, that a thread's major diameter is what the parameter says, that a
+gear's pitch radius matches its module and teeth.
 
 ## Reading an error
 
@@ -141,6 +153,7 @@ line is underlined and the hover carries a link to the error's page in this docu
 
 [kupcad check](/reference/tooling/cli/#kupcad-check) · [Lint rules](/reference/tooling/lint-rules/) ·
 [Formatter](/reference/tooling/formatter/) · [assert, warn](/reference/stdlib/kernel/) ·
+[Tests](/reference/language/tests/) · [kupcad test](/reference/tooling/cli/#kupcad-test) ·
 [Errors](/reference/language/errors/) · [debugger](/reference/stdlib/kernel/#debugger) ·
 [Language server](/reference/tooling/language-server/)
 

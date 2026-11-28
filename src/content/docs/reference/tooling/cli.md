@@ -19,6 +19,7 @@ kupcad fmt --write .                               # format them
 |---|---|
 | [`build`](#kupcad-build) | Runs a script and exports its model. |
 | [`run`](#kupcad-run) | Runs a script for what it prints, writing no model. |
+| [`test`](#kupcad-test) | Runs the test blocks of scripts. |
 | [`watch`](#kupcad-watch) | Rebuilds a script whenever it, or a file it reads, changes. |
 | [`check`](#kupcad-check) | Reports syntax errors, compile errors and lint findings. |
 | [`fmt`](#kupcad-fmt) | Formats scripts. |
@@ -128,6 +129,34 @@ geometry kernel, as the editor's preview evaluates it, so a kernel error in it (
 that isn't closed) fails the run as it would a build. An Array or an Assembly of Solids is built
 but not evaluated, so a kernel error in one waits for `kupcad build`. The script can still write
 files itself with `export_*`. Takes `-p`, `-P`, `--memory-limit` and `--errors` as `build` does.
+
+## kupcad test
+
+```sh
+kupcad test [<file|dir>...] [--filter <text>]
+```
+
+Runs the [test blocks](/reference/language/tests/) of the files named, and of every `.kup` file
+under the directories named (the current directory without any) that holds one, except in
+hidden directories (`.kupcad`, with the installed packages). A file named outright runs whether
+or not it holds a test; from a directory, a file without one is left alone. Each file runs as
+`run` runs it, then its tests in order, and the report names each test:
+
+```text
+tests/bolt_test.kup
+  ok   a bolt is as long as asked
+  FAIL a bolt is round
+       AssertionError: expected 0, got 1
+           from script:12:3:in 'script'
+1 passed, 1 failed in 1 file
+```
+
+A test fails by an assertion (`assert`, `assert_equal`, `assert_near`), by any other error
+raised in its body, or by a kernel error, and the next test runs; an error that stops the run
+(a syntax error, an error outside any test, the memory limit) ends the file, reported as not
+run. `--filter <text>` runs only the tests whose name contains `<text>`. Exit 1 when a test
+fails, when a file doesn't run, or when no file holds a test, so a mistyped path can't pass a
+CI job.
 
 ## kupcad watch
 

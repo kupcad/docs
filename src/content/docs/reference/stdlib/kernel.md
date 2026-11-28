@@ -1,6 +1,6 @@
 ---
 title: Global functions
-description: puts, print, inspect, warn, assert, benchmark and debugger, and where the other global functions are documented.
+description: puts, print, inspect, warn, assert, assert_equal, assert_near, benchmark and debugger, and where the other global functions are documented.
 sidebar:
   order: 1
 ---
@@ -121,6 +121,62 @@ thickness = 3
 assert(thickness > 0, "Thickness must be positive")
 assert(thickness < 10, "too thick", ValueError)
 assert(thickness.integer?) { "thickness #{thickness} isn't whole" }
+```
+
+## assert_equal
+
+```kupcad frame="none"
+assert_equal(actual, expected, message = nil)
+```
+
+Raises when `actual` and `expected` differ, as `==` tells, naming both: `expected 4, got 3`,
+or `the count: expected 4, got 3` with a message. Does nothing when they are equal.
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `actual` | any | — | What the script made. |
+| `expected` | any | — | What it should be. |
+| `message` | String | — | Put before the values in the error's message. |
+
+**Returns:** `nil`.
+
+**Raises:** `AssertionError` when the values differ; `TypeError` when they differ and the
+message isn't a String (the message is read only then).
+
+```kupcad
+plate = cube(x: 20, y: 10, z: 2)
+assert_equal(plate.genus, 0)
+assert_equal(plate.bbox.size, [20, 10, 2], "the plate")
+assert_equal(plate.volume, 400)   # AssertionError: a mesh's volume is 400 within the tolerance, not exactly
+```
+
+## assert_near
+
+```kupcad frame="none"
+assert_near(actual, expected, message = nil, tolerance: CAD.config.tolerance)
+```
+
+Raises when two numbers differ by more than `tolerance`, naming both and the tolerance:
+`expected 10 within 0.00001, got 10.5`. A measure of a mesh (a volume, a bounding box, a
+centre of mass) is never exact, so compare it with this, not with `assert_equal`.
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `actual` | Number | — | What the script measured. |
+| `expected` | Number | — | What it should be. |
+| `message` | String | — | Put before the values in the error's message. |
+| `tolerance:` | Number | the active tolerance | How far apart the two may be, zero or more. The active tolerance is `CAD.config`'s, 1e-5 unless set. |
+
+**Returns:** `nil`.
+
+**Raises:** `AssertionError` when the numbers are further apart than the tolerance;
+`TypeError` when `actual` or `expected` isn't a number, or when they differ and the message
+isn't a String; `ValueError` for a negative tolerance.
+
+```kupcad
+plate = cube(x: 20, y: 10, z: 2)
+assert_near(plate.volume, 400)
+assert_near(plate.center_of_mass[2], 1, "the plate's middle", tolerance: 0.01)
 ```
 
 ## benchmark
