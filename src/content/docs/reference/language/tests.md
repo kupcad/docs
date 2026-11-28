@@ -53,6 +53,11 @@ which is reported as not run. What a test prints is printed as the file's own ou
 **Only the file run has tests that run.** A file it imports has its `test` blocks compiled to
 nothing, so a library's tests run from its own folder and never from a project that uses it.
 
+**Running some of them.** `kupcad test --filter <text>` runs the tests whose name contains the
+text and counts the rest as skipped; in the editor, the `Run test` button above a block runs
+that one, and `Run all tests` above the first runs the file's. `--format json` gives the
+report as one document, for a CI job to read.
+
 **Raises:** the compile error `invalid-test` for a test block inside a `def`, a class, a block
 or a branch, for a `test(...)` without a block, for a name that isn't a string literal, for a
 second argument, and for a block with parameters; `kupcad check` reports it too. `test` is a

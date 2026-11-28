@@ -134,7 +134,10 @@ export { bolt }
 0.00001, got 10.5`); a measure of a mesh is never exact, so compare it with `assert_near`. A
 failed assertion, or any other error, fails its own test and the next one runs; `kupcad test`
 reports each and exits 1 when one failed, so the step fits next to `check` and `fmt --check` in
-[the CI recipe](/recipes/parts-list-in-ci/). Test what the users of the library depend on:
+[the CI recipe](/recipes/parts-list-in-ci/). In the editor, a `Run test` button above each block
+runs it in a terminal. Document what the library exports with a
+[`# @doc` comment](/reference/language/methods/#doc-comments) above each `def`: the hover shows
+it to whoever calls the method. Test what the users of the library depend on:
 that a hole goes through, that a thread's major diameter is what the parameter says, that a
 gear's pitch radius matches its module and teeth.
 

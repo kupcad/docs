@@ -133,7 +133,7 @@ files itself with `export_*`. Takes `-p`, `-P`, `--memory-limit` and `--errors` 
 ## kupcad test
 
 ```sh
-kupcad test [<file|dir>...] [--filter <text>]
+kupcad test [<file|dir>...] [--filter <text>] [--format text|json] [--memory-limit <size>] [--timeout <time>]
 ```
 
 Runs the [test blocks](/reference/language/tests/) of the files named, and of every `.kup` file
@@ -154,9 +154,17 @@ tests/bolt_test.kup
 A test fails by an assertion (`assert`, `assert_equal`, `assert_near`), by any other error
 raised in its body, or by a kernel error, and the next test runs; an error that stops the run
 (a syntax error, an error outside any test, the memory limit) ends the file, reported as not
-run. `--filter <text>` runs only the tests whose name contains `<text>`. Exit 1 when a test
-fails, when a file doesn't run, or when no file holds a test, so a mistyped path can't pass a
-CI job.
+run. Exit 1 when a test fails, when a file doesn't run, or when no file holds a test, so a
+mistyped path can't pass a CI job.
+
+| Option | Does |
+|---|---|
+| `--filter <text>` | Runs only the tests whose name contains `<text>`; the rest are counted as skipped (`1 passed, 0 failed, 3 skipped in 1 file`). |
+| `--format json` | Writes one JSON document to stdout instead of the report: `passed`, `failed`, `skipped`, `files`, `files_failed`, and `results`, each file's `path`, whether it `ran`, and its `tests` with `name`, `status` (`passed`, `failed`, `skipped`, or `stopped` when the run ended inside it), and for a failure its `failure` text and the `line` and `column` it was raised at. |
+| `--memory-limit <size>`, `--timeout <time>` | As `run` takes them, for each file. |
+
+In the editor, a `Run test` button above each test block and `Run all tests` above the first
+run this command in a terminal.
 
 ## kupcad watch
 
@@ -217,8 +225,11 @@ kupcad doc <file.kup>
 ```
 
 Prints the script's `# @title`, `# @description` and `# @author` comments (those above its first
-statement) and its parameters as JSON, without running it, for a host to build controls from. It
-takes one file; anything more is an error. See [Parameters](/reference/inputs/parameters/#kupcad-doc).
+statement), its parameters, and its documented methods (`functions`: each top-level `def` with a
+[doc comment](/reference/language/methods/#doc-comments), its name, line, signature, `doc`,
+`params`, `returns` and `example`) as JSON, without running it, for a host to build controls
+from. It takes one file; anything more is an error. See
+[Parameters](/reference/inputs/parameters/#kupcad-doc).
 
 ## kupcad pkg
 
