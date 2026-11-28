@@ -192,7 +192,7 @@
       "name": "keyword.control.kupcad"
     },
     "builtins": {
-      "match": "(?<![\\w])(assert|benchmark|debugger|import_3mf|import_dxf|import_font|import_json|import_obj|import_step|import_stl|import_svg|inspect|param|print|puts|warn)(?![\\w?!])",
+      "match": "(?<![\\w])(assert|assert_equal|assert_near|benchmark|debugger|import_3mf|import_dxf|import_font|import_json|import_obj|import_step|import_stl|import_svg|inspect|param|print|puts|warn)(?![\\w?!])",
       "name": "support.function.builtin.kupcad"
     },
     "core_methods": {
@@ -208,7 +208,7 @@
       "name": "support.class.primitive.2d.kupcad"
     },
     "transforms": {
-      "match": "(?<![\\w])(align|center|decompose|extrude|ghost|helix|highlight|hull|loft|material|minkowski|mirror|named|offset|project|repeat_linear|repeat_polar|resize|revolve|rotate|scale|shell|simplify|slice|split_by_plane|sweep|transform|translate|trim_by_plane)(?![\\w?!])",
+      "match": "(?<![\\w])(align|center|decompose|extrude|ghost|helix|highlight|hull|loft|material|minkowski|mirror|named|offset|project|repeat_linear|repeat_polar|resize|revolve|rotate|round_edges|scale|shell|simplify|slice|split_by_plane|sweep|transform|translate|trim_by_plane)(?![\\w?!])",
       "name": "support.function.transform.kupcad"
     },
     "csg_operators": {

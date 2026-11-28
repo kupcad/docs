@@ -1,6 +1,6 @@
 ---
 title: 9. Tooling
-description: Checking, formatting and watching scripts, the editor's help, and reading an error.
+description: Checking, formatting, testing and watching scripts, the editor's help, and reading an error.
 sidebar:
   order: 9
 ---
@@ -34,6 +34,18 @@ kupcad fmt --check .
 
 One style for every script, so a diff shows only what changed. The editor formats on save.
 
+## Test
+
+```sh
+kupcad test
+kupcad test tests/ --filter bolt
+```
+
+Runs the `test("name") do ... end` blocks of every script under the directory that holds one.
+A test block is compiled to nothing by `build`, `run` and the editor, so it lives in the file
+it tests. Each test passes or fails on its own, with the failed assertion's message, and the
+command exits 1 when one fails.
+
 ## Watch
 
 ```sh
@@ -63,6 +75,7 @@ made inside a method lists the method too, innermost first.
 ## In the reference
 
 [Command line](/reference/tooling/cli/) · [Lint rules](/reference/tooling/lint-rules/) ·
-[Formatter](/reference/tooling/formatter/) · [Language server](/reference/tooling/language-server/)
+[Formatter](/reference/tooling/formatter/) · [Tests](/reference/language/tests/) ·
+[Language server](/reference/tooling/language-server/)
 
 Next: [Coming from Ruby or OpenSCAD](/guides/language/coming-from/).
