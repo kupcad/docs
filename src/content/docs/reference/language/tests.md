@@ -54,9 +54,9 @@ which is reported as not run. What a test prints is printed as the file's own ou
 nothing, so a library's tests run from its own folder and never from a project that uses it.
 
 **Raises:** the compile error `invalid-test` for a test block inside a `def`, a class, a block
-or a branch, for a name that isn't a string literal, for a second argument, and for a block
-with parameters; `kupcad check` reports it too. A `test` without a block is a call like any
-other, so a method named `test` of a script's own still works.
+or a branch, for a `test(...)` without a block, for a name that isn't a string literal, for a
+second argument, and for a block with parameters; `kupcad check` reports it too. `test` is a
+built-in name, as `cube` is: assigning it or writing a `def test` is `builtin-redefined`.
 
 ```kupcad frame="none"
 def f
