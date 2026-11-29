@@ -161,7 +161,10 @@ still being written. Today it builds:
   exact (a cubic curve is chorded on both engines);
 - booleans on sketches (`+`, `-`, `&`, `union`, `difference`, `intersection` of Sketches), exact:
   a circle cut by a square keeps its arc;
-- a sketch's `offset` (every join, a negative `delta` too) and `shell`;
+- a sketch's `offset` (every join, a negative `delta` too) and `shell`; shrunk with `:square`
+  or `:miter` joins, an outline that touches itself at a point gets a cap on both tips there,
+  as a hair-thin crossing would, wherever the sketch is placed; one that misses touching by a
+  few millionths of a mm can be refused, its caps' sides a sliver from the band;
 - the convex hull of sketches of straight edges (`hull`); one with arcs is refused, as the hull
   of a curved solid is, rather than hulled through its arcs' extreme points;
 - a sketch's outlines (`export_svg` and `export_dxf`, each arc drawn exact), its `contains?`, and
