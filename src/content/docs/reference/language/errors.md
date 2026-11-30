@@ -182,7 +182,7 @@ for the code. The editor gets it as the diagnostic's code, `kupcad check --forma
 | `invalid-assignment` | An assignment to a call (`f() = 1`), or to several names with an operator other than `=` (`a, b += 1`). |
 | `nesting-too-deep` | Code, or interpolation in a string, nested deeper than the limit. |
 | `misplaced-import` | An `import` or `export` inside a method, class or block; they belong at the top level. |
-| `import-without-from` | An `import` without its `from` path. |
+| `import-without-from` | An `import` without its `from` path, or an `import` or `export` from an empty one (`import part from ""`). |
 | `import-attribute` | An import's `with { }` with a key other than `type`, or a type that names nothing an import reads. |
 | `file-import-names` | An import of a mesh or a font in braces, or of any file naming more than one variable without braces. |
 | `misplaced-do` | A `do` after a `while`, `until` or `for` header, which ends at the line break. |
@@ -192,8 +192,8 @@ for the code. The editor gets it as the diagnostic's code, `kupcad check --forma
 | `misplaced-splat` | A `*` or `**` outside an array, a map or a call's arguments. |
 | `outside-loop` | A `break` or `next` outside a loop or block, or a `break` in a lambda. |
 | `outside-method` | A `yield`, `block_given?` or `super` outside a method. |
-| `invalid-attribute` | An `attr_reader`, `attr_writer` or `attr_accessor` given something other than a name written as a symbol or a string (`attr_reader(size)`; write `attr_reader(:size)`). |
-| `invalid-test` | A [test block](/reference/language/tests/) somewhere other than the top level of a file (inside a `def`, a class, a block or a branch), a `test(...)` without a block, or one without a name written as a string literal and a block that takes no parameters. |
+| `invalid-attribute` | An `attr_reader`, `attr_writer` or `attr_accessor` given something other than a name written as a symbol or a string (`attr_reader(size)`; write `attr_reader(:size)`), or a name that is none: empty, or with anything but letters, digits and `_` in it (`attr_reader(:"a b")`, `attr_reader(:ok?)`). |
+| `invalid-test` | A [test block](/reference/language/tests/) somewhere other than the top level of a file (inside a `def`, a class, a block or a branch), a `test(...)` without a block, or one without a name written as a string literal and a block that takes no parameters, or with an empty name (`test("") do`). |
 | `builtin-redefined` | A built-in, such as `cube`, assigned or redefined. |
 | `import-collision` | An import named like a variable of the file. |
 | `export-before-definition` | An `export` of a name the file sets only further down (`export { w }` above `w = 1`): an export reads its names where it stands, so move it below them. |

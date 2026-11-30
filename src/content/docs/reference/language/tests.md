@@ -36,7 +36,7 @@ puts bolt(10).genus   # 0
 
 | Part | Description |
 |---|---|
-| `"name"` | A string literal: what the report calls the test, and what `--filter` matches. |
+| `"name"` | A string literal, not empty: what the report calls the test, and what `--filter` matches. |
 | block | The test's body, without parameters. |
 
 **The body is the file's own code**, run where the block stands, after the file's top level
@@ -59,8 +59,8 @@ that one, and `Run all tests` above the first runs the file's. `--format json` g
 report as one document, for a CI job to read.
 
 **Raises:** the compile error `invalid-test` for a test block inside a `def`, a class, a block
-or a branch, for a `test(...)` without a block, for a name that isn't a string literal, for a
-second argument, and for a block with parameters; `kupcad check` reports it too. `test` is a
+or a branch, for a `test(...)` without a block, for a name that isn't a string literal or is
+an empty one, for a second argument, and for a block with parameters; `kupcad check` reports it too. `test` is a
 built-in name, as `cube` is: assigning it or writing a `def test` is `builtin-redefined`.
 
 ```kupcad frame="none"

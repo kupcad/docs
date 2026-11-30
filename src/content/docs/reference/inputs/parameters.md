@@ -38,7 +38,7 @@ value of a parameter declared earlier in the run.
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `name` | Symbol or String | — | The parameter's name, as hosts give it (`-p width=40`). |
+| `name` | Symbol or String | — | The parameter's name, as hosts give it (`-p width=40`). Not empty or blank. |
 | `default:` | value | `nil` | The value when the host gives none. A number, a String, `true` or `false`, a Symbol, an Array or a Map; see [Kinds](#kinds). |
 | `type:` | Symbol | from the default | The kind: `:number`, `:string`, `:boolean`, `:symbol`, `:array` or `:map`. |
 | `validate:` | Map | — | The rules a value must meet; see [Rules](#rules). |
@@ -56,8 +56,8 @@ apply them: a host's value that is off the step is kept as given.
 `nil` is never checked against the rules.
 
 **Raises:** `ArgumentError` when the declaration is wrong ([Errors](#errors)); `TypeError` or
-`ValueError` when the host's value breaks the rules; `NameError` for `param(name)` before the
-parameter is declared.
+`ValueError` when the host's value breaks the rules; `ValueError` for an empty or blank name
+(`param(:"", default: 1)`); `NameError` for `param(name)` before the parameter is declared.
 
 Declare parameters at the top level of the script, before they are read. `kupcad doc` and the
 editor's controls read them from the script's text without running it, and the
