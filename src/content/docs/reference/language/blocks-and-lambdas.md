@@ -34,6 +34,29 @@ union(pegs)
 A call takes one block: a `&blk` argument and a `do` or `{ }` block together are the compile
 error `unexpected-block`.
 
+**Which call a block belongs to**, when a call written without parentheses has another call
+among its arguments, is as in Ruby: a `do ... end` block is the outer call's, a `{ }` block
+the nearest call's. Parentheses say it outright.
+
+```kupcad
+def twice(list)
+  list.map { |v| yield(v) * 2 }
+end
+
+sizes = [1, 2]
+a = twice sizes do |v|             # the block is twice's
+  v + 1
+end
+b = twice sizes.map { |v| v * 10 } do |v|  # { } is map's, do ... end is twice's
+  v + 1
+end
+puts a.inspect # [4, 6]
+puts b.inspect # [22, 42]
+```
+
+So `puts list.map do |v| ... end` gives the block to `puts`, which takes none: write
+`puts(list.map do |v| ... end)`, braces, or keep the result in a variable first.
+
 ## yield and block_given?
 
 Inside a method, `yield(args)` runs the block the method was given and is the block's value.

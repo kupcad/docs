@@ -59,8 +59,6 @@ which is reported as not run. What a test prints is printed as the file's own ou
 `skip: "waiting on the new hinge"` says why; the report shows it (`skip name: reason`) and
 counts it as skipped, so it isn't forgotten. The value is the file's own code, so a test can
 be skipped on a condition: `test("exact volume", skip: CAD.config.engine == :manifold) do`.
-Without parentheses a `do` after a bare name goes to that name, so write a computed value
-in them.
 
 ```kupcad frame="none"
 test "the lid snaps on", skip: "waiting on the new hinge" do
