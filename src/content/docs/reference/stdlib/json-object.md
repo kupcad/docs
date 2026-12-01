@@ -2,7 +2,7 @@
 title: JsonObject
 description: The read-only object a JSON file's objects become, found by a String or a Symbol key, with fetch and dig that name the place in the file.
 sidebar:
-  order: 13
+  order: 15
 ---
 
 A `JsonObject` is a JSON object read from a file with `import_json` or an `import` of a

@@ -2,7 +2,7 @@
 title: GC
 description: The garbage collector of a script's memory, to run a collection or read how much it holds.
 sidebar:
-  order: 15
+  order: 17
 ---
 
 `GC` is the garbage collector of the script's memory: the strings, arrays, maps and instances

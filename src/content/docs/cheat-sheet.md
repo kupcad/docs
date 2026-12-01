@@ -89,9 +89,15 @@ shape.center                              # its box centred on the origin; cente
 shape.align(...)
 shape.repeat_linear(5, x: 10)             # copies in a row, united
 shape.repeat_polar(6)                     # copies round z, united
+
+t = Transform.new.rotate(z: 30).translate(x: 10)  # the same steps, as a value
+shape.transform(t)                        # the shape moved by them
+t.apply([30, 10, 0])                      # a point moved by them, a Vector; t.inverse undoes
+Vector.new(1, 2, 3) + [1, 0, 0]           # dot, cross, length, normalize, angle_to, lerp
 ```
 
-[Transforms](/reference/geometry/transforms/)
+[Transforms](/reference/geometry/transforms/) · [Transform](/reference/stdlib/transform/) ·
+[Vector](/reference/stdlib/vector/)
 
 ## Measuring
 

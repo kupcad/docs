@@ -258,17 +258,20 @@ puts corner.bbox.min.inspect                                 # [41, 9, 4]
 ## transform
 
 ```kupcad frame="none"
+shape.transform(transform)
 solid.transform([m00, m10, m20, m01, m11, m21, m02, m12, m22, tx, ty, tz])
 sketch.transform([m00, m10, m01, m11, tx, ty])
 ```
 
-Applies an affine matrix, given flat and column-major: the columns of the linear part, then the
-translation. A Solid takes 12 numbers, a Sketch 6.
+Moves the shape by a [Transform](/reference/stdlib/transform/), which is built with the names on
+this page (`Transform.new.rotate(z: 30).translate(x: 10)`) and lands the shape where those steps
+chained on it would; or applies an affine matrix, given flat and column-major: the columns of
+the linear part, then the translation. A Solid takes 12 numbers, a Sketch 6.
 
 **Returns:** the receiver's kind.
 
-**Raises:** `ValueError` for a singular matrix, which would flatten the shape, and for the wrong
-number of entries.
+**Raises:** `ValueError` for a singular matrix, which would flatten the shape, for the wrong
+number of entries, and for a Sketch given a Transform that moves it out of the XY plane.
 
 ```kupcad
 # x moves by y: a shear

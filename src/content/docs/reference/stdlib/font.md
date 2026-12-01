@@ -2,7 +2,7 @@
 title: Font
 description: A TrueType or OpenType font a script imported, to pass to text() as font:.
 sidebar:
-  order: 14
+  order: 16
 ---
 
 A `Font` is a TrueType or OpenType file a script imported, with `import_font` or an `import` of

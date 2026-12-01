@@ -2,7 +2,7 @@
 title: Random
 description: Seeded random numbers, the same every run, with rand, shuffle and sample.
 sidebar:
-  order: 12
+  order: 14
 ---
 
 `Random.new(seed)` makes a generator of random numbers from a seed. The same seed gives the
