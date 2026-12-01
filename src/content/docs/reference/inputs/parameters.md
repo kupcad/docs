@@ -190,7 +190,7 @@ place in it, refused the value, so it can mark that control.
 
 A host gives values by name. Each is read as the parameter's kind and checked by its rules.
 
-- **`-p name=value`** (`--param`) on `kupcad build`, `run` and `watch`, repeatable. The text
+- **`-p name=value`** (`--param`) on `kupcad build` and `run`, repeatable. The text
   after `=` is read as the kind (see [Kinds](#kinds)); text that no value of the kind reads as
   (`-p width=wide`) is a `TypeError`.
 - **`-P file.json`** (`--params`), repeatable: a JSON object of names and values, such as

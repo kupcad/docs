@@ -166,7 +166,7 @@ kupcad build part.kup -o part.3mf --bom bom.json # with the parts list
 kupcad build part.kup --split parts/            # each part to its own file
 kupcad check .                                  # lint
 kupcad fmt --write .                            # format
-kupcad watch part.kup -o part.stl               # rebuild on every change
+kupcad build part.kup -o part.stl --watch       # rebuild on every change
 ```
 
 [Engine settings](/reference/geometry/engine-settings/) · [Export](/reference/geometry/export/) ·

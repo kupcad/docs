@@ -23,7 +23,7 @@ The `.kupcad.json` that applies to a script is the one in the script's folder or
 folder above it, as git finds a repository, so a project's settings hold in every folder of it,
 and a subfolder's own hold for the files in it, whatever directory a command starts in:
 `kupcad check sub/a.kup` reads `sub/.kupcad.json` when there is one. `kupcad build`, `run`,
-`watch`, `check` and `fmt` each read the settings of each file they are given. The editor looks
+`check` and `fmt` each read the settings of each file they are given. The editor looks
 the same way from each document's folder, so it lints and formats as `kupcad check` and
 `kupcad fmt` do. `kupcad fmt --stdin` reads the current folder's.
 
@@ -77,11 +77,11 @@ the errors it rescues uses the reserve up and then stops.
 
 | Command | Memory limit | Instruction limit |
 |---|---|---|
-| `kupcad build`, `kupcad run` | `--memory-limit`, `KUPCAD_MEMORY_LIMIT`, `vm_memory_limit`, or none | none |
-| `kupcad watch`, the language server | `--memory-limit`, `KUPCAD_MEMORY_LIMIT`, `vm_memory_limit`, or 1 GiB | 100 million |
+| `kupcad build`, `kupcad run` (a single run) | `--memory-limit`, `KUPCAD_MEMORY_LIMIT`, `vm_memory_limit`, or none | none |
+| `kupcad build --watch`, `kupcad run --watch`, the language server | `--memory-limit`, `KUPCAD_MEMORY_LIMIT`, `vm_memory_limit`, or 1 GiB | 100 million |
 
 The limit comes from the first of these that is set: the `--memory-limit` option of `build`,
-`run`, `watch` and `lsp`; the `KUPCAD_MEMORY_LIMIT` environment variable; the project's
+`run` and `lsp`; the `KUPCAD_MEMORY_LIMIT` environment variable; the project's
 `vm_memory_limit`. The option and the variable take a whole number with a unit, `512MB` or
 `8GB` (`KB` and `B` too, 1024-based), or bytes alone. They are for whoever runs a project they
 didn't write: the desktop app and the VS Code extension pass their memory limit setting (8 GB

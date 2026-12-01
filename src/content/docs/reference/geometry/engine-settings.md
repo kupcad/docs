@@ -78,7 +78,7 @@ CAD.preview?
 ```
 
 `true` while the editor's or the playground's live preview runs the script (and for the hovers
-that read that run); `false` under `kupcad build`, `run` and `watch`. A script can leave out
+that read that run); `false` under `kupcad build` and `run`. A script can leave out
 detail only an export needs, as OpenSCAD's `$preview` lets one. What it builds then differs from
 the export, so keep the difference to detail.
 

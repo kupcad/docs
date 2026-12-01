@@ -20,7 +20,6 @@ kupcad fmt --write .                               # format them
 | [`build`](#kupcad-build) | Runs a script and exports its model. |
 | [`run`](#kupcad-run) | Runs a script for what it prints, writing no model. |
 | [`test`](#kupcad-test) | Runs the test blocks of scripts. |
-| [`watch`](#kupcad-watch) | Rebuilds a script whenever it, or a file it reads, changes. |
 | [`check`](#kupcad-check) | Reports syntax errors, compile errors and lint findings. |
 | [`fmt`](#kupcad-fmt) | Formats scripts. |
 | [`doc`](#kupcad-doc) | Prints a script's parameters and metadata as JSON. |
@@ -40,7 +39,7 @@ kupcad fmt --write .                               # format them
 - **Version.** `kupcad --version` (or `-V`) prints the version.
 - **Colour.** Output is coloured only on a terminal; piped or redirected output is plain.
   `NO_COLOR=1` turns colours off everywhere, and `CLICOLOR_FORCE=1` keeps them when redirected.
-- **Progress.** While `build`, `run`, `watch` (a rebuild), `check`, `fmt` and `pkg add` or
+- **Progress.** While `build` and `run` (each run under `--watch` too), `check`, `fmt` and `pkg add` or
   `install` work, a line on stderr says how far they are: a spinner with the stage and the time
   so far where how long is unknown (`⠹ Building part.kup · evaluating geometry 1.8s`), a bar where
   the work is counted (`[=========>          ] 46% Checking 23/49 files`, or a download of a
@@ -77,6 +76,7 @@ file next to the script, named after it (`-f` picks another format).
 | `-P`, `--params <file.json>` | Parameter values from a JSON object. Repeatable. |
 | `--memory-limit <size>` | The most script memory the run may hold, as `512MB` or `8GB`, in place of `KUPCAD_MEMORY_LIMIT` and the project's `vm_memory_limit`. See [Memory limits](/reference/tooling/configuration/#memory-limits). |
 | `--errors <text\|json>` | How a failure is told: in words (`text`, the default), or with one line of JSON last on stderr for a program that runs the build: `{"error": {"kind", "message", "file", "line", "column"}}`, the kind one of `settings`, `read` (a script or its folder that can't be opened too), `syntax`, `compile`, `runtime`, `export` and `write`. Its strings are UTF-8, a byte that isn't (a DXF layer named in its codepage) U+FFFD. |
+| `--watch` | Runs again on every change, writing the model each time: see [Watching for changes](#watching-for-changes). |
 
 The folders an output, the `--mtl` library, the `--bom` list and `--split` go in are made when
 they aren't there, so `-o build/part.stl` needs no `build/` first.
@@ -120,7 +120,7 @@ imports can write over the project's scripts or settings.
 ## kupcad run
 
 ```sh
-kupcad run <file.kup> [-p name=value]... [-P file.json]... [--memory-limit <size>] [--errors json]
+kupcad run <file.kup> [-p name=value]... [-P file.json]... [--memory-limit <size>] [--errors json] [--watch]
 ```
 
 Runs a script and writes no model. What it prints and the errors it raises are the result, for a
@@ -128,7 +128,8 @@ script that computes or checks rather than models. A model that is one Solid is 
 geometry kernel, as the editor's preview evaluates it, so a kernel error in it (a `polyhedron`
 that isn't closed) fails the run as it would a build. An Array or an Assembly of Solids is built
 but not evaluated, so a kernel error in one waits for `kupcad build`. The script can still write
-files itself with `export_*`. Takes `-p`, `-P`, `--memory-limit` and `--errors` as `build` does.
+files itself with `export_*`. Takes `-p`, `-P`, `--memory-limit`, `--errors` and
+[`--watch`](#watching-for-changes) as `build` does.
 
 ## kupcad test
 
@@ -170,22 +171,24 @@ mistyped path can't pass a CI job.
 In the editor, a `Run test` button above each test block and `Run all tests` above the first
 run this command in a terminal.
 
-## kupcad watch
+## Watching for changes
 
 ```sh
-kupcad watch <file.kup> [options]
+kupcad build <file.kup> [options] --watch
+kupcad run <file.kup> [options] --watch
 ```
 
-Builds a script, then rebuilds it whenever it, a module it imports or a file it reads as data
-changes; a file restored to an older version counts as a change. A data file that was missing,
-and a module an import couldn't read (a file not written yet, a package not installed), are
-watched until they appear: creating one, or `kupcad pkg install`, rebuilds. It takes `build`'s
-options, `--errors json` among them. With an export option (`-o`, `-f`, `--split`, `--bom`,
-...), each build that succeeds runs the script again and writes its model, even when only an
-import changed, for a slicer or viewer that reloads the files; without one it writes nothing. A
-failed build is reported as `build` reports it, syntax and compile errors with their file, line
-and column, and with `--errors json` the JSON line after each failure; watching goes on until
-the fix.
+With `--watch`, `build` and `run` run the script, then again whenever it, a module it imports
+or a file it reads as data changes; a file restored to an older version counts as a change. A
+data file that was missing, and a module an import couldn't read (a file not written yet, a
+package not installed), are watched until they appear: creating one, or `kupcad pkg install`,
+runs it again. The command's other options hold for every run, `--errors json` among them.
+The script itself runs each time, even when only an import changed. Under `build`, each run
+that succeeds writes the model as the export options say, for a slicer or viewer that reloads
+the files; under `run`, nothing is written, and what the script prints is shown each time. A
+failed run is reported as a single one is, syntax and compile errors with their file, line and
+column, and with `--errors json` the JSON line after each failure; watching goes on until the
+fix. `Ctrl+C` stops it. [`kupcad test --watch`](#kupcad-test) does the same for tests.
 
 A watched run stops after 100 million instructions and, unless `--memory-limit`,
 `KUPCAD_MEMORY_LIMIT` or the project's `vm_memory_limit` says otherwise, at 1 GiB of script

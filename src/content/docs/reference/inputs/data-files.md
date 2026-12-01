@@ -122,6 +122,6 @@ data:
 
 ## Rebuilds
 
-`kupcad watch` and the editor's preview watch the data files a run read, along with its
+`--watch` (of `kupcad build` and `run`) and the editor's preview watch the data files a run read, along with its
 modules: a change to one runs the scripts that read it again. A file that was missing at the
 last run is watched too, so creating it rebuilds.

@@ -101,7 +101,7 @@ Rescue only what you have an answer for; anything else should stop the build, lo
 
 ## The debugger
 
-`debugger()` on a line pauses a `kupcad build` or `kupcad watch` run from a terminal and gives
+`debugger()` on a line pauses a `kupcad build` run (with `--watch` or not) from a terminal and gives
 a prompt: evaluate an expression, list the locals, step to the next line, continue. Anywhere no
 one could answer — the editor, the playground, `kupcad run`, a pipe — it does nothing, so a
 forgotten `debugger()` never stalls a build. For the editor, `puts` and `.inspect` are the

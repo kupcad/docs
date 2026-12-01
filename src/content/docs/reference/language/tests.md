@@ -6,7 +6,7 @@ sidebar:
 ---
 
 A file's tests are `test` blocks at its top level: a name and a body that asserts. They are
-compiled to nothing by `kupcad build`, `run` and `watch`, by the editor's preview and when the
+compiled to nothing by `kupcad build` and `run`, by the editor's preview and when the
 file is imported, so a library's tests live in its own file and cost its users nothing.
 [`kupcad test`](/reference/tooling/cli/#kupcad-test) compiles and runs them.
 

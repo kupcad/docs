@@ -8,7 +8,7 @@ sidebar:
 These functions are called by name from anywhere in a script, with or without parentheses. Each
 is also a class method of `Kernel`: `Kernel.puts("x")` is `puts("x")`.
 
-**Where output goes.** Under `kupcad build`, `kupcad run` and `kupcad watch`, what these
+**Where output goes.** Under `kupcad build` and `kupcad run`, what these
 functions print goes to stderr, so it never mixes with a model written to stdout. A preview's
 run (in the editor, the desktop app or the playground) keeps it instead, for the console beside
 the model: the first 64 KiB of it.
@@ -233,8 +233,8 @@ puts n                                                         # 333833500
 debugger()
 ```
 
-Pauses the script and opens an interactive prompt on stderr, when `kupcad build` or
-`kupcad watch` runs from a terminal. Anywhere no one could answer it (piped input, `kupcad run`,
+Pauses the script and opens an interactive prompt on stderr, when `kupcad build` (with
+`--watch` or not) runs from a terminal. Anywhere no one could answer it (piped input, `kupcad run`,
 the language server, the viewport, the browser) it does nothing, so a forgotten breakpoint
 never stalls a build or an editor.
 

@@ -49,11 +49,13 @@ command exits 1 when one fails.
 ## Watch
 
 ```sh
-kupcad watch part.kup -o part.stl
+kupcad build part.kup -o part.stl --watch
+kupcad run part.kup --watch
 ```
 
-Rebuilds whenever the script, a file it imports or a data file it reads changes, and writes the
-export each time, for a slicer or viewer that reloads the file.
+`--watch` runs the script again whenever it, a file it imports or a data file it reads changes.
+Under `build` it writes the export each time, for a slicer or viewer that reloads the file;
+under `run` it shows what the script prints. `kupcad test --watch` does the same for tests.
 
 ## The editor
 
