@@ -67,9 +67,37 @@ inc = keep { |v| v + 1 }
 puts inc.call(1)                      # 2
 ```
 
+## to_s
+
+```kupcad frame="none"
+callable.to_s
+```
+
+The callable as `inspect` and `puts` show it: a Proc by its class, a Method with the method it
+is bound to.
+
+**Returns:** `String`.
+
+```kupcad
+double = ->(x) { x * 2 }
+puts double                       # #<Proc>
+puts [1, 2].method(:size).inspect # #<Method Array#size>
+```
+
 ## What else they answer
 
-Besides `call`, a Proc and a Method answer only [Object](/reference/stdlib/object/)'s
-methods. They have no `arity`, `parameters` or `curry`. `inspect` shows a Proc as
-`<Function>` and a Method as `<Bound Method>`. Since `call` is answered by the language rather
-than by a method, `respond_to?(:call)` is `false`; test `is_a?(Proc)` or `is_a?(Method)`.
+`Proc` and `Method` are classes with two methods of their own, `call` and `to_s`; the rest are
+[Object](/reference/stdlib/object/)'s. They have no `arity`, `parameters` or `curry`. To
+accept either a callable or a plain value, test `respond_to?(:call)`:
+
+```kupcad
+def resolve(size)
+  size.respond_to?(:call) ? size.call : size
+end
+
+puts resolve(5)          # 5
+puts resolve(-> { 2 + 3 }) # 5
+```
+
+A callable's own `call` is the callable: `f.method(:call)` is `f`. Like every built-in class,
+`Proc` and `Method` are sealed: `class Proc ... end` is the compile error `builtin-redefined`.

@@ -46,7 +46,8 @@ characters escaped as the lexer reads them; Symbols keep their colon; a Map is w
 `{x: 1}`, or `{"w" => 1}` for keys that aren't Symbols. A container that holds itself prints as
 `[...]` or `{...}`. A shape is shown by its class (`#<Solid>`), not by what it measures, which
 only the geometry kernel can work out. An instance of a class of your own is `#<Gear>` unless
-the class defines `inspect`. A lambda is `<Function>` and a bound method `<Bound Method>`.
+the class defines `inspect`. A lambda is `#<Proc>` and a bound method names what it is bound
+to, `#<Method Array#size>`.
 
 **Returns:** `String`.
 
@@ -89,8 +90,8 @@ value.respond_to?(name)
 Whether the value has a method named `name`, a Symbol or a String. For an instance, a field
 of that name (set with `@name`) counts too, and private methods count. A shape responds to the
 methods of its kind only: `cube(1).respond_to?(:extrude)` is `false`. A class responds to its
-class methods and to `new`. A lambda's `.call` is answered by the language, not by a method,
-so `respond_to?(:call)` is `false`: test `is_a?(Proc)` instead.
+class methods and to `new`. A lambda and a bound method respond to `call`, so
+`value.respond_to?(:call)` tells a callable from a plain value.
 
 **Returns:** `Boolean`.
 
