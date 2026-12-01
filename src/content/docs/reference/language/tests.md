@@ -16,6 +16,10 @@ file is imported, so a library's tests live in its own file and cost its users n
 test("name") do
   ...
 end
+
+test("name", skip: reason) do
+  ...
+end
 ```
 
 ```kupcad
@@ -37,6 +41,7 @@ puts bolt(10).genus   # 0
 | Part | Description |
 |---|---|
 | `"name"` | A string literal, not empty: what the report calls the test, and what `--filter` matches. |
+| `skip:` | Optional. Anything but `false` or `nil` skips the test; a String is the reason, shown in the report. |
 | block | The test's body, without parameters. |
 
 **The body is the file's own code**, run where the block stands, after the file's top level
@@ -50,17 +55,31 @@ kernel error (a measure of an impossible shape) fail that test, and the next one
 error that stops the run (a stack overflow, the memory limit, `--timeout`) ends the file,
 which is reported as not run. What a test prints is printed as the file's own output is.
 
+**A test is skipped by its own `skip:`.** `skip: true` leaves its body out of the run, and
+`skip: "waiting on the new hinge"` says why; the report shows it (`skip name: reason`) and
+counts it as skipped, so it isn't forgotten. The value is the file's own code, so a test can
+be skipped on a condition: `test("exact volume", skip: CAD.config.engine == :manifold) do`.
+Without parentheses a `do` after a bare name goes to that name, so write a computed value
+in them.
+
+```kupcad frame="none"
+test "the lid snaps on", skip: "waiting on the new hinge" do
+  assert_near(lid.bbox.size[0], 40)
+end
+```
+
 **Only the file run has tests that run.** A file it imports has its `test` blocks compiled to
 nothing, so a library's tests run from its own folder and never from a project that uses it.
 
 **Running some of them.** `kupcad test --filter <text>` runs the tests whose name contains the
 text and counts the rest as skipped; in the editor, the `Run test` button above a block runs
-that one, and `Run all tests` above the first runs the file's. `--format json` gives the
-report as one document, for a CI job to read.
+that one, and `Run all tests` above the first runs the file's. `--fail-fast` stops at the
+first failure, and `--watch` runs the tests again whenever a file they depend on changes.
+`--format json` gives the report as one document, for a CI job to read.
 
 **Raises:** the compile error `invalid-test` for a test block inside a `def`, a class, a block
 or a branch, for a `test(...)` without a block, for a name that isn't a string literal or is
-an empty one, for a second argument, and for a block with parameters; `kupcad check` reports it too. `test` is a
+an empty one, for an argument after it other than `skip:`, and for a block with parameters; `kupcad check` reports it too. `test` is a
 built-in name, as `cube` is: assigning it or writing a `def test` is `builtin-redefined`.
 
 ```kupcad frame="none"

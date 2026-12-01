@@ -133,7 +133,7 @@ files itself with `export_*`. Takes `-p`, `-P`, `--memory-limit` and `--errors` 
 ## kupcad test
 
 ```sh
-kupcad test [<file|dir>...] [--filter <text>] [--format text|json] [--memory-limit <size>] [--timeout <time>]
+kupcad test [<file|dir>...] [--filter <text>] [--fail-fast] [--watch] [--format text|json] [--memory-limit <size>] [--timeout <time>]
 ```
 
 Runs the [test blocks](/reference/language/tests/) of the files named, and of every `.kup` file
@@ -152,15 +152,19 @@ tests/bolt_test.kup
 ```
 
 A test fails by an assertion (`assert`, `assert_equal`, `assert_near`), by any other error
-raised in its body, or by a kernel error, and the next test runs; an error that stops the run
+raised in its body, or by a kernel error, and the next test runs. A test its own
+[`skip:`](/reference/language/tests/#test) skips is listed as `skip name: reason` and counted
+as skipped. An error that stops the run
 (a syntax error, an error outside any test, the memory limit) ends the file, reported as not
 run. Exit 1 when a test fails, when a file doesn't run, or when no file holds a test, so a
 mistyped path can't pass a CI job.
 
 | Option | Does |
 |---|---|
-| `--filter <text>` | Runs only the tests whose name contains `<text>`; the rest are counted as skipped (`1 passed, 0 failed, 3 skipped in 1 file`). |
-| `--format json` | Writes one JSON document to stdout instead of the report: `passed`, `failed`, `skipped`, `files`, `files_failed`, and `results`, each file's `path`, whether it `ran`, and its `tests` with `name`, `status` (`passed`, `failed`, `skipped`, or `stopped` when the run ended inside it), and for a failure its `failure` text and the `line` and `column` it was raised at. |
+| `--filter <text>` | Runs only the tests whose name contains `<text>`; the rest are counted as skipped (`1 passed, 0 failed, 3 skipped in 1 file`) and not listed. |
+| `--fail-fast` | Stops at the first test that fails or file that doesn't run: the tests after it in its file are counted as skipped, the files after it aren't run, and the report ends with `Stopped at the first failure (--fail-fast): 2 files not run`. |
+| `--watch` | Runs the tests, then again whenever something they depend on changes: a `.kup` file under the paths named, a module one of them imports (wherever it is), a file one reads as data, or a new file in a test file's folder. Every file runs again each time; `Ctrl+C` stops. |
+| `--format json` | Writes one JSON document to stdout instead of the report: `passed`, `failed`, `skipped`, `files`, `files_failed`, and `results`, each file's `path`, whether it `ran`, and its `tests` with `name`, `status` (`passed`, `failed`, `skipped`, or `stopped` when the run ended inside it), for a failure its `failure` text and the `line` and `column` it was raised at, and for a test skipped by its own `skip:` with a reason, its `skip_reason`. |
 | `--memory-limit <size>`, `--timeout <time>` | As `run` takes them, for each file. |
 
 In the editor, a `Run test` button above each test block and `Run all tests` above the first
