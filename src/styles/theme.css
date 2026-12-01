@@ -99,6 +99,13 @@
   height: auto;
   color: var(--sl-color-text);
 }
+/* One too wide to shrink to a phone's width stops shrinking and scrolls sideways there */
+.kc-diagram-wide {
+  overflow-x: auto;
+}
+.kc-diagram-wide svg {
+  min-width: 35rem;
+}
 .kc-diagram figcaption {
   margin-top: 0.25rem;
   font-size: var(--sl-text-sm);

@@ -65,6 +65,7 @@ export default defineConfig({
         },
         { label: 'Tooling', items: [{ autogenerate: { directory: 'reference/tooling' } }] },
         { label: 'Glossary', slug: 'glossary' },
+        { label: 'Contributing', slug: 'contributing' },
       ],
     }),
     // The playground an example opens on the page is a Svelte component

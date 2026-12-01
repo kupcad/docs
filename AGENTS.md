@@ -58,6 +58,9 @@ implementation, the `kupcad` repo (`core/src/stdlib/manifest.zig`, `core/src/std
   header's) doesn't pass through it, so it sets the same attributes itself.
 - Terse and present tense. No implementation details a script can't see, and nothing hidden
   from scripts (`on_face`, `Workplane`).
+- `contributing.md` is the one page about how KupCAD is built. It points into the `kupcad` repo
+  (`CONTRIBUTING.md`, the architecture docs beside the code) and copies nothing from them but the
+  overview picture, so there is nothing here to keep in step with the code.
 
 ## Deployment
 
