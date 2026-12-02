@@ -1,8 +1,8 @@
 ---
-title: 10. Performance
+title: 11. Performance
 description: Keeping a model quick to preview and to build — resolution where it counts, fewer and bigger booleans, geometry that is only built when it is used, and where the time goes.
 sidebar:
-  order: 10
+  order: 11
 ---
 
 A script that takes a second to preview is a pleasure to work on; one that takes twenty is

@@ -1,8 +1,8 @@
 ---
-title: 8. Structuring a script
+title: 9. Structuring a script
 description: Keeping a model readable as it grows — from one script to methods, classes, files and packages, and when each step is worth taking.
 sidebar:
-  order: 8
+  order: 9
 ---
 
 Every build in this section fits on two screens, and that is where a script should stay. When a

@@ -2,10 +2,10 @@
 title: Where next
 description: What these pages left out, and where each thing is explained.
 sidebar:
-  order: 12
+  order: 13
 ---
 
-Six builds and five chapters don't cover the language, and weren't meant to. This is what they
+Seven builds and five chapters don't cover the language, and weren't meant to. This is what they
 skipped, and where it is.
 
 ## More to build

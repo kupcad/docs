@@ -1,8 +1,8 @@
 ---
-title: 9. Data-driven models
+title: 10. Data-driven models
 description: Models that take their shape from data — structured parameters, JSON files in, parts lists out, and a build that runs on every push.
 sidebar:
-  order: 9
+  order: 10
 ---
 
 A slider is one number. Real models often take a *list*: the holes in a plate, the gears in a

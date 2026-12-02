@@ -1,11 +1,11 @@
 ---
-title: 7. Designing for the printer
+title: 8. Designing for the printer
 description: Orientation, overhangs, clearances, wall thicknesses, cutting all the way through, and checking fits in the script before anything is printed.
 sidebar:
-  order: 7
+  order: 8
 ---
 
-A model is right when it prints right. The six builds each made a choice for the printer; this
+A model is right when it prints right. The seven builds each made a choice for the printer; this
 page collects them, and adds what KupCAD can check for you.
 
 ## Orientation
@@ -44,6 +44,7 @@ the gaps the builds use, for PLA on a typical 0.4 mm nozzle at 0.2 mm layers:
 | A plug in a hole: pushes in, stays | 0.2 – 0.3 mm | [Honeycomb wall](/mastering/honeycomb-wall/), `clearance: 0.3` |
 | Parts that turn, printed in place | 0.3 – 0.4 mm | [Hinge](/mastering/hinge/), `clearance: 0.3` |
 | A thread that turns freely | 0.3 – 0.5 mm | [Screw-top jar](/mastering/screw-top-jar/), `clearance: 0.4` |
+| A press fit: pushes on, holds by the plastic giving | 0 to 0.1 mm into each other | [Building brick](/mastering/building-brick/), `grip: 0` |
 | A lid that lifts off | 0.2 mm each side | [Project box](/examples/) |
 
 Make the gap a parameter, as every build does, so the person printing can tune it without

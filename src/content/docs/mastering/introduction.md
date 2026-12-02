@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: Six real parts built step by step, then the craft around them — designing for the printer, structuring a big script, data, performance and quality — for people who already know the basics.
+description: Seven real parts built step by step, then the craft around them — designing for the printer, structuring a big script, data, performance and quality — for people who already know the basics.
 sidebar:
   order: 0
 ---
@@ -8,12 +8,14 @@ sidebar:
 The guides teach KupCAD one idea at a time. This section is for when you know the ideas and
 want to make things with them. It has two halves.
 
-The first half is six builds, each a real object, made from the first line to the last with a
+The first half is seven builds, each a real object, made from the first line to the last with a
 picture at every step: a fan wheel, a honeycomb storage wall with an insert for it, a hinge that
-prints in one piece, a parabolic dish, a spiral staircase, and a jar with a screw-on lid. They
-get harder as they go, and each one introduces something the ones before didn't need: trimming
-with an intersection, positions computed by a method, print-in-place clearances, geometry from a
-formula, sweeps along points, threads.
+prints in one piece, a parabolic dish, a spiral staircase, a jar with a screw-on lid, and a toy
+brick that stacks. The first six get harder as they go, and each one introduces something the
+ones before didn't need: trimming with an intersection, positions computed by a method,
+print-in-place clearances, geometry from a formula, sweeps along points, threads. The seventh is
+a small part built with care: its sizes worked out from one another, its fit measured, and
+tests to keep it so, which is where the second half begins.
 
 The second half is about the craft: how to design a part so it prints, how to keep a script
 readable when it grows past a screen, how to drive a model from data and build it in CI, how
@@ -52,11 +54,12 @@ under a script runs it on the page.
 | 4 | [Parabolic dish](/mastering/parabolic-dish/) | A curve from a formula, lambdas, a section from two point lists, revolve |
 | 5 | [Spiral staircase](/mastering/spiral-staircase/) | Resolution, sketch intersections, copies placed by index, a sweep along points |
 | 6 | [Screw-top jar](/mastering/screw-top-jar/) | A turned body with an even wall, threads that fit, a twisted grip, mass, parameter groups |
-| 7 | [Designing for the printer](/mastering/designing-for-the-printer/) | Orientation, overhangs, clearances, walls, cutting through, checking fits in the script |
-| 8 | [Structuring a script](/mastering/structuring-a-script/) | From a script to methods, classes, files and packages, and when each is worth it |
-| 9 | [Data-driven models](/mastering/data-driven-models/) | Structured parameters, JSON in and out, parts lists, building in CI |
-| 10 | [Performance](/mastering/performance/) | Resolution, slices, fewer booleans, lazy geometry, measuring, memory, the engines |
-| 11 | [Keeping it correct](/mastering/keeping-it-correct/) | Lint, format, assertions, errors, the debugger, scripts as tests |
+| 7 | [Building brick](/mastering/building-brick/) | A plan drawn flat, grids of copies, sizes worked out from other sizes, a press fit, test blocks |
+| 8 | [Designing for the printer](/mastering/designing-for-the-printer/) | Orientation, overhangs, clearances, walls, cutting through, checking fits in the script |
+| 9 | [Structuring a script](/mastering/structuring-a-script/) | From a script to methods, classes, files and packages, and when each is worth it |
+| 10 | [Data-driven models](/mastering/data-driven-models/) | Structured parameters, JSON in and out, parts lists, building in CI |
+| 11 | [Performance](/mastering/performance/) | Resolution, slices, fewer booleans, lazy geometry, measuring, memory, the engines |
+| 12 | [Keeping it correct](/mastering/keeping-it-correct/) | Lint, format, assertions, errors, the debugger, scripts as tests |
 | | [Where next](/mastering/where-next/) | What these pages left out, and where it is |
 
 Next: [Fan wheel](/mastering/fan-wheel/).

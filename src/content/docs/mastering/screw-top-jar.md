@@ -431,4 +431,4 @@ assemble(name: "Screw-top jar", parts: [jar, lid.translate(z: lift)])
 [mass](/reference/geometry/inspection/#mass) · [Engine settings](/reference/geometry/engine-settings/) ·
 [Parameters](/reference/inputs/parameters/)
 
-Next: [Designing for the printer](/mastering/designing-for-the-printer/).
+Next: [Building brick](/mastering/building-brick/).

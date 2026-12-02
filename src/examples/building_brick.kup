@@ -1,0 +1,108 @@
+# @title Building brick
+# @description A stud-and-tube toy brick of any size: the tubes, posts and ribs underneath sized from the studs they hold, and the grip checked by the script's own tests
+
+studs_long = param(
+  :studs_long,
+  default: 4,
+  validate: { min: 1, max: 12 },
+  step: 1,
+  title: "Studs long",
+)
+studs_wide = param(
+  :studs_wide,
+  default: 2,
+  validate: { min: 1, max: 6 },
+  step: 1,
+  title: "Studs wide",
+)
+plates = param(
+  :plates,
+  default: 3,
+  validate: { min: 1, max: 9 },
+  step: 1,
+  title: "Height in plates",
+  description: "A plate is 1, a brick 3",
+)
+grip = param(
+  :grip,
+  default: 0,
+  validate: { min: -0.2, max: 0.2 },
+  step: 0.05,
+  unit: "mm",
+  title: "Grip",
+  description: "How far the underside presses into a stud: 0 touches, more holds harder, less frees it",
+)
+
+# The system's sizes. Everything else follows from them.
+pitch = 8 # stud to stud
+plate_h = 3.2
+stud_d = 4.8
+stud_h = 1.7
+wall = 1.2
+rib_w = 0.6
+# Each side stops this short of the grid, so bricks side by side don't bind
+play = 0.1
+
+length = studs_long * pitch
+width = studs_wide * pitch
+height = plates * plate_h
+
+# What is under a brick holds the studs of the brick below by touching them, so its sizes are
+# the room the studs leave: a tube between four studs, a post between two, and the walls'
+# ribs out to a stud's side.
+tube_d = pitch * Math.sqrt(2) - stud_d + 2 * grip
+post_d = pitch - stud_d + 2 * grip
+reach = (pitch - stud_d) / 2 + grip
+
+# A 4.8 mm stud drawn with the default handful of edges isn't round enough to fit anything
+CAD.config(resolution: { segments: 48 })
+
+# `shape` at every stud position of an `nx` by `ny` grid
+def grid(shape, nx, ny)
+  shape.repeat_linear(nx, x: pitch).repeat_linear(ny, y: pitch)
+end
+
+# The brick's outline, `inset` in from the grid on every side
+def outline(inset)
+  square([length - 2 * inset, width - 2 * inset]).translate(inset, inset)
+end
+
+# The underside, drawn flat: the walls, a rib on them beside every stud, and between the
+# studs tubes, or posts when the brick is one stud wide
+bars = grid(square([rib_w, width]).translate((pitch - rib_w) / 2, 0), studs_long, 1) +
+  grid(square([length, rib_w]).translate(0, (pitch - rib_w) / 2), 1, studs_wide)
+band = outline(play) - outline(reach)
+plan = outline(play).shell(wall) + (bars & band)
+if studs_long > 1 && studs_wide > 1
+  tube = circle(d: tube_d) - circle(d: stud_d)
+  plan += grid(tube.translate(pitch, pitch), studs_long - 1, studs_wide - 1)
+elsif studs_long > 1
+  plan += grid(circle(d: post_d).translate(pitch, pitch / 2), studs_long - 1, 1)
+elsif studs_wide > 1
+  plan += grid(circle(d: post_d).translate(pitch / 2, pitch), 1, studs_wide - 1)
+end
+
+top = outline(play).extrude(wall).translate(z: height - wall)
+body = plan.extrude(height - wall) + top
+studs = grid(
+  cylinder(d: stud_d, h: stud_h).translate(pitch / 2, pitch / 2, height),
+  studs_long,
+  studs_wide,
+)
+brick = (body + studs).named("brick").material(color: "#C0392B")
+
+test("a brick is as big as its studs and plates say") do
+  assert_near(brick.bbox.size, [length - 2 * play, width - 2 * play, height + stud_h])
+end
+
+test("the brick above holds the studs of the one below") do
+  below = studs.translate(z: -height)
+  assert_near(body.min_gap(below, 1), [-grip, 0].max, tolerance: 0.01)
+  assert((body & below).volume < 0.05 * below.volume) { "the underside cuts deep into the studs" }
+end
+
+test("bricks side by side don't bind") do
+  assert_near(brick.min_gap(brick.translate(x: length), 1), 2 * play, tolerance: 0.001)
+end
+
+brick

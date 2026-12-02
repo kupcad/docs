@@ -1,8 +1,8 @@
 ---
-title: 11. Keeping it correct
+title: 12. Keeping it correct
 description: The tools that catch a wrong model before it is printed — lint, the formatter, assertions and warnings, errors you can rescue, the debugger, and test blocks.
 sidebar:
-  order: 11
+  order: 12
 ---
 
 A CAD script can be wrong in ways a program can't: it runs, it exports, and the part doesn't
