@@ -425,7 +425,7 @@ assemble(
 ```
 
 [rotate](/reference/geometry/transforms/#rotate) · [Array](/reference/stdlib/array/) ·
-[Booleans](/reference/geometry/booleans/) · [Engine settings](/reference/geometry/engine-settings/) ·
+[Booleans](/reference/geometry/booleans/) · [CAD.config](/reference/geometry/engine-settings/#cadconfig) ·
 [min_gap](/reference/geometry/inspection/#min_gap) · [assert](/reference/stdlib/kernel/#assert) ·
 [3MF](/reference/geometry/export/#3mf) · [kupcad build](/reference/tooling/cli/#kupcad-build)
 

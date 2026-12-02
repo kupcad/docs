@@ -637,7 +637,7 @@ brick
 [Booleans](/reference/geometry/booleans/) · [Control flow](/reference/language/control-flow/) ·
 [min_gap](/reference/geometry/inspection/#min_gap) · [Tests](/reference/language/tests/) ·
 [assert_near](/reference/stdlib/kernel/#assert_near) ·
-[Engine settings](/reference/geometry/engine-settings/) ·
+[CAD.config](/reference/geometry/engine-settings/#cadconfig) ·
 [Parameters](/reference/inputs/parameters/)
 
 Next: [Designing for the printer](/mastering/designing-for-the-printer/).

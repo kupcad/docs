@@ -294,7 +294,7 @@ handrail = circle(d: rail_d).sweep(handrail_points).named("handrail").material(c
 assemble(name: "Spiral staircase", parts: [column, handrail] + flight)
 ```
 
-[Engine settings](/reference/geometry/engine-settings/) · [Booleans](/reference/geometry/booleans/) ·
+[CAD.config](/reference/geometry/engine-settings/#cadconfig) · [Booleans](/reference/geometry/booleans/) ·
 [sweep, helix](/reference/geometry/sweeps/) · [assemble](/reference/geometry/assemblies/) ·
 [Parts lists](/reference/geometry/assemblies/#parts-lists) · [Range](/reference/stdlib/range/)
 

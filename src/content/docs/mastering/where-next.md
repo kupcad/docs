@@ -38,7 +38,7 @@ countersunk holes, text on a face, a printed thread, modifying an STL, building 
 | Maps, Strings, Symbols, Ranges, Math | [Standard library](/reference/stdlib/kernel/) |
 | What differs from Ruby | [Coming from Ruby or OpenSCAD](/guides/language/coming-from/), [Ruby differences](/reference/language/ruby-differences/) |
 | The language server, the viewport, the editor | [Language server](/reference/tooling/language-server/), [Tooling](/guides/language/tooling/) |
-| Exact geometry and STEP | [Engine settings](/reference/geometry/engine-settings/#the-b-rep-engine-today) |
+| Exact geometry and STEP | [STEP](/reference/geometry/export/#step), [what it builds today](/reference/geometry/engine-settings/#the-b-rep-engine-today) |
 
 ## Everything, on one page
 

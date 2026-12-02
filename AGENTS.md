@@ -50,6 +50,11 @@ implementation, the `kupcad` repo (`core/src/stdlib/manifest.zig`, `core/src/std
 - The guides (`start/`, `guides/`, `mastering/`, `recipes/`) are tutorials: one idea a page, plain words,
   each page ending with the script so far and links into the reference; they never repeat a
   method's parameter table.
+- The guides and the cheat sheet don't name the geometry engines, and no script in them sets
+  `engine:`: which engine builds a model is KupCAD's to choose by what is being made. They say
+  what a reader sees (a STEP file holds exact faces and curves, a mesh format triangles) and
+  link to `CAD.config` or to "what a STEP export builds today"; the engines are the
+  reference's (`reference/geometry/engine-settings.md`, `shapes.md`) and the glossary's.
 - Lengths are millimetres and angles degrees. Prose is British English, as the kupcad repo's
   docs are (colour, centre); identifiers are as the language spells them (`color:`, `center`).
 - Links are absolute with a trailing slash: `/reference/geometry/solids/#cube`. A Markdown link

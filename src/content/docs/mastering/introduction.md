@@ -58,7 +58,7 @@ under a script runs it on the page.
 | 8 | [Designing for the printer](/mastering/designing-for-the-printer/) | Orientation, overhangs, clearances, walls, cutting through, checking fits in the script |
 | 9 | [Structuring a script](/mastering/structuring-a-script/) | From a script to methods, classes, files and packages, and when each is worth it |
 | 10 | [Data-driven models](/mastering/data-driven-models/) | Structured parameters, JSON in and out, parts lists, building in CI |
-| 11 | [Performance](/mastering/performance/) | Resolution, slices, fewer booleans, lazy geometry, measuring, memory, the engines |
+| 11 | [Performance](/mastering/performance/) | Resolution, slices, fewer booleans, lazy geometry, measuring, memory, STEP files |
 | 12 | [Keeping it correct](/mastering/keeping-it-correct/) | Lint, format, assertions, errors, the debugger, scripts as tests |
 | | [Where next](/mastering/where-next/) | What these pages left out, and where it is |
 

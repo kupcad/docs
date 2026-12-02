@@ -428,7 +428,7 @@ assemble(name: "Screw-top jar", parts: [jar, lid.translate(z: lift)])
 
 [Paths](/reference/geometry/paths/) · [shell](/reference/geometry/modifiers/#shell) ·
 [revolve, sweep](/reference/geometry/sweeps/) · [material](/reference/geometry/appearance/#material) ·
-[mass](/reference/geometry/inspection/#mass) · [Engine settings](/reference/geometry/engine-settings/) ·
+[mass](/reference/geometry/inspection/#mass) · [CAD.config](/reference/geometry/engine-settings/#cadconfig) ·
 [Parameters](/reference/inputs/parameters/)
 
 Next: [Building brick](/mastering/building-brick/).

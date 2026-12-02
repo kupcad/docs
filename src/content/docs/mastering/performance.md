@@ -114,16 +114,16 @@ them; let go of what is done (`reduce` instead of collecting, then joining) and 
 list of cutters rather than the list of results. `max_vertices` in `CAD.config` caps what one
 operation may produce, which turns a runaway resolution into an error instead of a wait.
 
-## The two engines
+## STEP files
 
-The default engine builds meshes, and everything on these pages runs on it. The B-Rep engine
-(`CAD.config(engine: :brep)`) builds exact geometry for STEP export; it covers boxes, cylinders,
-polyhedra, the basic sketches and hulls today, and reports what it can't do by name rather than
-guessing. A geometry parameter means the same on both, so a model written for one isn't
-rewritten for the other. [Engine settings](/reference/geometry/engine-settings/) has what the
-B-Rep engine supports.
+STL, 3MF and glTF hold a model as triangles, and everything on these pages builds that way. A
+STEP file holds exact faces and curves instead, so `kupcad build part.kup -o part.step` builds
+the same script exactly. Nothing in the script changes, and a size or a resolution means the
+same either way. Exact building is still being written: it does part of what these pages
+use, and it names what it can't build yet rather than guessing. The reference lists
+[what a STEP export builds today](/reference/geometry/engine-settings/#the-b-rep-engine-today).
 
-[Engine settings](/reference/geometry/engine-settings/) · [benchmark](/reference/stdlib/kernel/#benchmark) ·
+[CAD.config](/reference/geometry/engine-settings/#cadconfig) · [benchmark](/reference/stdlib/kernel/#benchmark) ·
 [Booleans](/reference/geometry/booleans/) · [Sweeps](/reference/geometry/sweeps/) ·
 [Configuration](/reference/tooling/configuration/)
 

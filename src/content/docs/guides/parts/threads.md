@@ -81,4 +81,4 @@ revolve and sweep, methods and repetition, assemblies and drawings. The
 ## In the reference
 
 [helix](/reference/geometry/sweeps/#helix) · [loft](/reference/geometry/sweeps/#loft) ·
-[shell](/reference/geometry/modifiers/#shell) · [Engine settings](/reference/geometry/engine-settings/)
+[shell](/reference/geometry/modifiers/#shell) · [CAD.config](/reference/geometry/engine-settings/#cadconfig)

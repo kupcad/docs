@@ -175,5 +175,5 @@ kupcad fmt --write .                            # format
 kupcad build part.kup -o part.stl --watch       # rebuild on every change
 ```
 
-[Engine settings](/reference/geometry/engine-settings/) · [Export](/reference/geometry/export/) ·
+[CAD.config](/reference/geometry/engine-settings/#cadconfig) · [Export](/reference/geometry/export/) ·
 [Command line](/reference/tooling/cli/)
