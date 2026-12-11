@@ -165,8 +165,9 @@ still being written. Today it builds:
   or `:miter` joins, an outline that touches itself at a point gets a cap on both tips there,
   as a hair-thin crossing would, wherever the sketch is placed; one that misses touching by a
   few millionths of a mm can be refused, its caps' sides a sliver from the band;
-- the convex hull of sketches of straight edges (`hull`); one with arcs is refused, as the hull
-  of a curved solid is, rather than hulled through its arcs' extreme points;
+- the convex hull of sketches (`hull`), exact: where it runs along a circle its edge is that
+  arc, joined to the next by their tangent line (the mesh engine hulls the circle's segments, so
+  its hull is short of the exact one by their chords);
 - a sketch's outlines (`export_svg` and `export_dxf`, each arc drawn exact), its `contains?`, and
   whether it is convex;
 - their extrusions (`extrude(h)`, so `cube(round_r:)` with its edges truly rounded, and
@@ -244,9 +245,8 @@ Everything else is a `NotImplementedError` that names what is missing and sugges
 `engine: :manifold`, rather than a stand-in answer:
 
 - shapes and operations: `extrude(twist:)`, `extrude(scale:)`, `helix`, `loft`; booleans,
-  `trim_by_plane` and `split_by_plane` of solids with curved faces; hulls of curved solids and of
-  sketches with arcs; a solid's `offset`, `shell` and `round_edges` and `minkowski` (Minkowski
-  sums), `project`.
+  `trim_by_plane` and `split_by_plane` of solids with curved faces; hulls of curved solids; a
+  solid's `offset`, `shell` and `round_edges` and `minkowski` (Minkowski sums), `project`.
 
 Each of these turns on as Locus implements it. `kupcad check` reports what the B-Rep engine can't do
 yet before the script runs ([`brep-unsupported`](/reference/tooling/lint-rules/)).
