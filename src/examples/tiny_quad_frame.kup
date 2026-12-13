@@ -1,0 +1,110 @@
+# @title Tiny quadcopter frame
+# @description A one-piece frame for a palm-sized quadcopter: four cups for 7 mm brushed motors, joined by quarter-circle arcs round a honeycombed tray for the board and battery
+#
+# Beatle-1 by Bogdan Penkovsky (https://www.thingiverse.com/thing:4708493, designed in
+# https://penkovsky.com/post/beatle/), licensed Creative Commons Attribution (CC BY). Converted
+# from its OpenSCAD source (rev 1.2) to KupCAD, with the motor spacing, the motor size and the
+# tray's width as parameters, and the tray's length following the spacing.
+
+diagonal = param(
+  :diagonal,
+  default: 92,
+  validate: { min: 70, max: 130 },
+  unit: "mm",
+  title: "Motor diagonal",
+  description: "From one motor's centre to the opposite one's",
+)
+motor_d = param(
+  :motor_d,
+  default: 7,
+  validate: { min: 6, max: 8.5 },
+  step: 0.5,
+  unit: "mm",
+  title: "Motor diameter",
+)
+cup_h = param(
+  :cup_h,
+  default: 6.5,
+  validate: { min: 4, max: 16.5 },
+  step: 0.5,
+  unit: "mm",
+  title: "Motor cup height",
+)
+tray_w = param(
+  :tray_w,
+  default: 23,
+  validate: { min: 15, max: 40 },
+  unit: "mm",
+  title: "Tray width",
+)
+
+shell = 0.8 # every wall
+slack = 0.1 # round the motor
+arc_w = 1.2 # the arcs between the motors
+arc_h = 3.6
+
+# A motor sits half the motors' spacing from the centre along x and y
+half_dist = Math.sqrt(2) * diagonal / 4
+# Each arc is a quarter circle through two neighbouring motors, about a point as far beyond
+# them as the frame's centre is on this side: its radius is half the diagonal, less 5 mm, so it
+# runs just inside the motors' centres and meets their cups (41 mm at the original 92)
+arc_r = diagonal / 2 - 5
+# The tray reaches 1 mm into the arcs at each end, which hold it (46 mm at the original 92)
+tray_l = 2 * (2 * half_dist - arc_r - arc_w + 1 - shell)
+
+# A cup: an outline grown by the wall, extruded, less the outline itself above a floor
+def open_box(outline, h)
+  outline.offset(shell).extrude(h) - outline.extrude(h).translate(z: shell)
+end
+
+# A cup for one motor, with a hole in its floor for the contacts and a slot for the wires
+def motor_cup(h)
+  open_box(circle(d: motor_d + slack), h)
+    .difference([
+      cylinder(d: 6, h: h, center: true),
+      cube([motor_d, 2.5, h * 3], center: true).translate(motor_d / 4, 0, 0),
+    ])
+end
+
+# A quarter circle of the frame's rim
+def rim_arc
+  square([arc_w, arc_h]).translate(arc_r, 0).revolve(90)
+end
+
+# Hexagons in rows, each row shifted a quarter of a hexagon up or down
+def honeycomb(cols, rows, d1, d2)
+  hexagons = (-cols..cols)
+    .to_a
+    .flat_map do |i|
+      shift = i.even? ? d1 / 4 : -d1 / 4
+      (-rows..rows).map { |j| circle(d: d1, sides: 6).translate(i * d1, j * d2 + shift) }
+    end
+  hexagons.reduce { |a, b| a + b }
+end
+
+# The tray: a low open box, its floor a honeycomb, its long sides cut low for the battery strap
+def platform(size)
+  outline = square(size, center: true, round_r: 5)
+  floor = (honeycomb(6, 4, 4.1, 4.9) & square(
+    [size[0] - 2.5, size[1] - 2.5],
+    center: true,
+    round_r: 6,
+  ))
+    .extrude(10).translate(z: -0.5)
+  sides = [-1, 1].map { |s| cube([11, 40, 8], center: true).translate(12.5 * s, 0, shell + 4) }
+  open_box(outline, arc_h).difference([floor] + sides)
+end
+
+parts = [platform([tray_l, tray_w])]
+[1, -1].each do |i|
+  [1, -1].each do |j|
+    parts.push(
+      motor_cup(cup_h).rotate(-45 * i * j - 90 * j).translate(half_dist * i, half_dist * j, 0),
+    )
+    parts.push(
+      rim_arc.rotate(45 * i + 90 * j).translate(half_dist * j * (i + 1), half_dist * j * (i - 1), 0),
+    )
+  end
+end
+
+union(parts).named("frame").material(color: "#1F6F8B")
