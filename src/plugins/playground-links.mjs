@@ -5,7 +5,7 @@
 // playground on the page), and "Open in playground". A block marked ```kupcad aside shows its
 // picture beside the code instead, where the page is wide enough (the landing page's). The
 // playground on kupcad.org reads the script from the address's fragment, `#code=` and the
-// script's UTF-8 in base64url (the website repository's src/lib/share.js), so it never reaches a
+// script's UTF-8 in base64url (the kupcad.org repository's src/lib/share.js), so it never reaches a
 // server.
 
 import { definePlugin } from '@expressive-code/core';
