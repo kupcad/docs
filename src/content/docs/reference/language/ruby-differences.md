@@ -81,7 +81,8 @@ See [Control flow](/reference/language/control-flow/).
 - **`rescue` has no `else` clause, and a bare `raise` doesn't raise again**: write `raise e`.
 - **Recursion has fixed limits**: 100,000 calls deep, 200 nested inside built-ins. Past either,
   `Call stack overflow` stops the run and can't be rescued. See
-  [Recursion](/reference/language/methods/#recursion).
+  [Recursion](/reference/language/methods/#recursion), and [Limits](/reference/language/limits/)
+  for every other fixed limit.
 - **No `retry`, `alias` or `__method__`.** A script is deterministic, so a `retry` with nothing
   changed would fail again forever: write the fallback in the `rescue` clause. For a second
   name, define it: `def d = self.diameter`. All three read as undefined variables, so they fail

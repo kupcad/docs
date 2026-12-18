@@ -212,4 +212,5 @@ puts bolt(10).bbox.z_size   # 10
 
 A method may call itself up to 100,000 calls deep, and up to 200 calls nested inside built-ins
 (a method that a block given to `map` or `each` calls again). Past either, the run stops with
-`Call stack overflow`, which `rescue` doesn't catch.
+`Call stack overflow`, which `rescue` doesn't catch. [Limits](/reference/language/limits/) lists
+these with the language's other limits.
