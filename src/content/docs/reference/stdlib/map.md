@@ -123,9 +123,11 @@ How many entries the Map holds. **Returns:** `Number`.
 
 ```kupcad frame="none"
 m.empty?
+m.blank?
 ```
 
-Whether it holds no entries. **Returns:** `Boolean`.
+Whether it holds no entries; `blank?` says the same of a Map (it differs on a String, where
+spaces alone are blank: [String](/reference/stdlib/string/#blank)). **Returns:** `Boolean`.
 
 ### keys
 

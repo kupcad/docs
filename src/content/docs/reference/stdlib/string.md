@@ -47,6 +47,32 @@ s.size
 
 The number of characters (not bytes): `"héllo".length` is `5`. **Returns:** `Number`.
 
+### empty?
+
+```kupcad frame="none"
+s.empty?
+```
+
+Whether the String has no characters at all: `"".empty?` is `true`, `" ".empty?` is `false`.
+Every value answers it ([Object](/reference/stdlib/object/#empty)). **Returns:** `Boolean`.
+
+### blank?
+
+```kupcad frame="none"
+s.blank?
+```
+
+Whether the String is empty or nothing but spaces, tabs, carriage returns and line feeds: what
+`s.trim.empty?` says. A text parameter the user left out arrives as `""` from one host and as a
+few spaces from another; `blank?` reads both as none. Every value answers it: on anything but a
+String it is `empty?`, so `nil.blank?` is `true`
+([Object](/reference/stdlib/object/#blank)). **Returns:** `Boolean`.
+
+```kupcad
+label = param(:label, default: "")
+engraving = label.blank? ? nil : text(label, size: 8)
+```
+
 ### include?
 
 ```kupcad frame="none"

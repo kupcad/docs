@@ -60,7 +60,7 @@ puts true.invert                    # false
 ## nil
 
 `nil` answers only the methods every value has ([Object](/reference/stdlib/object/)):
-`nil.nil?` and `nil.empty?` are `true`, `nil.inspect` is `"nil"` and `nil.class` is
+`nil.nil?`, `nil.empty?` and `nil.blank?` are `true`, `nil.inspect` is `"nil"` and `nil.class` is
 `NilClass`. It has no `to_s`, `to_a` or `to_i`.
 
 `puts nil` prints `nil`, and so does `"#{nil}"`, where Ruby gives an empty string. Test for it

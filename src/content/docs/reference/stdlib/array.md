@@ -82,6 +82,22 @@ a.size
 
 How many items the Array has. **Returns:** `Number`.
 
+### empty?
+
+```kupcad frame="none"
+a.empty?
+a.blank?
+```
+
+Whether the Array has no items; `blank?` says the same of an Array (it differs on a String,
+where spaces alone are blank: [String](/reference/stdlib/string/#blank)). **Returns:** `Boolean`.
+
+```kupcad
+holes = []
+puts holes.empty?                     # true
+puts [nil].empty?                     # false: it holds an item, nil
+```
+
 ### slice
 
 ```kupcad frame="none"

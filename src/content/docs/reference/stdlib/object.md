@@ -131,6 +131,26 @@ puts 0.empty?                         # false
 puts (cube(2) - cube(5)).empty?       # true
 ```
 
+## blank?
+
+```kupcad frame="none"
+value.blank?
+```
+
+Whether the value holds nothing worth reading: `empty?`, except that a String of nothing but
+spaces, tabs, carriage returns and line feeds is blank too, as `"   ".trim.empty?` says. For a
+text parameter the user may leave out, which one host gives as `""` and another as a few spaces.
+
+**Returns:** `Boolean`.
+
+```kupcad
+puts "  ".blank?                      # true
+puts "  ".empty?                      # false
+puts nil.blank?                       # true
+puts [].blank?                        # true
+puts 0.blank?                         # false
+```
+
 ## method
 
 ```kupcad frame="none"
