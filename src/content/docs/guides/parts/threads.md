@@ -69,7 +69,9 @@ A build's time shows in the status line. What makes it long:
 - **Sweeps round many corners** and text with many glyphs.
 
 While working, keep the resolution low and raise it to export. The viewer shows how long each
-run took, so you can see what a change costs.
+run took, so you can see what a change costs: the script's run and the model's build together,
+and, once the build took a second or more, the two apart (a shape is built as it is shown, so a
+slow boolean lands in the build, not in the run).
 
 ## The guide ends here
 
