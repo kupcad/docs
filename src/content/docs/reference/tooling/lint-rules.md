@@ -37,6 +37,7 @@ its id: `"off"`, `"info"`, `"warning"` or `"error"`.
 | [`segments-as-sides`](#segments-as-sides) | warning | `segments:` 3 to 8 on a cylinder or circle. |
 | [`brep-unsupported`](#brep-unsupported) | warning | Something the B-Rep engine can't do yet, after `engine: :brep`. |
 | [`shape-mismatch`](#shape-mismatch) | **error** | A method or operator used on a kind of shape that doesn't have it. |
+| [`prefer-import`](#prefer-import) | info | A file with a fixed name read by a call where an import would declare it. |
 
 `kupcad check --help` lists the rules too.
 
@@ -178,6 +179,22 @@ hook = line([0, 0], [10, 0])
 hook.extrude(3)            # extrude isn't a Path's method: close it or stroke it first
 square(2).volume
 cube(2).close
+```
+
+### prefer-import
+
+A file whose name is written out, read by an `import_*` call among the script's own statements
+(not inside a method, a block or a branch), with only the keywords an import's `with { }` takes,
+written out (`repair:`, `layers:`). An import reads the same file, declared at the top where the
+editor and `kupcad watch` see it before the script runs. A suggestion, so it is `info`, and it
+has no fix: the call's path is from the project's directory, the import's from the importing
+file, so the path may need changing.
+
+```kupcad frame="none"
+scan = import_stl("scan.stl")               # as `import scan from "./scan.stl"`
+cuts = import_dxf("plate.dxf", layers: "cut")
+insert = import_stl("inserts/m#{size}.stl") # decided as the script runs: left alone
+lines = import_svg("logo.svg", paths: true) # an import can't say paths:
 ```
 
 ## Suppressing findings

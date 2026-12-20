@@ -18,7 +18,7 @@ names the place in its file when a key is missing.
 ```
 
 ```kupcad
-machine = import_json("machine.json")
+import machine from "./machine.json"
 machine[:name]                     # "braider"
 machine["name"]                    # "braider": the same entry
 machine.dig(:gears, 0, :teeth)     # 12
@@ -119,7 +119,7 @@ way down, keyed by the file's Strings. Changing it changes nothing the file gave
 **Returns:** `Map`.
 
 ```kupcad
-machine = import_json("machine.json")
+import machine from "./machine.json"
 machine.keys                       # ["name", "gears"]
 machine.each { |key, value| puts key }
 gears = machine.to_h["gears"]      # an Array of Maps, free to change

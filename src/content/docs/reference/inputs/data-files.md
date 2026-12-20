@@ -18,6 +18,11 @@ plate = machine.fetch(:plate, nil)       # nil: the file has no plate
 gears
 ```
 
+An import is the way to read a file whose name the script knows: it is declared at the top,
+where the editor and `kupcad watch` see it before the script runs, and its path is from the
+importing file. `import_json` reads one whose name the script decides as it runs, such as a
+file per parameter value.
+
 ## import_json
 
 ```kupcad frame="none"

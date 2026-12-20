@@ -10,16 +10,47 @@ cut, combined, measured and exported like any other.
 
 ```kupcad
 import scan from "./scan.stl"
+import bracket from "./parts/bracket.obj"
 
-bracket = import_obj("parts/bracket.obj")
 scan.difference(bracket.translate(x: 5))
 ```
+
+An import is the way to read a file whose name the script knows: it is declared at the top,
+where the editor and `kupcad watch` see it before the script runs, and its path is from the
+importing file. The functions below read a file whose name, or whether it is needed at all, the
+script decides as it runs:
+
+```kupcad frame="none"
+size = param(:size, default: 3)
+insert = import_stl("inserts/m#{size}.stl")
+```
+
+## Importing a file
+
+An import of a file whose name ends in `.stl`, `.obj`, `.3mf`, `.step` or `.stp` (in any case)
+reads it as a mesh instead of running it as a module. The path is relative to the importing
+file, and a mesh is named bare, without braces, since it has no names in it. `with { }` says
+more about it:
+
+```kupcad
+import scan from "./scan.bin" with { type: "stl" }
+import plate from "./plate.data" with { type: :"3mf", repair: false }
+scan + plate
+```
+
+- `type:` reads a file named otherwise: `"stl"`, `"obj"`, `"3mf"` or `"step"`, as a String or a
+  Symbol.
+- `repair:` is the function's, below: `repair: false` refuses a mesh that isn't closed instead
+  of mending it. It is written out, `true` or `false`, since the file is read before the script
+  runs.
+
+`import { part } from "./gear.stl"` is the syntax error `file-import-names`, and a key
+`with { }` doesn't take, or `repair:` on a file that isn't a mesh, is `import-attribute`.
 
 ## import_stl
 
 ```kupcad frame="none"
 import_stl(path, repair: true)
-import name from "./file.stl"
 ```
 
 Reads an STL file, binary or ASCII. A file is binary when its header's triangle count fits its
@@ -42,7 +73,6 @@ can't be mended (or `repair: false` is given).
 
 ```kupcad frame="none"
 import_obj(path, repair: true)
-import name from "./file.obj"
 ```
 
 Reads a Wavefront OBJ file. Each object (`o`) is a mesh of its own and the Solid is their union,
@@ -63,7 +93,6 @@ Parameters, return value and errors are as for [`import_stl`](#import_stl).
 
 ```kupcad frame="none"
 import_3mf(path, repair: true)
-import name from "./file.3mf"
 ```
 
 Reads a 3D Manufacturing Format package. The Solid is what the package's build places: each
@@ -84,27 +113,10 @@ Parameters, return value and errors are as for [`import_stl`](#import_stl).
 
 ```kupcad frame="none"
 import_step(path)
-import name from "./file.step"
 ```
 
 STEP import is not available yet: `import_step`, and an import of a `.step` or `.stp` file,
 raise `NotImplementedError`.
-
-## Importing by file name
-
-An import of a file whose name ends in `.stl`, `.obj`, `.3mf`, `.step` or `.stp` (in any case)
-reads it as a mesh instead of running it as a module. The path is relative to the importing
-file, and a mesh is named bare, without braces, since it has no names in it.
-`with { type: ... }` reads a file named otherwise:
-
-```kupcad
-import scan from "./scan.bin" with { type: "stl" }
-import plate from "./plate.data" with { type: :"3mf" }
-scan + plate
-```
-
-The types are `"stl"`, `"obj"`, `"3mf"` and `"step"`, as Strings or Symbols.
-`import { part } from "./gear.stl"` is the syntax error `file-import-names`.
 
 ## Units
 

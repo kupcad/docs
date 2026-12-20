@@ -11,17 +11,37 @@ and its curves stay curves, so a drawing exported again has the same circles and
 
 ```kupcad
 import outline from "./bracket.dxf"
+import cuts from "./bracket.dxf" with { layers: ["cut", "holes"] }
 
 bracket = outline.extrude(4)
-gasket = import_dxf("bracket.dxf", layers: ["cut", "holes"]).offset(-0.5).extrude(1)
+gasket = cuts.offset(-0.5).extrude(1)
 [bracket, gasket.translate(z: 10)]
 ```
+
+An import is the way to read a drawing whose name the script knows: it is declared at the top,
+where the editor and `kupcad watch` see it before the script runs, and its path is from the
+importing file. The functions below read one whose name the script decides as it runs, and take
+what an import can't: a `tolerance:` from the script's settings, and `paths: true`, which gives
+the drawing's open lines instead of a Sketch.
+
+## Importing a file
+
+An import of a file whose name ends in `.dxf` or `.svg` (in any case) reads it as a drawing, a
+Sketch: `import plate from "./plate.dxf"` is `import_dxf` with the path taken from the importing
+file. `with { }` says more about it:
+
+- `type:` reads a file named otherwise: `"dxf"` or `"svg"`.
+- `layers:` is `import_dxf`'s, below: the layers to read, a String or an Array of Strings,
+  written out since the file is read before the script runs. A DXF file only: an SVG has no
+  layers.
+
+For `tolerance:` or `paths:`, use the function. A key `with { }` doesn't take, or `layers:` on a
+file that isn't a DXF, is the syntax error `import-attribute`.
 
 ## import_dxf
 
 ```kupcad frame="none"
 import_dxf(path, layers: nil, tolerance: nil, paths: false)
-import name from "./file.dxf"
 ```
 
 Reads an ASCII DXF file.
@@ -44,7 +64,6 @@ line.
 
 ```kupcad frame="none"
 import_svg(path, tolerance: nil, paths: false)
-import name from "./file.svg"
 ```
 
 Reads an SVG file.
@@ -59,13 +78,6 @@ Reads an SVG file.
 
 **Raises:** `ImportError` when the file can't be read or parsed, a number overflows where it is
 drawn, or with `paths: true` it has no open line.
-
-## Importing by file name
-
-An import of a file whose name ends in `.dxf` or `.svg` (in any case) reads it as a drawing:
-`import plate from "./plate.dxf"` is `import_dxf` with the path taken from the importing file.
-`with { type: "dxf" }` or `with { type: "svg" }` reads a file named otherwise. The import binds
-a Sketch; use the function for `layers:`, `tolerance:` or `paths:`.
 
 ## Outlines and holes
 

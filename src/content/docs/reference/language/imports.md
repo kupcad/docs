@@ -119,6 +119,11 @@ instead of running it as a module:
 
 `import logo from "./logo.stl"` is the same as `logo = import_stl(...)` with the path resolved
 from the importing file; the `import_*` functions read from the project's directory instead.
+An import is the way to read a file whose name the script knows: it is declared at the top,
+where the editor and `kupcad watch` see it before the script runs. The functions read one whose
+name, or whether it is needed, the script decides as it runs (`import_stl("inserts/m#{size}.stl")`),
+and the lint rule [`prefer-import`](/reference/tooling/lint-rules/#prefer-import) points out a
+call that could be an import.
 
 `with { type: ... }` says what a file is when its name doesn't, and wins over the extension.
 The type is `"kup"` (a module), `"stl"`, `"obj"`, `"3mf"`, `"step"`, `"json"`, `"font"`,
@@ -130,7 +135,19 @@ import machine from "./machine.data" with { type: :json }
 import { bolt } from "./bolt.txt" with { type: "kup" }
 ```
 
-`with { }` takes no other key (`with { version: 2 }` is the compile error `import-attribute`).
+Two more keys pass a function's keyword on, written out since the file is read before the
+script runs: `repair:` for a mesh (`with { repair: false }` refuses one that isn't closed, as
+[`import_stl`](/reference/inputs/meshes/#import_stl)'s does) and `layers:` for a DXF drawing
+(`with { layers: ["cut", "holes"] }`, as [`import_dxf`](/reference/inputs/drawings/#import_dxf)'s).
+
+```kupcad frame="none"
+import scan from "./scan.stl" with { repair: false }
+import cuts from "./bracket.dxf" with { layers: "cut" }
+```
+
+`with { }` takes no other key (`with { version: 2 }`, or `repair:` on a file that isn't a mesh,
+is the compile error `import-attribute`). For what depends on the run, a drawing's `tolerance:`,
+or what changes the value, its `paths: true`, use the function.
 A file gives one value, so naming it in braces is the compile error `file-import-names`, except
 for a JSON file, whose object's keys can be imported by name:
 `import { name, gears } from "./machine.json"`.

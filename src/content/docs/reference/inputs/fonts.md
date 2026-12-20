@@ -61,8 +61,10 @@ import name from "./file.otf"
 import name from "./file.bin" with { type: "font" }
 ```
 
-Reads a TrueType or OpenType font file, to pass to `text()` as `font:`. An import's path is
-relative to the importing file; `import_font`'s is from the project's directory.
+Reads a TrueType or OpenType font file, to pass to `text()` as `font:`. An import is the way to
+read a font whose name the script knows, declared where the tools see it before the script
+runs, its path from the importing file; `import_font` reads one whose name the script decides
+as it runs, its path from the project's directory.
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|

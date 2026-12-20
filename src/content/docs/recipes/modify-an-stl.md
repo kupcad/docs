@@ -26,7 +26,9 @@ scan.difference(holes)
 To put it in place first:
 
 ```kupcad frame="none"
-part = import_stl("scan.stl").center("xy").translate(z: -import_stl("scan.stl").bbox.z_min)
+import scan from "./scan.stl"
+
+part = scan.center("xy").translate(z: -scan.bbox.z_min)
 ```
 
 That centres it on the origin and sets it on the floor, which is where a printer wants it.
