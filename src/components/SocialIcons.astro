@@ -9,43 +9,39 @@ import { DOWNLOAD, IDE, WEBSITE } from '../links.mjs';
 
 const links = config.social || [];
 const out = [
-	{ label: 'kupcad.org', href: WEBSITE },
-	{ label: 'IDE', href: IDE },
-	{ label: 'Download', href: DOWNLOAD },
+  { label: 'kupcad.org', href: WEBSITE },
+  { label: 'IDE', href: IDE },
+  { label: 'Download', href: DOWNLOAD },
 ];
 ---
 
-{
-	out.map(({ label, href }) => (
-		<a {href} target="_blank" rel="noopener noreferrer" class="website sl-flex">
-			{label}
-		</a>
-	))
-}
-{
-	links.map(({ label, href, icon }) => (
-		<a {href} target="_blank" rel="me noopener noreferrer" class="sl-flex">
-			<span class="sr-only">{label}</span>
-			<Icon name={icon} />
-		</a>
-	))
-}
+{out.map(({ label, href }) => (
+  <a {href} target="_blank" rel="noopener noreferrer" class="website sl-flex">
+    {label}
+  </a>
+))}
+{links.map(({ label, href, icon }) => (
+  <a {href} target="_blank" rel="me noopener noreferrer" class="sl-flex">
+    <span class="sr-only">{label}</span>
+    <Icon name={icon} />
+  </a>
+))}
 
 <style>
-	@layer starlight.core {
-		a {
-			color: var(--sl-color-text-accent);
-			padding: 0.5em;
-			margin: -0.5em;
-		}
-		a:hover {
-			color: var(--sl-color-white);
-		}
-		.website {
-			align-items: center;
-			font-size: var(--sl-text-sm);
-			text-decoration: none;
-			white-space: nowrap;
-		}
-	}
+  @layer starlight.core {
+    a {
+      color: var(--sl-color-text-accent);
+      padding: 0.5em;
+      margin: -0.5em;
+    }
+    a:hover {
+      color: var(--sl-color-white);
+    }
+    .website {
+      align-items: center;
+      font-size: var(--sl-text-sm);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+  }
 </style>
