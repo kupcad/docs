@@ -20,14 +20,14 @@
     "@astrojs/starlight": "^0.43.3",
     "@astrojs/svelte": "^9.1.7",
     "@expressive-code/core": "^0.44.4",
-    "@kupcad/playground": "^0.1.17",
+    "@kupcad/playground": "^0.1.18",
     "astro": "^7.5.2",
     "satteri": "^0.11.7",
     "sharp": "^0.35.6",
     "svelte": "^5.62.0"
   },
   "devDependencies": {
-    "@kupcad/ui": "^0.1.17",
+    "@kupcad/ui": "^0.1.18",
     "@playwright/test": "^1.66.1",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
