@@ -66,11 +66,10 @@ to the second.
 
 ```kupcad frame="none"
 range.filter { |i| ... }
-range.select { |i| ... }
 range.reject { |i| ... }
 ```
 
-The values the block is truthy for (`filter`, or `select`), or false or nil for (`reject`),
+The values the block is truthy for (`filter`; Ruby's `select`), or false or nil for (`reject`),
 as an Array: an Array's `filter` and `reject` over the Range's values.
 
 **Returns:** an Array.
@@ -78,6 +77,27 @@ as an Array: an Array's `filter` and `reject` over the Range's values.
 ```kupcad
 puts (0...6).filter { |i| i.even? }.inspect   # [0, 2, 4]
 puts (0...6).reject { |i| i.even? }.inspect   # [1, 3, 5]
+```
+
+### each_with_index
+
+```kupcad frame="none"
+r.each_with_index { |i, index| ... }
+r.each_slice(n)
+r.zip(*others)
+r.flat_map { |i| ... }
+```
+
+An Array's methods over the Range's numbers: `each_with_index` gives each with its position (and
+returns the Range), `each_slice(n)` the numbers `n` at a time, `zip` them paired with the items
+of `others`, `flat_map` the block's Arrays joined. See [Array](/reference/stdlib/array/).
+
+**Raises:** `ValueError` for more than 10,000,000 numbers, as `to_a`.
+
+```kupcad
+puts (1..5).each_slice(2).inspect               # [[1, 2], [3, 4], [5]]
+puts (1..3).zip([:a, :b, :c]).inspect           # [[1, :a], [2, :b], [3, :c]]
+puts (1..3).flat_map { |i| [i, -i] }.inspect    # [1, -1, 2, -2, 3, -3]
 ```
 
 ### to_a
@@ -112,6 +132,29 @@ r.count { |x| ... }
 
 How many numbers the Range yields, worked out without iterating it; with a block, how many of
 them make the block truthy (`(1..10).count { |i| i.even? }` is `5`). **Returns:** `Number`.
+
+### sum
+
+```kupcad frame="none"
+r.sum
+r.sum { |i| ... }
+```
+
+The numbers added up, worked out without walking them, so a Range of any size sums at once
+(`(1..1_000_000_000).sum`); with a block, the block's results added up, as an Array's `sum`
+adds. 0 for an empty Range.
+
+**Returns:** `Number`. **Raises:** `RangeError` when the total is past the largest Number.
+
+### min
+
+```kupcad frame="none"
+r.min
+r.max
+```
+
+The least, or the greatest, number the Range yields; `nil` when it yields none
+(`(5..1).min`). **Returns:** `Number` or `nil`.
 
 ### include?
 
@@ -158,5 +201,7 @@ puts r.size              # 3
 puts r.include?(4)       # false
 puts r.last              # 4
 puts r.exclusive?        # true
+puts (1..100).sum        # 5050
+puts (0..10).step(3).max # 9
 puts (1..10).step(3).size   # 4
 ```

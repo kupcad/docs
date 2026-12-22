@@ -24,9 +24,10 @@ the items it covers, as [`slice`](#slice) does: `a[1..2]`, `a[1...3]`, `a[1..-1]
 `TypeError`: "Array index must be an integer, got String") and must already exist: assigning
 past the end is an `IndexError` (Ruby pads with `nil`); use [`push`](#push) to add.
 
-`+` joins two Arrays into a new one. `==` and `!=` compare by content, nested Arrays and Maps
-included, and so do `include?`, `count(x)`, `uniq` and `case`/`when`. There is no `-`, `*`,
-`&`, `|` or `<<`.
+`+` joins two Arrays into a new one, and `-` is the items of the first equal to none of the
+second's (`[3, 1, 4, 1] - [1]` is `[3, 4]`). `==` and `!=` compare by content, nested Arrays and
+Maps included, and so do `include?`, `count(x)`, `index(x)`, `uniq`, `tally`, `-` and
+`case`/`when`. There is no `*`, `&`, `|` or `<<`.
 
 ```kupcad
 a = [10, 20, 30, 40]
@@ -35,6 +36,7 @@ puts a[-1]                # 40
 puts a[1..2].inspect      # [20, 30]
 a[0] = 5
 puts (a + [50]).inspect   # [5, 20, 30, 40, 50]
+puts (a - [20, 40]).inspect   # [5, 30]
 puts [1, [2, 3]] == [1, [2, 3]]   # true
 ```
 
@@ -282,6 +284,18 @@ a.find { |item| ... }
 
 The first item the block is truthy for. **Returns:** the item, or `nil`.
 
+### index
+
+```kupcad frame="none"
+a.index(value)
+a.index { |item| ... }
+```
+
+The position of the first item equal (`==`) to `value`, or that makes the block truthy (Ruby's
+`find_index` too). **Returns:** `Number`, or `nil` when there is none.
+
+**Raises:** `ArgumentError` for both a value and a block, or neither.
+
 ### any?
 
 ```kupcad frame="none"
@@ -316,6 +330,8 @@ puts sizes.find { |s| s > 3 }        # 4
 puts sizes.all? { |s| s >= 3 }       # true
 puts sizes.count(4)                  # 2
 puts sizes.count { |s| s.odd? }      # 2
+puts sizes.index(4)                  # 1
+puts sizes.index { |s| s > 4 }       # 2
 ```
 
 ## Transforming
@@ -388,6 +404,73 @@ a.group_by { |item| ... }
 A Map from each key the block gives to the items that gave it, in their order. Keys compare as
 a Map's do, so equal pairs `[x, y]` group together. **Returns:** `Map`.
 
+### partition
+
+```kupcad frame="none"
+a.partition { |item| ... }
+```
+
+`[yes, no]`: the items the block is truthy for, and the rest, each in their order.
+**Returns:** `Array` of two Arrays.
+
+### tally
+
+```kupcad frame="none"
+a.tally
+```
+
+A Map from each distinct item (`==`) to how many times it occurs, in the order each first
+occurs: a parts list from a list of parts. **Returns:** `Map`.
+
+### take_while
+
+```kupcad frame="none"
+a.take_while { |item| ... }
+a.drop_while { |item| ... }
+```
+
+The items before the first that makes the block falsy (`take_while`), or from that one on
+(`drop_while`). **Returns:** `Array`.
+
+### rotate
+
+```kupcad frame="none"
+a.rotate(count = 1)
+```
+
+A copy with the first `count` items moved to the end, or the last `-count` to the front when it
+is negative: a polygon's points started at another corner. **Returns:** `Array`.
+
+**Raises:** `ArgumentError` when `count` isn't a whole number.
+
+### transpose
+
+```kupcad frame="none"
+a.transpose
+```
+
+The rows of an Array of equal-length Arrays as its columns: a grid's rows as its columns.
+**Returns:** `Array`.
+
+**Raises:** `TypeError` when an item isn't an Array, `IndexError` when two rows differ in length.
+
+### combination
+
+```kupcad frame="none"
+a.combination(size)
+a.product(*others)
+```
+
+`combination`: every choice of `size` items, in the order of their positions
+(`parts.combination(2)` is every pair, for clearance checks). `product`: every way of taking one
+item from the Array and one from each of `others`, the last moving fastest. Each choice is an
+Array.
+
+**Returns:** `Array` of Arrays.
+
+**Raises:** `ArgumentError` when `size` isn't a whole number of 0 or more, `TypeError` when one
+of `others` isn't an Array, `ValueError` when the result would hold more than 10,000,000 Arrays.
+
 ### to_h
 
 ```kupcad frame="none"
@@ -409,6 +492,13 @@ puts [1, 2, 3, 4].filter { |x| x.even? }.inspect   # [2, 4]
 puts [1, 2].zip([3, 4], [5]).inspect               # [[1, 3, 5], [2, 4, nil]]
 puts [1, 2, 3, 4].group_by { |x| x.odd? }.inspect  # {true => [1, 3], false => [2, 4]}
 puts [[:m3, 3], [:m4, 4]].to_h.inspect             # {m3: 3, m4: 4}
+puts [3, 1, 4, 1, 5].partition { |x| x.odd? }.inspect   # [[3, 1, 1, 5], [4]]
+puts [:m3, :m4, :m3].tally.inspect                 # {m3: 2, m4: 1}
+puts [3, 1, 4, 1].take_while { |x| x < 4 }.inspect  # [3, 1]
+puts [1, 2, 3, 4].rotate.inspect                   # [2, 3, 4, 1]
+puts [[1, 2], [3, 4]].transpose.inspect            # [[1, 3], [2, 4]]
+puts [1, 2, 3].combination(2).inspect              # [[1, 2], [1, 3], [2, 3]]
+puts [1, 2].product([:a, :b]).inspect              # [[1, :a], [1, :b], [2, :a], [2, :b]]
 ```
 
 ## Sorting
@@ -421,7 +511,8 @@ a.sort { |x, y| ... }
 ```
 
 A sorted copy. Without a block the items must be all Numbers or all Strings (Strings in byte
-order). With a block, any items, ordered by the block's result: a negative Number when `x`
+order), or instances of a class that defines `<=>` (see [Comparable](/reference/stdlib/comparable/)).
+With a block, any items, ordered by the block's result: a negative Number when `x`
 goes first, a positive one when `y` does, 0 when they tie (`x <=> y`).
 
 **Returns:** `Array`.
@@ -481,12 +572,21 @@ a.max
 a.min
 ```
 
-The greatest item, or the least: all Numbers or all Strings. **Returns:** the item, or `nil`
-for an empty Array.
+The greatest item, or the least: all Numbers, all Strings, or instances of a class that defines
+`<=>`. **Returns:** the item, or `nil` for an empty Array.
 
 **Raises:** `TypeError` for items of mixed or other kinds; `MathError` for a `NaN`;
 `ArgumentError` for a block, which Ruby takes as a comparator: use [`max_by`](#min_by) or
 [`sort`](#sort) with a block instead.
+
+### minmax
+
+```kupcad frame="none"
+a.minmax
+```
+
+`[min, max]`, as `min` and `max` give them; `[nil, nil]` for an empty Array.
+**Returns:** `Array`.
 
 ### reduce
 

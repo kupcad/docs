@@ -64,6 +64,7 @@ Division and `%` by zero are a `ZeroDivisionError`. See [Operators](/reference/l
 | Solids an `assemble` places (an assembly inside counted each time it is placed) | 100,000 | `ValueError` |
 | Arrays of shapes inside Arrays, in the model a script leaves | 64 levels | `ValueError` when it is exported |
 | Values `Range#to_a` and `Range#map` build | 10 million | `ValueError`: iterate with `each` instead |
+| Arrays `Array#combination` and `Array#product` build | 10 million | `ValueError` |
 | Characters `rjust` and `ljust` add, and the width of a `%` format | 1 million | `RangeError` |
 | `CAD.config(brep: { max_newton_trials: })` | 1 to 1,000 | `ArgumentError` |
 | `CAD.config(brep: { max_marching_steps: })` | 1 to 100,000 | `ArgumentError` |

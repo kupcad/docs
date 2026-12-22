@@ -178,6 +178,16 @@ m.stringify_keys
 A new Map whose String keys are Symbols, or whose Symbol keys are Strings. Only the Map's own
 keys change, not those of the Maps in it. **Returns:** `Map`.
 
+### slice
+
+```kupcad frame="none"
+m.slice(*keys)
+m.except(*keys)
+```
+
+A new Map of the entries under those keys, in the order given (`slice`; a key the Map hasn't is
+left out), or of the entries without them (`except`). `m` is left as it was. **Returns:** `Map`.
+
 ```kupcad
 defaults = { width: 20, depth: 10 }
 spec = defaults.merge({ width: 40 })
@@ -185,6 +195,8 @@ puts spec.inspect                   # {width: 40, depth: 10}
 spec.delete(:depth)
 puts spec.keys.inspect              # [:width]
 puts({ "w" => 1 }.symbolize_keys.inspect)   # {w: 1}
+puts defaults.slice(:depth).inspect          # {depth: 10}
+puts defaults.except(:depth).inspect         # {width: 20}
 ```
 
 ## Iteration
@@ -231,6 +243,15 @@ m.transform_values { |value| ... }
 
 A new Map of the same keys, each with the block's result for its value. **Returns:** `Map`.
 
+### transform_keys
+
+```kupcad frame="none"
+m.transform_keys { |key| ... }
+```
+
+A new Map of the same values, each under the block's result for its key; when two keys become
+one, the later entry's value is kept. **Returns:** `Map`.
+
 ```kupcad
 clearance = { m3: 3.4, m4: 4.5, m5: 5.5 }
 clearance.each { |size, d| puts "#{size}: #{d} mm" }
@@ -238,4 +259,81 @@ puts clearance.filter { |size, d| d < 5 }.keys.inspect       # [:m3, :m4]
 puts clearance.transform_values { |d| d + 0.2 }.inspect      # {m3: 3.6, m4: 4.7, m5: 5.7}
 labels = clearance.map { |size, d| "#{size}=#{d}" }
 puts labels.inspect                                          # ["m3=3.4", "m4=4.5", "m5=5.5"]
+```
+
+## Searching and ordering
+
+Ruby's Enumerable methods, the block given each entry's key and value. An entry they return is
+a `[key, value]` pair.
+
+### count
+
+```kupcad frame="none"
+m.count
+m.count { |key, value| ... }
+```
+
+How many entries there are, or how many make the block truthy. **Returns:** `Number`.
+
+### any?
+
+```kupcad frame="none"
+m.any?
+m.any? { |key, value| ... }
+m.all? { |key, value| ... }
+m.none? { |key, value| ... }
+```
+
+Whether any entry, every entry, or no entry makes the block truthy; without a block, whether the
+Map has entries (`any?`), `true` (`all?`), or has none (`none?`). Each stops at the first entry
+that settles the answer. **Returns:** `Boolean`.
+
+### find
+
+```kupcad frame="none"
+m.find { |key, value| ... }
+```
+
+The first entry the block is truthy for. **Returns:** `[key, value]`, or `nil`.
+
+### sort_by
+
+```kupcad frame="none"
+m.sort_by { |key, value| ... }
+m.min_by { |key, value| ... }
+m.max_by { |key, value| ... }
+```
+
+The entries ordered by the block's result (Numbers or Strings, as
+[`Array#sort_by`](/reference/stdlib/array/#sort_by) orders), or the entry with the least or the
+greatest; the first of equal ones. **Returns:** an `Array` of `[key, value]` pairs
+(`sort_by`), a `[key, value]` pair or `nil` (`min_by`, `max_by`).
+
+### sum
+
+```kupcad frame="none"
+m.sum { |key, value| ... }
+```
+
+The block's results added up, as [`Array#sum`](/reference/stdlib/array/#sum) adds; 0 for an
+empty Map. **Returns:** `Number`.
+
+### group_by
+
+```kupcad frame="none"
+m.group_by { |key, value| ... }
+```
+
+A Map from each group the block gives to its entries, `[key, value]` pairs in their order.
+**Returns:** `Map`.
+
+```kupcad
+stock = { bolt: 40, nut: 80, washer: 20 }
+puts stock.count { |part, n| n > 30 }                # 2
+puts stock.any? { |part, n| n == 0 }                 # false
+puts stock.find { |part, n| n > 50 }.inspect         # [:nut, 80]
+puts stock.sort_by { |part, n| n }.inspect           # [[:washer, 20], [:bolt, 40], [:nut, 80]]
+puts stock.min_by { |part, n| n }.inspect            # [:washer, 20]
+puts stock.sum { |part, n| n }                       # 140
+puts stock.transform_keys { |part| part.to_s }.inspect   # {"bolt" => 40, "nut" => 80, "washer" => 20}
 ```

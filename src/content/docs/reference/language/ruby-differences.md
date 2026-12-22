@@ -72,8 +72,17 @@ See [Control flow](/reference/language/control-flow/).
 - **Built-in classes are sealed**: `Solid`, `Number`, `Array`, `Math` and the rest can't be
   reopened, and the classes can't be subclassed. Only the error classes can be subclassed. See
   [Built-in classes are sealed](/reference/language/classes-and-modules/#built-in-classes-are-sealed).
-- **Operator methods can't be defined** (`def ==(other)`), and instances are equal only to
-  themselves.
+- **Operator methods can't be defined** (`def ==(other)`), except `<=>` for
+  [Comparable](/reference/stdlib/comparable/). Instances are equal only to themselves, and
+  `Comparable` gives no `==`: for values equal by content, use
+  [Data](/reference/stdlib/data/), whose records are equal by their members.
+- **One name for each method**: `filter`, not `select`; `reduce`, not `inject`; `index` with a
+  block, not `find_index`; `replace` replaces every occurrence, Ruby's `gsub` (Ruby's `replace`
+  swaps a String's whole content), and `sub` the first.
+- **`String#lines` drops the line ends** (`"a\nb\n".lines` is `["a", "b"]`), where Ruby keeps
+  them.
+- **No `Struct`**: [Data](/reference/stdlib/data/) makes records, which never change; a value
+  whose fields change is an ordinary class.
 - **No `extend` or `module_function`**; `include` takes a module in a class body.
 - **An index out of bounds is an `IndexError`** (`[1, 2][5]`), where Ruby gives `nil`.
 - **`NoMethodError` is not a kind of `NameError`.** See

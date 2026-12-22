@@ -81,6 +81,23 @@ s.include?(other)
 
 Whether `other` occurs in the String. **Returns:** `Boolean`.
 
+### index
+
+```kupcad frame="none"
+s.index(target, start = 0)
+```
+
+The position, in characters, of the first occurrence of `target` at or after `start` (counted
+from the end when negative); `nil` when there is none.
+
+**Returns:** `Number` or `nil`. **Raises:** `ArgumentError` when `start` isn't a whole number.
+
+```kupcad
+puts "M3x12".index("x")            # 2
+puts "a-b-c".index("-", 2)         # 3
+puts "M3x12".index("y").inspect    # nil
+```
+
 ### starts_with?
 
 ```kupcad frame="none"
@@ -119,6 +136,15 @@ s.downcase
 The String with its ASCII letters in upper case, or lower case. Other characters are kept as
 they are: `"ÉCOLE".downcase` is `"École"`. **Returns:** `String`.
 
+### capitalize
+
+```kupcad frame="none"
+s.capitalize
+```
+
+The String with its first letter in upper case and the rest in lower case (ASCII letters, as
+`upcase` and `downcase` change). **Returns:** `String`.
+
 ### reverse
 
 ```kupcad frame="none"
@@ -135,10 +161,24 @@ s.replace(target, replacement)
 
 The String with every occurrence of `target` replaced by `replacement`. An empty `target` is
 found before each character and at the end, as in Ruby: `"abc".replace("", "-")` is
-`"-a-b-c-"`. (Ruby's `replace` swaps the whole content; this one is closer to Ruby's `gsub`
-with a plain string.)
+`"-a-b-c-"`. (Ruby's `replace` swaps the whole content; this one is Ruby's `gsub` with a plain
+string, so there is no `gsub`.)
 
 **Returns:** `String`.
+
+### sub
+
+```kupcad frame="none"
+s.sub(target, replacement)
+```
+
+The String with the first occurrence of `target` replaced by `replacement`; the String as it
+is when there is none. An empty `target` is found at the start. **Returns:** `String`.
+
+```kupcad
+puts "M3-M4-M5".sub("-", " / ")       # M3 / M4-M5
+puts "M3-M4-M5".replace("-", " / ")   # M3 / M4 / M5
+```
 
 ### trim
 
@@ -150,16 +190,28 @@ s.strip
 The String without the spaces, tabs, carriage returns and line feeds at its ends.
 **Returns:** `String`.
 
+### lstrip
+
+```kupcad frame="none"
+s.lstrip
+s.rstrip
+```
+
+The String without those characters at its start (`lstrip`) or its end (`rstrip`) only.
+**Returns:** `String`.
+
 ### rjust
 
 ```kupcad frame="none"
 s.rjust(width, pad = " ")
 s.ljust(width, pad = " ")
+s.center(width, pad = " ")
 ```
 
 The String padded to `width` characters: `rjust` puts the padding before it (right-justifying
-it), `ljust` after. The padding repeats `pad`, cut to fit. A String already `width` long or
-longer is returned as it is.
+it), `ljust` after, `center` on both sides (the right side taking the one left over). The
+padding repeats `pad`, from its first character on each side, cut to fit. A String already
+`width` long or longer is returned as it is.
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
@@ -174,6 +226,7 @@ more than 1,000,000 characters would be added.
 ```kupcad
 puts "7".rjust(3, "0")     # 007
 puts "ab".ljust(5, "-.")   # ab-.-
+puts "lid".center(7, "*")  # **lid**
 puts "M3 bolt".replace("bolt", "screw")  # M3 screw
 puts "  lid \n".trim.inspect             # "lid"
 puts "Bracket".upcase                    # BRACKET
@@ -202,9 +255,19 @@ The characters, each a String (the same as `split("")`). **Returns:** `Array`.
 
 **Raises:** `ValueError` when the String isn't valid UTF-8.
 
+### lines
+
+```kupcad frame="none"
+s.lines
+```
+
+The lines of the String, without their line ends (`\n` or `\r\n`), where Ruby keeps them. A
+last line end starts no empty line. **Returns:** `Array` of Strings.
+
 ```kupcad
 puts "a,b,,c".split(",").inspect   # ["a", "b", "", "c"]
 puts "abc".chars.inspect           # ["a", "b", "c"]
+puts "base\nlid\n".lines.inspect    # ["base", "lid"]
 ```
 
 ## Converting

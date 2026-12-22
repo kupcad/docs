@@ -73,8 +73,12 @@ instance's other methods are called through `self.`: a bare name is read as a va
 from inside the class and its subclasses (see
 [Visibility](/reference/language/methods/#visibility)).
 
-Two instances are equal (`==`) only when they are the same object. Operator methods can't be
-defined: `def ==(other)` is a syntax error.
+Two instances are equal (`==`) only when they are the same object; a
+[Data](/reference/stdlib/data/) record is equal to another of its class with equal members.
+Operator methods can't be defined (`def ==(other)` is a syntax error), except `<=>`, which a
+class defines to be ordered: with `include Comparable` it gets `<`, `<=`, `>`, `>=`,
+`between?` and `clamp`, and Array's `sort`, `min` and `max` order its instances (see
+[Comparable](/reference/stdlib/comparable/)).
 
 ### to_s and inspect
 
@@ -97,7 +101,8 @@ puts b.inspect     # #<Bolt>
 ## Inheritance and super
 
 `class B < A` makes `B` a subclass of `A`: it inherits `A`'s methods and may redefine them. The
-superclass must be a class; anything else is a `TypeError`.
+superclass is any expression that gives a class, as in Ruby, so a record class with methods is
+`class Bearing < Data.define(:bore, :outer)`; anything but a class is a `TypeError`.
 
 Inside a method, `super` calls the same method one class up, above the class whose `def`
 contains the `super`:
@@ -204,7 +209,8 @@ can include. A module has no instances.
 - Plain `def`s are instance methods for classes that include the module.
 
 `include M` in a class body adds the module's methods to the class, after the class's own and
-before its superclass's. `include` takes a module and only inside a class body: anything else
+before its superclass's. The standard library has one module to include,
+[Comparable](/reference/stdlib/comparable/). `include` takes a module and only inside a class body: anything else
 is a `TypeError`.
 
 ```kupcad

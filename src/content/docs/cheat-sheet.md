@@ -146,6 +146,8 @@ wall = 3                                  # a variable; every number is one kind
 [1, 2, 3].map { |n| n * 2 }               # blocks; |(x, y)| unpacks a pair
 (0...6).map { |i| ... }                   # 0 to 5
 def post(h, d: 6) = cylinder(d: d, h: h)  # a method, one line; def ... end for more
+Bearing = Data.define(:bore, :outer)      # a record: Bearing.new(8, 22).outer, with(bore: 6)
+parts.tally                               # {part => count}; partition, combination(2), minmax
 x > 5 ? a : b                             # a choice; if / elsif / else / end, unless, case
 assert(wall > 1) { "too thin" }           # stop with a message
 assert_near(part.volume, 400)             # within the tolerance; assert_equal for exact values
@@ -155,7 +157,8 @@ import { bolt } from "./hardware.kup"     # another file's exports
 export bolt, M3
 ```
 
-[The language](/guides/language/first-script/) · [Reference](/reference/language/syntax/)
+[The language](/guides/language/first-script/) · [Reference](/reference/language/syntax/) ·
+[Data](/reference/stdlib/data/) · [Comparable](/reference/stdlib/comparable/)
 
 ## Settings and files
 

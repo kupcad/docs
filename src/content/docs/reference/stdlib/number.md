@@ -115,6 +115,24 @@ n.floor
 
 The greatest whole number not above `n`. **Returns:** `Number`.
 
+### truncate
+
+```kupcad frame="none"
+n.truncate(digits = 0)
+```
+
+The number cut toward zero to `digits` decimal places, which it takes as [`round`](#round)
+does. Without `digits` it is `to_i`.
+
+**Returns:** `Number`. **Raises:** `ValueError` when `digits` isn't finite.
+
+```kupcad
+puts 3.789.truncate       # 3
+puts -3.789.truncate      # -3
+puts 3.789.truncate(2)    # 3.78
+puts 1234.truncate(-2)    # 1200
+```
+
 ### abs
 
 ```kupcad frame="none"
@@ -122,6 +140,27 @@ n.abs
 ```
 
 The number without its sign. **Returns:** `Number`.
+
+### divmod
+
+```kupcad frame="none"
+n.divmod(d)
+```
+
+`[q, r]`: the quotient rounded down and the remainder `%` gives, so `q * d + r` is `n` and `r`
+takes the sign of `d`, as in Ruby. Handy for laying parts out in rows: the row and the column of
+the `i`th.
+
+**Returns:** `Array` of two Numbers. **Raises:** `ZeroDivisionError` when `d` is 0,
+`RangeError` when the quotient is past the largest Number.
+
+```kupcad
+puts 7.divmod(2).inspect      # [3, 1]
+puts -7.divmod(2).inspect     # [-4, 1]
+puts 7.5.divmod(2).inspect    # [3, 1.5]
+row, col = 7.divmod(3)
+puts "row #{row}, column #{col}"   # row 2, column 1
+```
 
 ### to_i
 
