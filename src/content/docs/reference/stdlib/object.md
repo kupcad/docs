@@ -138,7 +138,7 @@ value.blank?
 ```
 
 Whether the value holds nothing worth reading: `empty?`, except that a String of nothing but
-spaces, tabs, carriage returns and line feeds is blank too, as `"   ".trim.empty?` says. For a
+spaces, tabs, carriage returns and line feeds is blank too, as `"   ".strip.empty?` says. For a
 text parameter the user may leave out, which one host gives as `""` and another as a few spaces.
 
 **Returns:** `Boolean`.
@@ -203,13 +203,12 @@ side = 3.into { |n| n * n + 1 }   # 10
 
 ```kupcad frame="none"
 value.dup
-value.clone
 ```
 
 A shallow copy of an Array, a Map or an instance of a class of your own: a new container with
 its own elements, entries or fields, which hold the same values as the original's. Every other
 value is returned as it is: numbers, strings, symbols and shapes are values that never change,
-so a copy would be the same. `clone` is the same method.
+so a copy would be the same.
 
 **Returns:** a value of the receiver's class.
 

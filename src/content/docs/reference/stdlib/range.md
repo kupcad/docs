@@ -160,7 +160,6 @@ The least, or the greatest, number the Range yields; `nil` when it yields none
 
 ```kupcad frame="none"
 r.include?(x)
-r.cover?(x)
 ```
 
 Whether the Number `x` lies between the ends (the second end too for `..`). `x` need not fall

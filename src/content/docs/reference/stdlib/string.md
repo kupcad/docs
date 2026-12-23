@@ -63,7 +63,7 @@ s.blank?
 ```
 
 Whether the String is empty or nothing but spaces, tabs, carriage returns and line feeds: what
-`s.trim.empty?` says. A text parameter the user left out arrives as `""` from one host and as a
+`s.strip.empty?` says. A text parameter the user left out arrives as `""` from one host and as a
 few spaces from another; `blank?` reads both as none. Every value answers it: on anything but a
 String it is `empty?`, so `nil.blank?` is `true`
 ([Object](/reference/stdlib/object/#blank)). **Returns:** `Boolean`.
@@ -98,19 +98,17 @@ puts "a-b-c".index("-", 2)         # 3
 puts "M3x12".index("y").inspect    # nil
 ```
 
-### starts_with?
+### start_with?
 
 ```kupcad frame="none"
-s.starts_with?(prefix)
 s.start_with?(prefix)
 ```
 
 Whether the String begins with `prefix`. **Returns:** `Boolean`.
 
-### ends_with?
+### end_with?
 
 ```kupcad frame="none"
-s.ends_with?(suffix)
 s.end_with?(suffix)
 ```
 
@@ -120,7 +118,7 @@ Whether the String ends with `suffix`. **Returns:** `Boolean`.
 name = "bracket_left.kup"
 puts name.length                # 16
 puts name.include?("left")      # true
-puts name.starts_with?("brack") # true
+puts name.start_with?("brack")  # true
 puts name.end_with?(".kup")     # true
 ```
 
@@ -180,10 +178,9 @@ puts "M3-M4-M5".sub("-", " / ")       # M3 / M4-M5
 puts "M3-M4-M5".replace("-", " / ")   # M3 / M4 / M5
 ```
 
-### trim
+### strip
 
 ```kupcad frame="none"
-s.trim
 s.strip
 ```
 
@@ -228,7 +225,7 @@ puts "7".rjust(3, "0")     # 007
 puts "ab".ljust(5, "-.")   # ab-.-
 puts "lid".center(7, "*")  # **lid**
 puts "M3 bolt".replace("bolt", "screw")  # M3 screw
-puts "  lid \n".trim.inspect             # "lid"
+puts "  lid \n".strip.inspect            # "lid"
 puts "Bracket".upcase                    # BRACKET
 ```
 
