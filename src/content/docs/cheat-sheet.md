@@ -70,7 +70,7 @@ solid.project                             # its outline from above
 a + b                                     # union; also a.union(b), union([a, b, c])
 a - b                                     # difference; a.difference([b, c]) takes a list
 a & b                                     # intersection
-hull([a, b])                              # the convex hull
+a.hull(b)                                 # the convex hull; batch_hull([a, b, c]) for a list
 a.minkowski(b)                            # rounds a with b
 solid.shell(2)                            # hollow, walls 2 thick (slow on complex shapes)
 solid.round_edges(1)                      # outer edges rounded, size kept (slow on complex shapes)
