@@ -109,7 +109,8 @@ A JsonObject is read-only, and finds each key by its String or by the Symbol of 
   `KeyError: machine.json: gears[1] has no key "pitch" (its keys: module, teeth)`.
 - `fetch(key, default)` gives the default for a missing key.
 - `to_h` gives a Map that can be changed, its objects Maps and its Arrays copies, all the way
-  down, keyed by the file's Strings.
+  down, keyed by the file's Strings; `to_h.symbolize_keys(deep: true)` keys it by Symbols at
+  every level.
 
 Assigning to a key (`machine[:name] = "x"`) is a `TypeError`. The
 [JsonObject](/reference/stdlib/json-object/) page lists every method.

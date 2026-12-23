@@ -171,12 +171,21 @@ same key (in `m`'s place). `m` is left as it was. **Returns:** `Map`.
 ### symbolize_keys
 
 ```kupcad frame="none"
-m.symbolize_keys
-m.stringify_keys
+m.symbolize_keys(deep: false)
+m.stringify_keys(deep: false)
 ```
 
 A new Map whose String keys are Symbols, or whose Symbol keys are Strings. Only the Map's own
-keys change, not those of the Maps in it. **Returns:** `Map`.
+keys change, unless `deep: true`: then those of the Maps in it, and of the Maps in its Arrays,
+change too, at every level, each a new Map or Array. Data a JSON file gave (a JsonObject's
+`to_h`) is keyed by Strings at every level, which `symbolize_keys(deep: true)` makes Symbols.
+When two keys become one (`"a"` and `:a`), the later entry's value is kept. `m` is left as it
+was.
+
+**Returns:** `Map`.
+
+**Raises:** `ValueError` with `deep: true` past 256 levels of nesting, a Map that holds itself;
+`ArgumentError` for any other argument.
 
 ### slice
 
@@ -195,6 +204,8 @@ puts spec.inspect                   # {width: 40, depth: 10}
 spec.delete(:depth)
 puts spec.keys.inspect              # [:width]
 puts({ "w" => 1 }.symbolize_keys.inspect)   # {w: 1}
+nested = { "gear" => { "teeth" => 12 }, "holes" => [{ "d" => 3 }] }
+puts nested.symbolize_keys(deep: true).inspect   # {gear: {teeth: 12}, holes: [{d: 3}]}
 puts defaults.slice(:depth).inspect          # {depth: 10}
 puts defaults.except(:depth).inspect         # {width: 20}
 ```

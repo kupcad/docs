@@ -114,7 +114,8 @@ obj.to_h
 
 A Map of the object that a script can change: its objects Maps and its Arrays copies, all the
 way down, keyed by the file's Strings. Changing it changes nothing the file gave.
-`.symbolize_keys` turns its own keys into Symbols.
+`.symbolize_keys` turns its own keys into Symbols, and `.symbolize_keys(deep: true)` those at
+every level (see [Map](/reference/stdlib/map/#symbolize_keys)).
 
 **Returns:** `Map`.
 
