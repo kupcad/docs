@@ -242,11 +242,11 @@ At the prompt, an expression is evaluated in place, and these commands are avail
 
 | Command | Short | Does |
 |---|---|---|
-| `.step` | `.s` | Runs to the next line and stops again. |
+| `.step` | `.s` | Runs the line and stops before the next, so the line's result is there after it. |
 | `.continue` | `.c` | Resumes the script. Ctrl+D does the same. |
-| `.locals` | `.l` | Shows the local variables. |
+| `.locals` | `.l` | Shows the local variables of the method or block it stopped in; none at a script's top level. |
 | `.stack` | `.st` | Shows the call stack. |
-| `.globals` | `.g` | Shows the top-level variables. |
+| `.globals` | `.g` | Shows the top-level variables: the script's own, where it stopped outside a method. |
 | `.help` | `.h` | Lists the commands. |
 | `.quit` | `.q`, `.exit` | Stops the run, which then fails. Ctrl+C does the same. |
 

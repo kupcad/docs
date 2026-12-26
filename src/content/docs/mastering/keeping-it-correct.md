@@ -101,11 +101,66 @@ Rescue only what you have an answer for; anything else should stop the build, lo
 
 ## The debugger
 
-`debugger()` on a line pauses a `kupcad build` run (with `--watch` or not) from a terminal and gives
-a prompt: evaluate an expression, list the locals, step to the next line, continue. Anywhere no
-one could answer — the editor, the playground, `kupcad run`, a pipe — it does nothing, so a
-forgotten `debugger()` never stalls a build. For the editor, `puts` and `.inspect` are the
-tools: `puts section.bbox.inspect` after a suspicious line says what the sketch has become.
+When a number comes out wrong and you can't see why, stop the script there and look.
+`debugger()` on a line pauses `kupcad build` (with `--watch` or not) when it runs in a terminal,
+and gives a prompt where you can read any variable, evaluate any expression and go on line by
+line:
+
+```kupcad
+width = 40
+holes = 3
+plate = cube(x: width, y: 20, z: 4)
+spacing = width / (holes + 1)
+debugger()
+cuts = (1..holes).map { |i| cylinder(d: 3, h: 10).translate(i * spacing, 10, -1) }
+plate.difference(cuts)
+```
+
+```text
+$ kupcad build bracket.kup -o bracket.stl
+Break at line 5, col 1
+(dbg) > spacing
+10
+(dbg) > .globals
+--- User Globals ---
+holes: 3
+width: 40
+plate: #<Solid>
+spacing: 10
+...
+(dbg) > .step
+Break at line 6, col 9
+(dbg) > .step
+Break at line 7, col 1
+(dbg) > cuts.size
+3
+(dbg) > cuts[0].bbox.min
+[8.5, 8.5, -1]
+(dbg) > .continue
+Resuming execution...
+Successfully built bracket.stl (13284 bytes)
+```
+
+Anything that isn't a command is evaluated where the script stopped, so `spacing` prints the
+spacing and `cuts[0].bbox.min` says where the first hole is. A command starts with a dot:
+
+- `.step` (`.s`) runs one line and stops before the next, so a line's result is there one
+  step later: after the first `.step` above, `cuts` doesn't exist yet.
+- `.continue` (`.c`, or Ctrl+D) lets the script run on; `.quit` (`.q`, or Ctrl+C) stops the
+  build, which then fails.
+- `.globals` (`.g`) lists the script's own variables, and `.locals` (`.l`) a method's or a
+  block's, where the script stopped inside one; `.stack` (`.st`) shows how it got there.
+- `.help` (`.h`) lists them all; the [`debugger` reference](/reference/stdlib/kernel/#debugger)
+  has the full table.
+
+An assignment at the prompt changes the variable for the rest of the run, which is a quick way
+to try another value without editing the file. An expression that raises an error only prints
+it: the script stays paused, and the build carries on when you continue.
+
+Anywhere no one could answer the prompt (the editor's preview, the playground, `kupcad run`,
+a pipe in CI) `debugger()` does nothing, so one left in a script never stalls a build. There,
+`puts` and `.inspect` are the tools: `puts section.bbox.inspect` after a suspicious line says
+what the sketch has become.
 
 ## Tests
 
