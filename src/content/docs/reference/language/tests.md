@@ -44,10 +44,27 @@ puts bolt(10).genus   # 0
 | `skip:` | Optional. Anything but `false` or `nil` skips the test; a String is the reason, shown in the report. |
 | block | The test's body, without parameters. |
 
-**The body is the file's own code**, run where the block stands, after the file's top level
-has run: it reads the file's variables and methods, private ones included, and sets its
-variables as top-level code does, so a test that changes one changes it for the tests after
-it. The tests run in order; the file's model is left where it is, and nothing is built.
+**The body is a block**, run where it stands, after the file's top level has run: it reads the
+file's variables and methods, private ones included, and sets the file's variables, so a test
+that changes one changes it for the tests after it. A variable the body first sets is its own,
+gone when the test ends, so a test doesn't depend on the one before it, under `--filter`
+either. The tests run in order; the file's model is left where it is, and nothing is built.
+
+**`next` and `return` leave the test**, as they leave any block; it passes or fails on what
+ran before them. `break` straight in a test's body is a compile error (`invalid-test`): the
+block is given to no iterating method for it to leave. In a loop or an iterating block inside
+the test, `break` works as anywhere.
+
+```kupcad frame="none"
+count = 0
+
+test("counts a part") do
+  count += 1          # the file's variable: the next test sees 1
+  spare = 3           # the test's own: no other test sees it
+  next if count > 5   # leaves this test, which passes
+  assert_equal(count, 1)
+end
+```
 
 **Each test is on its own.** A failed [`assert`, `assert_equal` or
 `assert_near`](/reference/stdlib/kernel/#assert), any other error raised in the body, and a
