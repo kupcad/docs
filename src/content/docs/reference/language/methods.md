@@ -159,7 +159,9 @@ from a block inside such a method, but not from outside: there it is a `NoMethod
 that change the methods after them, and there is no `protected`.
 
 A read is a call, so `part.margin ||= 3` and `part.margin += 1` are refused from outside as
-`part.margin` is, and `part.method(:margin)` finds no method to hand out. A method defined
+`part.margin` is, `part.method(:margin)` finds no method to hand out, and
+`part.respond_to?(:margin)` is `false` (`include_private: true`
+[counts it](/reference/stdlib/object/#respond_to)). A method defined
 again takes the visibility of its new definition: a public one made private is private, in the
 class that redefines it and in a subclass that does.
 

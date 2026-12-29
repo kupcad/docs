@@ -84,14 +84,18 @@ puts ValueError.new("x").is_a?(StandardError)  # true
 ## respond_to?
 
 ```kupcad frame="none"
-value.respond_to?(name)
+value.respond_to?(name, include_private: false)
 ```
 
-Whether the value has a method named `name`, a Symbol or a String. For an instance, a field
-of that name (set with `@name`) counts too, and private methods count. A shape responds to the
-methods of its kind only: `cube(1).respond_to?(:extrude)` is `false`. A class responds to its
-class methods and to `new`. A lambda and a bound method respond to `call`, so
+Whether the value has a method named `name`, a Symbol or a String, that code outside it can
+call. For an instance, a field of that name (set with `@name`) counts too. A shape responds to
+the methods of its kind only: `cube(1).respond_to?(:extrude)` is `false`. A class responds to
+its class methods and to `new`. A lambda and a bound method respond to `call`, so
 `value.respond_to?(:call)` tells a callable from a plain value.
+
+A [private method](/reference/language/methods/#visibility) does not count, since calling it
+from outside raises. `include_private: true` counts it: that is for an object asking about
+itself, before a `self.` call to a method a subclass may or may not define.
 
 **Returns:** `Boolean`.
 
@@ -99,6 +103,22 @@ class methods and to `new`. A lambda and a bound method respond to `call`, so
 puts [1].respond_to?(:each)        # true
 puts cube(1).respond_to?(:volume)  # true
 puts square(1).respond_to?(:volume)  # false
+```
+
+```kupcad
+class Part
+  def label
+    self.respond_to?(:suffix, include_private: true) ? "part#{self.suffix}" : "part"
+  end
+end
+
+class Bolt < Part
+  private def suffix = "-M3"
+end
+
+puts Part.new.label                 # part
+puts Bolt.new.label                 # part-M3
+puts Bolt.new.respond_to?(:suffix)  # false
 ```
 
 ## nil?
