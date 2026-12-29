@@ -191,8 +191,8 @@ column, and with `--errors json` the JSON line after each failure; watching goes
 fix. `Ctrl+C` stops it. [`kupcad test --watch`](#kupcad-test) does the same for tests.
 
 A watched run stops after 100 million instructions and, unless `--memory-limit`,
-`KUPCAD_MEMORY_LIMIT` or the project's `vm_memory_limit` says otherwise, at 1 GiB of script
-memory, so a script that loops forever can't hang it.
+`KUPCAD_MEMORY_LIMIT` or the project's `vm_memory_limit` says otherwise, at 4 GiB of
+memory (the script's values and the shapes it has built), so a script that loops forever can't hang it.
 
 ## kupcad check
 

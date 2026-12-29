@@ -205,6 +205,7 @@ for the code. The editor gets it as the diagnostic's code, `kupcad check --forma
 | `too-many-constants` | A function with more than 65,535 literals and names, or a map literal with more than 32,767 entries. |
 | `too-many-calls` | A script with more than 65,536 method calls. |
 | `too-many-global-uses` | A script with more than 65,536 uses of top-level variables. |
+| `too-many-problems` | A file with more than 1,000 problems: the first 1,000 are listed, and this says how many were left out. Fix the first ones and check again. |
 | `out-of-memory` | Memory ran out while compiling. |
 | `internal-error` | A bug in KupCAD's compiler; please report it with the script. |
 

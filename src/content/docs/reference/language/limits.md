@@ -20,6 +20,7 @@ What one script or one function may hold. Each is a compile error with its diagn
 | Limit | Value | Past it |
 |---|---|---|
 | A source file | 10 MiB | The file isn't read |
+| Problems listed for one file (`kupcad check`, the editor) | 1,000 | The first 1,000 are listed, then one [`too-many-problems`](/reference/language/errors/) says how many were left out |
 | Nesting of expressions, blocks and string interpolation | about 1,500 levels | `nesting-too-deep` |
 | Parameters of one `def`, block or lambda | 255 | `too-many-parameters` |
 | Arguments in one call, after `*` spreads them | 255 | `too-many-arguments`; spread at run time, an `ArgumentError` |
@@ -97,7 +98,7 @@ its model may hold: the script's own values and the meshes of the shapes it has 
 | Where | Instructions | Script memory |
 |---|---|---|
 | `kupcad build`, `kupcad run`, `kupcad test` | no limit (`--timeout` sets a time) | no limit, unless set |
-| `--watch`, the language server (the editor's preview and hovers, the desktop app) | 100 million | 1 GiB, unless set |
+| `--watch`, the language server (the editor's preview and hovers, the desktop app) | 100 million | 4 GiB, unless set |
 | The playground and the IDE in the browser | 100 million | 1 GiB |
 
 Past the instruction limit the run stops with `Execution limit`; past the memory limit it raises

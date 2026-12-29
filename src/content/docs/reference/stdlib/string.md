@@ -16,6 +16,9 @@ A String is indexed by character, as an Array is by item: `s[0]` is the first ch
 end is an `IndexError`.
 
 `+` joins two Strings; anything else must be converted first or interpolated (`"#{n} mm"`).
+Each `+` makes a new String, so a long text built with `+=` in a loop is copied again at every
+step: 160,000 lines appended one by one take about half a minute. Collect the pieces in an
+Array and [`join`](/reference/stdlib/array/) them once, which takes a fraction of a second.
 `==` and `!=` compare by content, and `<=>` gives `-1`, `0` or `1` by byte order (`nil` against
 a value that isn't a String). `<` and `>` aren't defined for Strings, and there is no `*`.
 

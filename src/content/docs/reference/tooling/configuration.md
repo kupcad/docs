@@ -92,7 +92,7 @@ the errors it rescues uses the reserve up and then stops.
 | Command | Memory limit | Instruction limit |
 |---|---|---|
 | `kupcad build`, `kupcad run` (a single run) | `--memory-limit`, `KUPCAD_MEMORY_LIMIT`, `vm_memory_limit`, or none | none |
-| `kupcad build --watch`, `kupcad run --watch`, the language server | `--memory-limit`, `KUPCAD_MEMORY_LIMIT`, `vm_memory_limit`, or 1 GiB | 100 million |
+| `kupcad build --watch`, `kupcad run --watch`, the language server | `--memory-limit`, `KUPCAD_MEMORY_LIMIT`, `vm_memory_limit`, or 4 GiB | 100 million |
 
 The limit comes from the first of these that is set: the `--memory-limit` option of `build`,
 `run` and `lsp`; the `KUPCAD_MEMORY_LIMIT` environment variable; the project's

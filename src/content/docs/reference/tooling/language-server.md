@@ -37,10 +37,10 @@ Hovers and the preview read a run of the document. Every run:
 - reads files through a read-only view: open documents as the editor has them (unsaved edits
   included), then the workspace on disk. Writes (`export_*`) are discarded, so opening a script
   can't change the disk;
-- stops after 100 million instructions and at 1 GiB of script memory, unless `--memory-limit`,
+- stops after 100 million instructions and at 4 GiB of memory (the script's values and the shapes it has built), unless `--memory-limit`,
   `KUPCAD_MEMORY_LIMIT` or the project's `vm_memory_limit` says otherwise (see
   [Memory limits](/reference/tooling/configuration/#memory-limits)), so a script that loops
-  forever can't hang the editor. A `KUPCAD_MEMORY_LIMIT` that is no size keeps the 1 GiB cap,
+  forever can't hang the editor. A `KUPCAD_MEMORY_LIMIT` that is no size keeps the 4 GiB cap,
   and the editor shows a message saying why;
 - sees [`CAD.preview?`](/reference/geometry/engine-settings/) as `true`, so a script can leave out
   detail only an export needs;
