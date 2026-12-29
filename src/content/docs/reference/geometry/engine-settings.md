@@ -88,6 +88,15 @@ the export, so keep the difference to detail.
 thread_turns = CAD.preview? ? 0 : 12
 ```
 
+To make the whole preview coarser, and so quicker, give it its own resolution at the top of the
+script; the build keeps the defaults:
+
+```kupcad
+CAD.config(resolution: { min_angle: 24, min_length: 4, chord: 0.1 }) if CAD.preview?
+
+sphere(r: 20) - cylinder(r: 8, h: 50, center: true)
+```
+
 ## Settings
 
 | Setting | Type | Default | Meaning |
