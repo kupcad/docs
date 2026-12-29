@@ -162,7 +162,8 @@ Removes the last item. **Returns:** the item, or `nil` for an empty Array.
 a.shift
 ```
 
-Removes the first item. **Returns:** the item, or `nil` for an empty Array.
+Removes the first item. **Returns:** the item, or `nil` for an empty Array. It costs what
+`pop` does, whatever the Array's length, so `push` and `shift` make an Array a queue.
 
 ### unshift
 
