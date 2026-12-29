@@ -38,6 +38,7 @@ its id: `"off"`, `"info"`, `"warning"` or `"error"`.
 | [`brep-unsupported`](#brep-unsupported) | warning | Something the B-Rep engine can't do yet, after `engine: :brep`. |
 | [`shape-mismatch`](#shape-mismatch) | **error** | A method or operator used on a kind of shape that doesn't have it. |
 | [`prefer-import`](#prefer-import) | info | A file with a fixed name read by a call where an import would declare it. |
+| [`string-append-in-loop`](#string-append-in-loop) | info | A String built with `+=` in a loop. |
 
 `kupcad check --help` lists the rules too.
 
@@ -195,6 +196,29 @@ scan = import_stl("scan.stl")               # as `import scan from "./scan.stl"`
 cuts = import_dxf("plate.dxf", layers: "cut")
 insert = import_stl("inserts/m#{size}.stl") # decided as the script runs: left alone
 lines = import_svg("logo.svg", paths: true) # an import can't say paths:
+```
+
+### string-append-in-loop
+
+A String that grows by `+=`, or `text = text + ...`, from turn to turn of a loop: a `while`,
+`until` or `for`, or the block of `each`, `times`, `map` and the like. A String never changes,
+so each `+` makes a new one and copies the whole text: 160,000 lines appended one by one take
+about half a minute, and a fraction of a second when the pieces are collected in an Array and
+joined once. A suggestion, so it is `info`, and it has no fix.
+
+What is added must be written as a String (a literal, one with `#{}`, a `to_s`, `inspect` or
+`join`, or a `+` of one), so a number counted up the same way is never flagged. A variable the
+loop sets anew each turn is left alone too: it is one line being put together, not the text
+growing.
+
+```kupcad
+rows = [[1, 2], [3, 4]]
+report = ""
+rows.each { |row| report += row.join(", ") + "\n" } # copied whole at every row
+
+lines = rows.map { |row| row.join(", ") }           # the pieces,
+joined = lines.join("\n")                           # joined once
+puts(report, joined)
 ```
 
 ## Suppressing findings
