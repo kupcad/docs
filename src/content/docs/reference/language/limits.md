@@ -28,6 +28,7 @@ What one script or one function may hold. Each is a compile error with its diagn
 | Variables a block or lambda captures from outside | 255 | `too-many-variables` |
 | Constants in one function (number, string and symbol literals, and the names it uses) | 65,535 | `too-many-constants`: split the function up |
 | Entries in one map literal | 32,767 | `too-many-constants`: add the rest with `[]=` |
+| Keyword arguments in one call | 32,767 | `too-many-constants`: pass the rest in a Map with `**` |
 
 ## Running
 

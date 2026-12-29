@@ -202,7 +202,7 @@ for the code. The editor gets it as the diagnostic's code, `kupcad check --forma
 | `too-many-parameters` | A method or block with more than 255 parameters. |
 | `too-many-arguments` | A call with more than 255 arguments. |
 | `too-many-variables` | A function with more than 65,535 variables, or more than 255 captured from outside. |
-| `too-many-constants` | A function with more than 65,535 literals and names, or a map literal with more than 32,767 entries. |
+| `too-many-constants` | A function with more than 65,535 literals and names, a map literal with more than 32,767 entries, or a call with more than 32,767 keyword arguments. |
 | `too-many-calls` | A script with more than 65,536 method calls. |
 | `too-many-global-uses` | A script with more than 65,536 uses of top-level variables. |
 | `too-many-problems` | A file with more than 1,000 problems: the first 1,000 are listed, and this says how many were left out. Fix the first ones and check again. |
