@@ -107,9 +107,9 @@ loops a million times is told so in the editor rather than hanging it.
 
 ## Memory
 
-A script's own memory — arrays, strings, the graph of shapes it describes — is capped by
-`vm_memory_limit` in `.kupcad.json`, and a run that needs more raises `OutOfMemoryError`
-naming what grew. A loop that keeps every intermediate shape in an Array keeps every one of
+A script's memory — its arrays and strings, the graph of shapes it describes, and the meshes of
+the shapes it has evaluated — is capped by `vm_memory_limit` in `.kupcad.json`, and a run that
+needs more raises `OutOfMemoryError` naming what grew. A loop that keeps every intermediate shape in an Array keeps every one of
 them; let go of what is done (`reduce` instead of collecting, then joining) and build the
 list of cutters rather than the list of results. `max_vertices` in `CAD.config` caps what one
 operation may produce, which turns a runaway resolution into an error instead of a wait.

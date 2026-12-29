@@ -53,23 +53,37 @@ A rule set to `"error"` fails `kupcad check`, which makes it a CI gate.
 
 ## Memory limits
 
-`vm_memory_limit` caps the script's own memory: strings, arrays, maps, instances, the text a
-built-in writes as it grows (an interpolated or `%`-formatted String, an `inspect`, what `puts`
-and `warn` print), and the tables of the geometry graph it builds (a loop of transforms adds a
-node each). The geometry kernel's
-meshes aren't counted. Garbage is collected before a new object would cross the limit, so what
-the script no longer holds doesn't count.
+`vm_memory_limit` caps the memory a script's model takes, in two parts counted together.
+
+- **The script's own values:** strings, arrays, maps, instances, the text a built-in writes as
+  it grows (an interpolated or `%`-formatted String, an `inspect`, what `puts` and `warn`
+  print), and the tables of the geometry graph it builds (a loop of transforms adds a node
+  each).
+- **The geometry it has made:** the mesh of every Solid and Sketch evaluated so far (measured,
+  cut, joined, exported), counted by its vertices and triangles, and the B-Rep engine's bodies
+  by their tables. A shape only described, not yet evaluated, takes none. A shape moved
+  counts as a mesh of its own.
+
+Garbage is collected before a new object would cross the limit, so what the script no longer
+holds doesn't count, a shape's mesh included.
 
 Each value is counted at what it takes, the memory kupcad keeps for it besides its own, so the
 process stays near the limit: within about 1.5 times it for a script of millions of short strings,
-and closer for larger values. The geometry kernel's meshes come on top of that.
+and closer for larger values. A mesh is counted at what its arrays hold; the kernel's working
+memory while one operation runs comes on top, which `max_vertices`
+([Engine settings](/reference/geometry/engine-settings/)) bounds: for a model of many parts the
+process stays close to the count, and for one heavy operation it can reach about twice it.
 
 A run that needs more raises an `OutOfMemoryError` naming the limit and, where it is known, what
 couldn't grow:
 
 ```text
 OutOfMemoryError: the script exceeded its memory limit of 2000000 bytes (Array#push)
+OutOfMemoryError: the script exceeded its memory limit of 64000000 bytes (union: the model's geometry holds 81264304 bytes)
 ```
+
+The second is geometry past the limit: the operation named made a result that took the model
+over, and that result isn't kept.
 
 The script can rescue it; memory comes back once nothing holds it. The error is built in a 64 KB
 reserve past the limit, so it can be raised however full the memory is, but a script that keeps

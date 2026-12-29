@@ -92,7 +92,7 @@ listed there.
 ## Hosts
 
 Where a script runs sets two more limits: how many instructions it may take and how much memory
-its own values may hold (not the geometry kernel's meshes).
+its model may hold: the script's own values and the meshes of the shapes it has evaluated.
 
 | Where | Instructions | Script memory |
 |---|---|---|
