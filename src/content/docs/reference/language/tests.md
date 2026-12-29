@@ -44,7 +44,9 @@ puts bolt(10).genus   # 0
 | `skip:` | Optional. Anything but `false` or `nil` skips the test; a String is the reason, shown in the report. |
 | block | The test's body, without parameters. |
 
-**The body is a block**, run where it stands, after the file's top level has run: it reads the
+**The body is a block**, run after the file's whole top level has run, wherever the test
+stands in it: a test written above the code it tests sees that code, and the tests keep the
+order they are written in. It reads the
 file's variables and methods, private ones included, and sets the file's variables, so a test
 that changes one changes it for the tests after it. A variable the body first sets is its own,
 gone when the test ends, so a test doesn't depend on the one before it, under `--filter`
