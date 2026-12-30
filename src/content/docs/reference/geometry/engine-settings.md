@@ -201,19 +201,19 @@ still being written. Today it builds:
   one); a non-uniform scale that squeezes two faces of a part, or two edges of a sketch, closer
   than the tolerance allows is refused;
 - the convex hulls of flat-faced solids (`hull`, `batch_hull`);
-- the exact `volume`, `surface_area`, `genus` and `bbox` of all of them (so `align`, `center`
-  and `resize` too), and a sketch's `area` and `bbox`;
+- the exact `volume`, `surface_area`, `center_of_mass`, `genus` and `bbox` of all of them (so
+  `align`, `center` and `resize` too), and a sketch's `area` and `bbox`;
 - a solid's `contains?`, `ray_cast` and `min_gap`, on its exact geometry: a cylinder's gap is its
   circle's, not its polygon's (the mesh engine's differs from it by up to a chord's sagitta), and a
   ray grazing an edge or a corner, or tangent to a curved face, is an entry and an exit at the same
   distance, as the mesh engine reports a grazed corner, and a ray passing within the tolerance of
   an edge meets the surface there, so it never slips through the seam where a boolean joined two
   faces;
-- meshes of all of them (STL, glTF, 3MF and OBJ export, `center_of_mass` and the viewer): every
+- meshes of all of them (STL, glTF, 3MF and OBJ export and the viewer): every
   circle cut on the grid the resolution gives its radius, as the mesh engine cuts it, a free-form
   curve where its certified chords say, curved faces gridded between their edges, every mesh closed,
   built once per part and kept; a part with a face the engine can't mesh at the resolution (its
-  outline crossing itself where no finer chords help) is refused for an export, `center_of_mass` and
+  outline crossing itself where no finer chords help) is refused for an export and
   a triangle count, the error naming the face, while the preview draws the face roughly filled and
   warns of the part; the live preview of a very large part (a fine resolution on a big
   sphere, say) is drawn within a preview budget at once, coarser than the part's own mesh, which an

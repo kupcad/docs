@@ -9,7 +9,7 @@ The measuring methods compute the shape first (see
 [When geometry is computed](/reference/geometry/shapes/#when-geometry-is-computed)) and answer
 in millimetres: mm² for areas, mm³ for volumes, grams for masses. The mesh engine measures the
 part's triangles; the B-Rep engine measures its exact faces, so a cylinder's volume is the
-cylinder's, not its polygon's (`center_of_mass` still comes from the part's mesh; see
+cylinder's, not its polygon's, and so are its area and its center of mass (see
 [Engine settings](/reference/geometry/engine-settings/#the-b-rep-engine-today)).
 
 | Method | Solid | Sketch | Path | Assembly | Returns |
@@ -139,6 +139,8 @@ solid.center_of_mass
 ```
 
 The centroid of the solid's volume, `[x, y, z]`: where it balances at a uniform density.
+The B-Rep engine takes it from the part's exact faces, the mesh engine from its triangles, so a
+curved part's there is its polygon's and depends on the segments.
 
 **Returns:** Array.
 
