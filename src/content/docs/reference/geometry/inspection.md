@@ -7,9 +7,10 @@ sidebar:
 
 The measuring methods compute the shape first (see
 [When geometry is computed](/reference/geometry/shapes/#when-geometry-is-computed)) and answer
-in millimetres: mm² for areas, mm³ for volumes, grams for masses. The B-Rep engine can't measure
-yet: every method here except a Path's, and a Solid's `empty?`, is a `NotImplementedError` for a
-B-Rep part (see [Engine settings](/reference/geometry/engine-settings/#the-b-rep-engine-today)).
+in millimetres: mm² for areas, mm³ for volumes, grams for masses. The mesh engine measures the
+part's triangles; the B-Rep engine measures its exact faces, so a cylinder's volume is the
+cylinder's, not its polygon's (`center_of_mass` still comes from the part's mesh; see
+[Engine settings](/reference/geometry/engine-settings/#the-b-rep-engine-today)).
 
 | Method | Solid | Sketch | Path | Assembly | Returns |
 |---|:-:|:-:|:-:|:-:|---|
@@ -34,6 +35,9 @@ is, never infinity or `NaN`: `cube(1).scale(1e200).volume` raises
 `volume overflows: the result is beyond the largest number (1.8e308)`, and so do `surface_area`,
 `area`, `center_of_mass`, `mass`, `min_gap`, a Path's `length` and a
 [`bom`](/reference/geometry/assemblies/#parts-lists) row.
+
+A B-Rep part the engine can't measure is a `GeometryError` that gives the reason
+(`volume failed: …`), never an answer of 0.
 
 ## bbox
 
