@@ -70,9 +70,16 @@ holds doesn't count, a shape's mesh included.
 Each value is counted at what it takes, the memory kupcad keeps for it besides its own, so the
 process stays near the limit: within about 1.5 times it for a script of millions of short strings,
 and closer for larger values. A mesh is counted at what its arrays hold; the kernel's working
-memory while one operation runs comes on top, which `max_vertices`
-([Engine settings](/reference/geometry/engine-settings/)) bounds: for a model of many parts the
-process stays close to the count, and for one heavy operation it can reach about twice it.
+memory while one operation runs comes on top, and can't be counted until the operation is done.
+So under a memory limit one operation makes no more vertices than the limit has room for, at
+1 KiB a vertex (what the kernel holds at its peak), or than `max_vertices`
+([Engine settings](/reference/geometry/engine-settings/)) when that is fewer: 524,288 under
+`512MB`, about 4 million under 4 GiB. One that would make more is a `GeometryError` before it
+runs:
+
+```text
+GeometryError: offset would produce about 4320096 vertices, above the 524288 the memory limit of 536870912 bytes has room for; lower the resolution (segments:) or simplify the model
+```
 
 A run that needs more raises an `OutOfMemoryError` naming the limit and, where it is known, what
 couldn't grow:

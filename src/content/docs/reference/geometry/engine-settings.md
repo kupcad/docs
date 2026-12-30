@@ -108,7 +108,7 @@ sphere(r: 20) - cylinder(r: 8, h: 50, center: true)
 | `resolution[:min_angle]` | Number | 12 | At most this many degrees of arc per edge. Above 0, at most 180. |
 | `resolution[:min_length]` | Number | 2 | Edges no shorter than this, in mm. Above 0. |
 | `resolution[:chord]` | Number | 0.02 | The most an edge may stray from the arc it stands for (its sagitta), in mm: a small circle gets the segments this takes, up to the angle rule's count. Above 0. |
-| `max_vertices` | Number | 5,000,000 | The most vertices one operation may produce, for a Solid or a Sketch; the Sketches one union or difference takes count together. At least 1. |
+| `max_vertices` | Number | 5,000,000 | The most vertices one operation may produce, for a Solid or a Sketch; the Sketches one union or difference takes count together. At least 1. A run with a memory limit allows no more than the limit has room for, at 1 KiB a vertex. |
 | `manifold[:simplify_coplanar]` | Boolean | `false` | Mesh engine: merge coplanar triangles (within the tolerance) after each boolean, hull and union. |
 | `brep[:max_newton_trials]` | Number | 50 | B-Rep engine: iteration limit of the solvers that project points onto surfaces; 1 to 1,000. |
 | `brep[:max_marching_steps]` | Number | 500 | B-Rep engine: step limit along a surface–surface intersection in a boolean; 1 to 100,000. |
