@@ -8,8 +8,11 @@ sidebar:
 These functions are called by name from anywhere in a script, with or without parentheses. Each
 is also a class method of `Kernel`: `Kernel.puts("x")` is `puts("x")`.
 
-**Where output goes.** Under `kupcad build` and `kupcad run`, what these
-functions print goes to stderr, so it never mixes with a model written to stdout. A preview's
+**Where output goes.** Under `kupcad run`, what `puts`, `print` and `inspect` print goes to
+stdout: the script is the program there, so `kupcad run a.kup > out.txt` and a pipe get its
+output. `warn` and `benchmark` write to stderr, with the errors. Under `kupcad build`,
+`kupcad test` and every other command, all of it goes to stderr, so it never mixes with what
+the command itself writes to stdout (a test report or a check's findings as JSON). A preview's
 run (in the editor, the desktop app or the playground) keeps it instead, for the console beside
 the model: the first 64 KiB of it.
 

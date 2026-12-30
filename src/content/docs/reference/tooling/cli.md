@@ -124,7 +124,9 @@ kupcad run <file.kup> [-p name=value]... [-P file.json]... [--memory-limit <size
 ```
 
 Runs a script and writes no model. What it prints and the errors it raises are the result, for a
-script that computes or checks rather than models. A model that is one Solid is evaluated by the
+script that computes or checks rather than models. What it prints with `puts`, `print` and
+`inspect` goes to stdout, to redirect or pipe (`kupcad run sizes.kup > sizes.txt`); warnings,
+`benchmark` times and errors go to stderr. A model that is one Solid is evaluated by the
 geometry kernel, as the editor's preview evaluates it, so a kernel error in it (a `polyhedron`
 that isn't closed) fails the run as it would a build. An Array or an Assembly of Solids is built
 but not evaluated, so a kernel error in one waits for `kupcad build`. The script can still write

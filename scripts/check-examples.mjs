@@ -18,8 +18,8 @@ const KUPCAD = process.env.KUPCAD ? resolve(process.env.KUPCAD) : 'kupcad';
 const RUN_TIMEOUT_MS = 120_000;
 
 /**
- * Runs the binary: whether it succeeded, and what it printed on both streams (a script's `puts`
- * and warnings go to stderr, as its errors do).
+ * Runs the binary: whether it succeeded, and what it printed on both streams (under `run` a
+ * script's `puts` goes to stdout, its warnings and errors to stderr).
  * @param {string[]} args
  * @param {string} cwd
  * @returns {{ ok: boolean, output: string }}
