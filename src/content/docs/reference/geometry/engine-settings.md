@@ -128,6 +128,10 @@ share of segments, rounded up, so it is never a single chord. A sweep that turns
 its share of a full turn (see [Sweeps](/reference/geometry/sweeps/)). A count that isn't whole
 (`segments:`, `sides:`, `slices:`) is rounded down, as OpenSCAD does with `$fn`.
 
+The B-Rep engine may cut two curved faces finer than this where they lie close together, so that
+a thin wall keeps its thickness in the triangles (see
+[What the model may hold](/reference/geometry/export/#what-the-model-may-hold)).
+
 `text` follows the resolution too: its glyphs are drawn as finely as a circle half the text size
 (`tolerance:` on the call sets the chord tolerance itself).
 

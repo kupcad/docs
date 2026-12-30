@@ -77,6 +77,20 @@ objects, a name used twice is numbered (`lid`, `lid_2`), and a part without a na
 A file holds the materials its parts use and no others, numbered in the order they first
 appear, so the same model always gives the same file.
 
+A B-Rep part is cut into triangles for STL, 3MF, glTF and OBJ, and those triangles keep its
+walls. Where two curved faces lie close together, the engine cuts them finer than the
+[resolution](/reference/geometry/engine-settings/#resolution) asks until the wall between them
+has its thickness. When even the finest cut can't:
+
+- A wall or gap whose two sides would cross, a wall that would lose its thickness, or a face
+  that can't be cut at all is a `GeometryError` naming the part, never a wrong file.
+- A narrow gap that comes out narrower still, or a sliver of a face that comes out
+  flat, is written, with a warning naming the part.
+
+A thicker wall or a finer resolution usually cures either one. The preview is never refused: it
+draws such a part roughly and warns about it. STEP keeps the exact faces, so none of this
+applies to it.
+
 ## STL
 
 Binary STL: one mesh, in millimetres. An assembly's parts are united into it, as STL holds a
