@@ -157,7 +157,7 @@ The outlines of a line of text, as a Sketch.
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `content` | String | — | The text: one line. |
+| `content` | String | — | The text: one line, of at most 10,000 characters. |
 | `size` | Number | 10 | The font size in millimetres (the em). |
 | `font` | String, Symbol or Font | `"sans"` | An embedded font by name, or a [Font imported](/reference/inputs/fonts/) from a file. |
 | `halign` | String or Symbol | `"left"` | Where the origin is across the text: `left`, `center` or `right`. |

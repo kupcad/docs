@@ -59,11 +59,13 @@ Division and `%` by zero are a `ZeroDivisionError`. See [Operators](/reference/l
 | Limit | Value | Past it |
 |---|---|---|
 | `segments`, `sides` and `slices` of a shape, and `CAD.config`'s resolution | 0 to 2,048 | `ValueError` |
-| Vertices one operation produces | 5 million by default; [`CAD.config(max_vertices:)`](/reference/geometry/engine-settings/) sets it | `GeometryError`: lower the resolution or simplify |
+| Vertices one operation produces, a Solid's or a Sketch's, and those of the Sketches one union or difference takes together | 5 million by default; [`CAD.config(max_vertices:)`](/reference/geometry/engine-settings/) sets it | `GeometryError`: lower the resolution or simplify |
 | Copies `repeat_linear` and `repeat_polar` make | 10,000 | `ValueError` |
 | Points a `sweep` follows | 10,000 | `ValueError` |
 | Corners of one `polyhedron` face | 4,096 | `ValueError` |
 | Solids an `assemble` places (an assembly inside counted each time it is placed) | 100,000 | `ValueError` |
+| Shapes a model's Arrays hold (one held in several Arrays counted each time) | 100,000 | `ValueError` when the model is exported or shown |
+| Characters one `text()` draws | 10,000 | `ValueError`: draw it in pieces |
 | Arrays of shapes inside Arrays, in the model a script leaves | 64 levels | `ValueError` when it is exported |
 | Values `Range#to_a` and `Range#map` build | 10 million | `ValueError`: iterate with `each` instead |
 | Arrays `Array#combination` and `Array#product` build | 10 million | `ValueError` |
