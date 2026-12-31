@@ -76,7 +76,7 @@
   --kc-icon-bg: var(--sl-color-bg);
   --kc-icon-fg: var(--sl-color-accent);
   display: block;
-  width: min(100%, 22rem);
+  width: 10rem;
   height: auto;
   margin-inline: auto;
 }
@@ -85,7 +85,10 @@
 }
 @media (min-width: 50rem) {
   .hero {
-    padding-block: 2rem 3rem;
+    padding-block: 1.5rem 2rem;
+  }
+  .hero-html > svg {
+    width: min(100%, 16rem);
   }
 }
 .kc-landing-note {
