@@ -62,10 +62,36 @@
   --kc-icon-fg: #f1efe8;
 }
 
-/* The landing page's icon, drawn in the page (index.mdx), as wide as the hero gives it */
+/* The landing page (index.mdx): its cards (Features.astro), a step off the page */
+:root {
+  --kc-card: #222324;
+  --kc-card-text: #b6babf;
+}
+:root[data-theme='light'] {
+  --kc-card: #f2f4f6;
+  --kc-card-text: #5a5d65;
+}
+/* The icon's mark alone, in the brand's orange: its square is the page's own colour */
 .hero-html > svg {
-  width: 100%;
+  --kc-icon-bg: var(--sl-color-bg);
+  --kc-icon-fg: var(--sl-color-accent);
+  display: block;
+  width: min(100%, 22rem);
   height: auto;
+  margin-inline: auto;
+}
+.hero h1 {
+  color: var(--sl-color-text-accent);
+}
+@media (min-width: 50rem) {
+  .hero {
+    padding-block: 2rem 3rem;
+  }
+}
+.kc-landing-note {
+  margin-top: 4rem;
+  text-align: center;
+  color: var(--kc-card-text);
 }
 
 /* A primary button: the brand orange, its text brand black, in both themes */

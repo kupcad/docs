@@ -1,0 +1,80 @@
+---
+// The landing page's cards (index.mdx): an icon, a title and a sentence, the whole card a link
+// into the docs. Three to a row, two or one as the page narrows.
+import { Icon } from '@astrojs/starlight/components';
+import type { ComponentProps } from 'astro/types';
+
+interface Feature {
+  icon: ComponentProps<typeof Icon>['name'];
+  title: string;
+  href: string;
+  text: string;
+}
+
+const { features } = Astro.props as { features: Feature[] };
+---
+
+<ul class="features not-content" role="list">
+  {features.map(({ icon, title, href, text }) => (
+    <li>
+      <a href={href}>
+        <span class="tile">
+          <Icon name={icon} size="1.5rem" />
+        </span>
+        <span class="title">{title}</span>
+        <span class="text">{text}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    background: var(--kc-card);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  a:hover {
+    border-color: var(--sl-color-accent);
+  }
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1.25rem;
+    border-radius: 0.5rem;
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-text-accent);
+  }
+  .title {
+    margin-bottom: 0.5rem;
+    color: var(--sl-color-white);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .text {
+    color: var(--kc-card-text);
+    font-size: var(--sl-text-sm);
+    line-height: 1.6;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
+    }
+  }
+</style>

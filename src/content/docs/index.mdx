@@ -3,64 +3,96 @@ title: KupCAD
 description: Documentation for KupCAD, a Ruby-inspired, method-chaining language for parametric CAD.
 template: splash
 hero:
-  tagline: A Ruby-inspired language for parametric CAD. Write a part as a script, set its parameters, and export it as STL, 3MF, glTF, STEP, SVG or DXF.
+  tagline: Design 3D parts by writing code. Change a number, and the part changes with it.
   image:
     # public/icon.svg drawn in the page, so the theme colours it
     html: '<svg viewBox="0 0 660 660" aria-hidden="true"><use href="/icon.svg#kc-icon"/></svg>'
   actions:
     - text: Get started
       link: /start/first-model/
-      icon: right-arrow
-    - text: Open the playground
+    - text: Try it in the browser
       link: https://kupcad.org/playground/
-      icon: external
       variant: secondary
       attrs:
         target: _blank
         rel: noopener noreferrer
-    - text: Open the IDE
-      link: https://kupcad.dev/
-      icon: external
+    - text: Browse the reference
+      link: /reference/
       variant: secondary
-      attrs:
-        target: _blank
-        rel: noopener noreferrer
-    - text: Download
-      link: https://github.com/kupcad/kupcad/releases/latest
-      icon: download
-      variant: minimal
-      attrs:
-        target: _blank
-        rel: noopener noreferrer
-    - text: KupCAD on GitHub
-      link: https://github.com/kupcad/kupcad
-      icon: external
-      variant: minimal
-      attrs:
-        target: _blank
-        rel: noopener noreferrer
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Features from '../../components/Features.astro';
+
+<Features
+	features={[
+		{
+			icon: 'rocket',
+			title: 'Start here',
+			href: '/start/install/',
+			text: 'Run KupCAD in the browser, the terminal, VS Code or the desktop app, and make your first part.',
+		},
+		{
+			icon: 'open-book',
+			title: 'Learn the language',
+			href: '/guides/language/first-script/',
+			text: 'Values, methods, blocks, parameters and files, in ten short pages.',
+		},
+		{
+			icon: 'puzzle',
+			title: 'Make parts',
+			href: '/guides/parts/solids/',
+			text: 'Build a coffee mug, then a planetary gearbox, one idea at a time.',
+		},
+		{
+			icon: 'star',
+			title: 'Master KupCAD',
+			href: '/mastering/introduction/',
+			text: 'Seven real parts step by step, then printing, structure, speed and tests.',
+		},
+		{
+			icon: 'laptop',
+			title: 'Examples',
+			href: '/examples/',
+			text: 'Finished parts with their pictures. Open one, move its sliders, read its script.',
+		},
+		{
+			icon: 'list-format',
+			title: 'Cheat sheet',
+			href: '/cheat-sheet/',
+			text: 'Every common shape, operation and method on one page.',
+		},
+	]}
+/>
+
+## A part in a few lines
+
+A plate with four screw holes. Press **Edit here** and change a number.
 
 ```kupcad aside
 # @title Plate
 plate = cube(x: 40, y: 30, z: 4, round_r: 2)
-holes = [[5, 5], [35, 5], [5, 25], [35, 25]].map { |(x, y)| cylinder(d: 3.4, h: 10).translate(x, y, -1) }
+
+corners = [[5, 5], [35, 5], [5, 25], [35, 25]]
+holes = corners.map do |(x, y)|
+  cylinder(d: 3.4, h: 10).translate(x, y, -1)
+end
 
 plate.difference(holes)
 ```
 
-<CardGrid>
-	<LinkCard title="Start here" href="/start/install/" description="Where to run KupCAD, and a parametric plate in ten lines." />
-	<LinkCard title="The language" href="/guides/language/first-script/" description="A guide to the language: values, methods, blocks, classes, parameters and files, in ten short pages." />
-	<LinkCard title="Making parts" href="/guides/parts/solids/" description="A guide that builds a coffee mug and a planetary gearbox, one idea at a time." />
-	<LinkCard title="Mastering KupCAD" href="/mastering/introduction/" description="Seven real parts built step by step — a fan wheel, a hinge, a jar with threads — then designing for the printer, structure, data, performance and correctness." />
-	<LinkCard title="Examples" href="/examples/" description="The scripts that ship with KupCAD, a click from the playground." />
-	<LinkCard title="Cheat sheet" href="/cheat-sheet/" description="Every common shape, operation and method on one page." />
-	<LinkCard title="Language" href="/reference/language/syntax/" description="Literals, operators, methods, blocks, classes, errors and modules." />
-	<LinkCard title="Geometry" href="/reference/geometry/shapes/" description="Solids, sketches and paths, and every operation on them." />
-	<LinkCard title="Standard library" href="/reference/stdlib/kernel/" description="Global functions and the built-in classes." />
-	<LinkCard title="Parameters and imports" href="/reference/inputs/parameters/" description="Parameters, data, meshes, drawings, fonts and packages." />
-	<LinkCard title="Tooling" href="/reference/tooling/cli/" description="The kupcad command, configuration, lint rules and the formatter." />
-</CardGrid>
+Export it as STL or 3MF to print it, glTF for the web, or SVG and DXF for a laser cutter.
+
+## Look something up
+
+- [Language](/reference/language/syntax/): literals, operators, methods, blocks, classes, errors and modules.
+- [Geometry](/reference/geometry/shapes/): solids, sketches and paths, and every operation on them.
+- [Standard library](/reference/stdlib/kernel/): global functions and the built-in classes.
+- [Parameters and imports](/reference/inputs/parameters/): parameters, data, meshes, drawings, fonts and packages.
+- [Tooling](/reference/tooling/cli/): the `kupcad` command, configuration, lint rules and the formatter.
+
+<div class="kc-landing-note">
+
+KupCAD is open source under the AGPL-3.0, with [commercial licences](https://kupcad.com/) too. The
+models you make with it are yours.
+
+</div>
