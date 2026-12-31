@@ -243,8 +243,7 @@ still being written. Today it builds:
   hair from one of these limits can be refused there where they work near the origin;
 - `trim_by_plane` and `split_by_plane` of solids with flat faces, the part on the side the normal
   points to, as the mesh engine cuts them;
-- `decompose`: each solid with the voids inside it (the mesh engine gives a void back as a part of
-  its own, inside out);
+- `decompose`: each solid with the voids inside it, as the mesh engine gives them;
 - empty shapes (`union([])`, an intersection of parts apart);
 - the `slice` of all of them, its lines and arcs exact (a cylinder's section is a circle), the
   solid just above the plane as the mesh engine cuts it (a cube sliced at its top is empty, and
