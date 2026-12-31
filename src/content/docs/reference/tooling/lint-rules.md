@@ -39,6 +39,7 @@ its id: `"off"`, `"info"`, `"warning"` or `"error"`.
 | [`shape-mismatch`](#shape-mismatch) | **error** | A method or operator used on a kind of shape that doesn't have it. |
 | [`prefer-import`](#prefer-import) | info | A file with a fixed name read by a call where an import would declare it. |
 | [`string-append-in-loop`](#string-append-in-loop) | info | A String built with `+=` in a loop. |
+| [`array-append-in-loop`](#array-append-in-loop) | info | An Array built with `+=` in a loop. |
 
 `kupcad check --help` lists the rules too.
 
@@ -219,6 +220,28 @@ rows.each { |row| report += row.join(", ") + "\n" } # copied whole at every row
 lines = rows.map { |row| row.join(", ") }           # the pieces,
 joined = lines.join("\n")                           # joined once
 puts(report, joined)
+```
+
+### array-append-in-loop
+
+An Array that grows by `+=`, or `list = list + ...`, from turn to turn of a loop, the same loops
+as `string-append-in-loop` looks at. `+` makes a new Array of both and leaves the old one as it
+was (another variable may hold it), so each step copies everything added so far: 100,000 items
+added one by one take about 7 seconds, and a hundredth of a second with `push`, which adds in
+place. A suggestion, so it is `info`, and it has no fix.
+
+What is added must be written as an Array (a literal, a `to_a`, `split`, `keys` or `values`, or
+a `+` of one), so a number counted up the same way is never flagged. A variable the loop sets
+anew each turn is left alone too.
+
+```kupcad
+rows = [[1, 2], [3, 4]]
+areas = []
+rows.each { |row| areas += [row[0] * row[1]] } # copied whole at every row
+
+sizes = []
+rows.each { |row| sizes.push(row[0], row[1]) } # added in place
+puts(areas, sizes)
 ```
 
 ## Suppressing findings

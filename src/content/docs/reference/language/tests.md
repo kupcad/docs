@@ -72,7 +72,8 @@ end
 `assert_near`](/reference/stdlib/kernel/#assert), any other error raised in the body, and a
 kernel error (a measure of an impossible shape) fail that test, and the next one runs. An
 error that stops the run (a stack overflow, the memory limit, `--timeout`) ends the file,
-which is reported as not run. What a test prints is printed as the file's own output is.
+which is reported as not run. A time limit that runs out inside an operation that can't be
+stopped (a sketch's offset) ends the whole `kupcad test` run there. What a test prints is printed as the file's own output is.
 
 **A test is skipped by its own `skip:`.** `skip: true` leaves its body out of the run, and
 `skip: "waiting on the new hinge"` says why; the report shows it (`skip name: reason`) and

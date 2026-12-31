@@ -109,3 +109,9 @@ an `OutOfMemoryError`, which `rescue` can catch.
 [Configuration](/reference/tooling/configuration/#memory-limits) says how the memory limit is
 set (`--memory-limit`, `KUPCAD_MEMORY_LIMIT`, `vm_memory_limit`), and
 [the CLI](/reference/tooling/cli/) gives `--timeout`.
+
+A time limit holds inside one long operation too. A boolean, a hull or a Minkowski sum is
+stopped where it is, on either engine, and the run ends with `Time limit`, which `rescue`
+can't catch. A sketch's offset or boolean can't be stopped part way: `kupcad build`, `run` and
+`test` end a second past the limit with the same error and write nothing, and a host that
+keeps running (`--watch`, the editor's preview) waits for that operation to finish.
