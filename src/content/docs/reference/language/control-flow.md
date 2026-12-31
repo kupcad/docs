@@ -155,7 +155,8 @@ anything else is a `TypeError`.
 - An Array is walked as it is at each step: elements pushed during the loop are visited too.
 - A Range is walked exactly as `.each` walks it, steps and exclusive ends included.
 - A Map (or a JsonObject) gives `[key, value]` pairs in insertion order: the entries there
-  when the loop began, each with its value when its turn comes.
+  when the loop began, each with its value when its turn comes. One deleted before its turn
+  isn't given, nor one added (a key deleted and put again is an added one).
 
 One variable takes each element whole; several spread it as a
 [multiple assignment](/reference/language/variables/#assignment) does, and one of them may be

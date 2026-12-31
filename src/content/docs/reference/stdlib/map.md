@@ -214,8 +214,9 @@ puts defaults.except(:depth).inspect         # {width: 20}
 
 A block given the entries gets the key and the value as two parameters, `|key, value|`. It is
 given the entries there when it began, each with its value when its turn comes: one the block
-deletes before its turn isn't given, and one it adds isn't either. A `for` loop over a Map does
-the same: `for key, value in m`. A `break value` in the block ends the iteration with that
+deletes before its turn isn't given, and one it adds isn't either (a key deleted and put again
+is an added one, at the end). A `for` loop over a Map does the same: `for key, value in m`.
+Neither copies the Map: leaving at the first entry costs one step, however long the Map is. A `break value` in the block ends the iteration with that
 value.
 
 ### each

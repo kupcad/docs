@@ -16,8 +16,9 @@ A String is indexed by character, as an Array is by item: `s[0]` is the first ch
 end is an `IndexError`.
 
 `length` costs nothing, whatever the String's size, and so does `s[i]` in plain ASCII text.
-In text with other characters (`é`, `⌀`), `s[i]` walks the characters before `i`: to go over
-all of a long one, take `s.chars` once and walk that Array.
+In text with other characters (`é`, `⌀`), `s[i]` is found from the character read before it,
+so going over a String by index, forwards or backwards, costs the same as in ASCII; only
+jumping about a long one walks the characters in between.
 
 `+` joins two Strings; anything else must be converted first or interpolated (`"#{n} mm"`).
 Each `+` makes a new String, so a long text built with `+=` in a loop is copied again at every
