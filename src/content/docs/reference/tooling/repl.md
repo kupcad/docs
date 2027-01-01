@@ -46,12 +46,14 @@ line calls an `export_*`.
 
 - A line that isn't finished (a `def` without its `end`, an open bracket or string) is continued
   at the `..` prompt. A method chain typed by hand goes on only if the line ends with its dot.
-- Pasted code runs as it does in a script: a chain's next line may begin with its dot.
+- Pasted code runs as it does in a script: a chain's next line may begin with its dot. An empty
+  line ends the chain, which it doesn't in a script.
 - <kbd>↑</kbd> and <kbd>↓</kbd> bring back lines typed before, for this session only.
 - <kbd>Ctrl</kbd>+<kbd>C</kbd> stops the line that runs, or drops what is typed. The session goes
-  on. A few operations (a sketch's `offset`, reading a file) stop only once they are done. On
-  Windows it ends the session.
-- `.help` shows the commands. `.exit` or <kbd>Ctrl</kbd>+<kbd>D</kbd> ends the session.
+  on. A few operations (a sketch's `offset`, reading a file) stop only once they are done: press
+  it again after two seconds to end the session instead. On Windows it ends the session at once.
+- `.help` shows the commands. `.exit` or <kbd>Ctrl</kbd>+<kbd>D</kbd> on an empty line ends the session.
+- A line that calls `debugger` opens the debugger, whose `.step` goes on line by line.
 
 An error ends its line, not the session. What the line did before the error stays done. The places
 in errors count the script's lines first, then the lines typed.
