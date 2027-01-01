@@ -82,6 +82,9 @@ viewer. To keep another way to start, add a configuration to `.vscode/launch.jso
 | | `"defaults"` | The script's own defaults. |
 | | an object | These values, by parameter name. |
 
+Restart runs the script again with the values its session began with. To take new values from the
+viewer, stop the session and press F5.
+
 Nothing else is taken: which `kupcad` runs and how much memory it may hold are the extension's
 settings, so a project you open can't choose them. The debugger is off in a folder you haven't
 trusted.
