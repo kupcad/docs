@@ -45,7 +45,9 @@ plate.difference(cuts)
 - **Watch** evaluates an expression at each stop, for half a second at most.
 - **The Debug Console** evaluates what you type in the frame chosen in the Call Stack, for ten
   seconds at most. An assignment there changes the variable for the rest of the run. Breakpoints
-  don't stop what you type.
+  don't stop what you type. What you type means what it would on the line where the script stopped:
+  a variable set further down isn't there yet. In a block, a variable around it that the block
+  doesn't use is refused (`variable-not-captured`): choose the frame it belongs to in the Call Stack.
 - **Errors:** the script stops where an error is raised that nothing rescues. **Raised
   Errors**, under Breakpoints, stops at the rescued ones too.
 - `debugger()` in the script stops there, as a breakpoint does.

@@ -22,7 +22,13 @@ import name from "path" with { type: "json" }
 From a `.kup` module, `import { ... }` binds the names it lists, each under its own name or the
 one after `as`. `import name from "./module.kup"`, without braces, is the same as
 `import { name } from ...`. A name the module doesn't export is a `NameError` that lists the
-names it does export. An imported name that is also a variable of the importing file is the
+names it does export.
+
+An imported name is used as any other: a function is called by its bare name, and a variable
+gives its value, a lambda too (`add.call(2)`). One thing differs, as the importing file can't
+tell which of the two it is: `size -1` passes `-1` to `size`, so write `size - 1`.
+
+An imported name that is also a variable of the importing file is the
 compile error `import-collision`.
 
 From any other file, the import gives the file's one value, named without braces:

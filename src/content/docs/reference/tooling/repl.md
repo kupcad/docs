@@ -40,7 +40,18 @@ line calls an `export_*`.
 - **Shapes** are made when they are needed, as in a script: a line that makes one shows
   `#<Solid>` at once, and asking for its `volume` builds it.
 - **Imports** are read from beside the script, or from the current folder without one. A file is
-  read once: after an edit, start the session again.
+  read once: after an edit, `.reset` reads it again.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `.vars` | Shows what has a name: variables with their values, functions, classes and modules. |
+| `.reset` | Starts again: what you typed is gone, and the script is read and run as it is now, with the same options. |
+| `.help` | Shows the commands. |
+| `.exit` | Ends the session, as <kbd>Ctrl</kbd>+<kbd>D</kbd> on an empty line does. |
+
+A script that fails after a `.reset` leaves the session open: fix it and type `.reset` again.
 
 ## Typing
 
@@ -49,10 +60,12 @@ line calls an `export_*`.
 - Pasted code runs as it does in a script: a chain's next line may begin with its dot. An empty
   line ends the chain, which it doesn't in a script.
 - <kbd>↑</kbd> and <kbd>↓</kbd> bring back lines typed before, for this session only.
+- <kbd>Home</kbd> and <kbd>End</kbd>, or <kbd>Ctrl</kbd>+<kbd>A</kbd> and <kbd>Ctrl</kbd>+<kbd>E</kbd>,
+  go to the line's start and end. <kbd>Ctrl</kbd>+<kbd>W</kbd> deletes the word before the cursor,
+  <kbd>Ctrl</kbd>+<kbd>U</kbd> all before it. (On Windows the console's own keys edit the line.)
 - <kbd>Ctrl</kbd>+<kbd>C</kbd> stops the line that runs, or drops what is typed. The session goes
   on. A few operations (a sketch's `offset`, reading a file) stop only once they are done: press
   it again after two seconds to end the session instead. On Windows it ends the session at once.
-- `.help` shows the commands. `.exit` or <kbd>Ctrl</kbd>+<kbd>D</kbd> on an empty line ends the session.
 - A line that calls `debugger` opens the debugger, whose `.step` goes on line by line.
 
 An error ends its line, not the session. What the line did before the error stays done. The places
