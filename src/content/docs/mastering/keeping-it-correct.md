@@ -101,6 +101,10 @@ Rescue only what you have an answer for; anything else should stop the build, lo
 
 ## The debugger
 
+In VS Code, click beside a line number and press F5: the script stops there, and shows its
+variables beside it. [Debugger](/reference/tooling/debugger/) has the rest. The same can be done in a
+terminal.
+
 When a number comes out wrong and you can't see why, stop the script there and look.
 `debugger()` on a line pauses `kupcad build` (with `--watch` or not) when it runs in a terminal,
 and gives a prompt where you can read any variable, evaluate any expression and go on line by

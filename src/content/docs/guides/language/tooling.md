@@ -64,6 +64,10 @@ what a method takes when you hover, completes names, and jumps to a definition. 
 beside the script shows the model, its parameters and the run's output; a problem in the list
 under it takes you to the line.
 
+To see why a number comes out wrong, click beside a line number in VS Code and press F5: the script
+stops at that line, shows its variables, and goes on line by line with F10
+([Debugger](/reference/tooling/debugger/)).
+
 ## Reading an error
 
 ```text
@@ -78,6 +82,6 @@ made inside a method lists the method too, innermost first.
 
 [Command line](/reference/tooling/cli/) · [Lint rules](/reference/tooling/lint-rules/) ·
 [Formatter](/reference/tooling/formatter/) · [Tests](/reference/language/tests/) ·
-[Language server](/reference/tooling/language-server/)
+[Language server](/reference/tooling/language-server/) · [Debugger](/reference/tooling/debugger/)
 
 Next: [Coming from Ruby or OpenSCAD](/guides/language/coming-from/).

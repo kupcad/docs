@@ -241,6 +241,9 @@ Pauses the script and opens an interactive prompt on stderr, when `kupcad build`
 the language server, the viewport, the browser) it does nothing, so a forgotten breakpoint
 never stalls a build or an editor.
 
+In VS Code, a script run under the [debugger](/reference/tooling/debugger/) stops there as at a
+breakpoint.
+
 At the prompt, an expression is evaluated in place, and these commands are available:
 
 | Command | Short | Does |

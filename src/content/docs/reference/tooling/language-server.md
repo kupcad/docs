@@ -44,7 +44,8 @@ Hovers and the preview read a run of the document. Every run:
   and the editor shows a message saying why;
 - sees [`CAD.preview?`](/reference/geometry/engine-settings/) as `true`, so a script can leave out
   detail only an export needs;
-- treats `debugger()` as a no-op.
+- treats `debugger()` as a no-op (the [debugger](/reference/tooling/debugger/) runs the script
+  apart from the preview).
 
 Hovers read the preview's run of the document, or run it once as the preview does, and every
 hover reads that run until something is edited. The preview runs once typing pauses (for

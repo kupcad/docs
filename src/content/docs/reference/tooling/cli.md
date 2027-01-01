@@ -265,6 +265,15 @@ clients pass, is accepted). Editors start it themselves. `--viewport-origin` let
 besides VS Code's webviews. `--memory-limit` holds every preview to that much script memory, as
 `build` takes it. See [Language server](/reference/tooling/language-server/).
 
+## kupcad dap
+
+```sh
+kupcad dap [--memory-limit <size>] [--trace requests|values]
+```
+
+Runs a script under an editor's debugger, over the Debug Adapter Protocol on stdin and stdout.
+VS Code's extension starts it. See [Debugger](/reference/tooling/debugger/).
+
 ## kupcad version
 
 ```sh
