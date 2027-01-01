@@ -82,8 +82,7 @@ viewer. To keep another way to start, add a configuration to `.vscode/launch.jso
 | | `"defaults"` | The script's own defaults. |
 | | an object | These values, by parameter name. |
 
-Restart runs the script again with the values its session began with. To take new values from the
-viewer, stop the session and press F5.
+Restart runs the script again, with the values the viewer has by then.
 
 Nothing else is taken: which `kupcad` runs and how much memory it may hold are the extension's
 settings, so a project you open can't choose them. The debugger is off in a folder you haven't
@@ -96,11 +95,12 @@ trusted.
 stdout, for an editor to start.
 
 ```sh
-kupcad dap [--memory-limit <size>] [--trace requests|values]
+kupcad dap [-p name=value]... [-P file.json]... [--memory-limit <size>] [--trace requests|values]
 ```
 
 Start it in the project's folder. A `launch` request takes `program`, an absolute path, and
-`params`, an object of parameter values; `noDebug` runs the script without stopping.
+`params`, an object of parameter values; `noDebug` runs the script without stopping. `-p` and `-P`
+give values as [`kupcad run`](/reference/tooling/cli/) takes them, and the launch's win over them.
 
 - What the script prints comes as `output` events. Past 1 MB in a second the rest is left out, and a
   note says how much.

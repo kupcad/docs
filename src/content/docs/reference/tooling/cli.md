@@ -268,11 +268,12 @@ besides VS Code's webviews. `--memory-limit` holds every preview to that much sc
 ## kupcad dap
 
 ```sh
-kupcad dap [--memory-limit <size>] [--trace requests|values]
+kupcad dap [-p name=value]... [-P file.json]... [--memory-limit <size>] [--trace requests|values]
 ```
 
 Runs a script under an editor's debugger, over the Debug Adapter Protocol on stdin and stdout.
-VS Code's extension starts it. See [Debugger](/reference/tooling/debugger/).
+VS Code's extension starts it. `-p` and `-P` give parameters values as `run` takes them; a value the
+editor's launch gives wins. See [Debugger](/reference/tooling/debugger/).
 
 ## kupcad version
 
