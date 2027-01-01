@@ -37,8 +37,6 @@ line calls an `export_*`.
 
 - **Variables, functions, classes and modules** stay for the lines after. A class or module can be
   opened again to add to it, nested ones too.
-- A `def` is called with its parentheses, `area(3)` or `reset()`: its bare name alone shows the
-  function instead of calling it.
 - **Shapes** are made when they are needed, as in a script: a line that makes one shows
   `#<Solid>` at once, and asking for its `volume` builds it.
 - **Imports** are read from beside the script, or from the current folder without one. A file is
