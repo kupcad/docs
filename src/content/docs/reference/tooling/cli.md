@@ -19,12 +19,14 @@ kupcad fmt --write .                               # format them
 |---|---|
 | [`build`](#kupcad-build) | Runs a script and exports its model. |
 | [`run`](#kupcad-run) | Runs a script for what it prints, writing no model. |
+| [`repl`](#kupcad-repl) | Runs code typed line by line, printing each value. |
 | [`test`](#kupcad-test) | Runs the test blocks of scripts. |
 | [`check`](#kupcad-check) | Reports syntax errors, compile errors and lint findings. |
 | [`fmt`](#kupcad-fmt) | Formats scripts. |
 | [`doc`](#kupcad-doc) | Prints a script's parameters and metadata as JSON. |
 | [`pkg`](#kupcad-pkg) | Manages dependencies. |
 | [`lsp`](#kupcad-lsp) | Starts the language server. |
+| [`dap`](#kupcad-dap) | Starts the debug adapter. |
 | [`version`](#kupcad-version) | Prints the version. |
 | [`dev`](#kupcad-dev) | Compiler and VM tools. |
 
@@ -132,6 +134,17 @@ that isn't closed) fails the run as it would a build. An Array or an Assembly of
 but not evaluated, so a kernel error in one waits for `kupcad build`. The script can still write
 files itself with `export_*`. Takes `-p`, `-P`, `--memory-limit`, `--errors` and
 [`--watch`](#watching-for-changes) as `build` does.
+
+## kupcad repl
+
+```sh
+kupcad repl [file.kup] [-p name=value]... [-P file.json]... [--memory-limit <size>] [--timeout <time>]
+```
+
+Runs what is typed line by line and prints each value, with what the script defines if one is
+named. `-p`, `-P` and the limits are as `run` takes them, and each line has the time limit to
+itself. Lines piped in are run to their end. See
+[Interactive session](/reference/tooling/repl/).
 
 ## kupcad test
 

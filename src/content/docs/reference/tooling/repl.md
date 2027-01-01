@@ -1,0 +1,72 @@
+---
+title: Interactive session
+description: kupcad repl runs KupCAD code line by line and prints each value, on its own or with a script loaded.
+sidebar:
+  order: 7
+---
+
+`kupcad repl` runs what you type, line by line, and prints each value. Use it to try the
+language, or to ask a finished script questions: a volume, a size, what a function returns.
+
+```text
+$ kupcad repl bracket.kup -p width=80
+KupCAD session. .help shows the commands, .exit ends it.
+> width
+80
+> part.volume
+1600
+> def area(h)
+..   width * h
+.. end
+nil
+> area(3)
+240
+```
+
+With a script, the script runs first, as [`kupcad run`](/reference/tooling/cli/#kupcad-run) runs
+it, and its variables, functions, classes and modules are there to use. Without one, the session
+starts empty.
+
+:::note
+The session is not the model. What you type is in no file and is gone when the session ends:
+copy what you want to keep into your script. Nothing is drawn, and nothing is written unless a
+line calls an `export_*`.
+:::
+
+## What stays from line to line
+
+- **Variables, functions, classes and modules** stay for the lines after. A class or module can be
+  opened again to add to it, nested ones too.
+- A `def` is called with its parentheses, `area(3)` or `reset()`: its bare name alone shows the
+  function instead of calling it.
+- **Shapes** are made when they are needed, as in a script: a line that makes one shows
+  `#<Solid>` at once, and asking for its `volume` builds it.
+- **Imports** are read from beside the script, or from the current folder without one. A file is
+  read once: after an edit, start the session again.
+
+## Typing
+
+- A line that isn't finished (a `def` without its `end`, an open bracket or string) is continued
+  at the `..` prompt. A method chain goes on only if the line ends with its dot.
+- <kbd>↑</kbd> and <kbd>↓</kbd> bring back lines typed before, for this session only.
+- <kbd>Ctrl</kbd>+<kbd>C</kbd> stops the line that runs, or drops what is typed. The session goes
+  on. A few operations (a sketch's `offset`, reading a file) stop only once they are done. On
+  Windows it ends the session.
+- `.help` shows the commands. `.exit` or <kbd>Ctrl</kbd>+<kbd>D</kbd> ends the session.
+
+An error ends its line, not the session. What the line did before the error stays done. The places
+in errors count the script's lines first, then the lines typed.
+
+`--timeout` and `--memory-limit` are as `run` takes them, and each line has the time limit to
+itself.
+
+## Piped in
+
+Without a terminal it reads lines to their end, with no prompts:
+
+```sh
+echo 'part.volume' | kupcad repl bracket.kup
+```
+
+Values and what the script prints go to stdout, errors to stderr. It exits 0 even when a line
+failed, and 1 when the script did.
