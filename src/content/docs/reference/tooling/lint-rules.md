@@ -191,7 +191,8 @@ cube(5).project    # the brep engine can't project solids yet
 
 A method, or `+`, `-` or `&`, used on a kind of shape that doesn't have it, which fails when the
 script runs. An error by default. A method of the script's own on an object of its own is never
-flagged.
+flagged, nor is a variable that may hold another kind of value there: one that only a branch or a
+loop sets, say.
 
 ```kupcad frame="none"
 hook = line([0, 0], [10, 0])
