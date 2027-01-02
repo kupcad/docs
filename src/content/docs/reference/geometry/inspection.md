@@ -198,8 +198,14 @@ solid.min_gap(other, search_length)
 ```
 
 The shortest distance between two solids, however far apart. With `search_length`, it looks only
-that far, which costs less: a wider gap answers `search_length`. 0 when they touch or overlap,
-`Infinity` when either is empty.
+that far, which costs less: a wider gap answers `search_length`. 0 when they touch or overlap, one
+inside the other's material too; a part in a hollow has the distance to its wall. `Infinity` when
+either is empty.
+
+The mesh engine measures between the triangles of curved parts, so a snug fit can read wider or
+narrower than it is by what the polygons miss. The
+[B-Rep engine](/reference/geometry/engine-settings/) measures the exact surfaces: a shaft of radius
+9.98 in a hole of radius 10 has a gap of 0.02.
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
