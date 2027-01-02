@@ -193,7 +193,7 @@ for the code. The editor gets it as the diagnostic's code, `kupcad check --forma
 | `misplaced-splat` | A `*` or `**` outside an array, a map or a call's arguments. |
 | `outside-loop` | A `break` or `next` outside a loop or block, or a `break` in a lambda. |
 | `outside-method` | A `yield`, `block_given?` or `super` outside a method. |
-| `variable-not-captured` | At a debugger's pause: a variable, or `self`, read in a block that doesn't use it. |
+| `variable-not-captured` | At a debugger's pause: a variable, or `self`, read in a block that doesn't use it; or a variable outside a class or module body, assigned in the body. |
 | `invalid-attribute` | An `attr_reader`, `attr_writer` or `attr_accessor` given something other than a name written as a symbol or a string (`attr_reader(size)`; write `attr_reader(:size)`), or a name that is none: empty, or with anything but letters, digits and `_` in it (`attr_reader(:"a b")`, `attr_reader(:ok?)`). |
 | `invalid-test` | A [test block](/reference/language/tests/) somewhere other than the top level of a file (inside a `def`, a class, a block or a branch), a `test(...)` without a block, or one without a name written as a string literal and a block that takes no parameters, with an empty name (`test("") do`), with an argument after the name other than `skip:`, or with a `break` straight in its body (use `next` or `return` to leave a test). |
 | `builtin-redefined` | A built-in, such as `cube`, assigned or redefined. |
