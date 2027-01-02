@@ -186,4 +186,5 @@ given as a percentage, is the enclosing viewport's. Nothing is clipped.
 | Points a DXF's blocks place (vertices, centres, ends) | 8 million |
 | Elements an SVG's `use`s draw | 1 million |
 | What `use`s read again of the file | 64 MiB |
+| What an SVG's `<style>` rules read to style its elements | 1 GiB |
 | Nesting of SVG elements and `use`s | 256 |
