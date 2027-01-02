@@ -59,6 +59,7 @@ Division and `%` by zero are a `ZeroDivisionError`. See [Operators](/reference/l
 | Limit | Value | Past it |
 |---|---|---|
 | `segments`, `sides` and `slices` of a shape, and `CAD.config`'s resolution | 0 to 2,048 | `ValueError` |
+| Slices a whole twist (`extrude(twist:)`, `helix`) is cut into | 2,048 | `ValueError` when `slices:` asks for more; [fewer a turn](/reference/geometry/sweeps/#slices-in-a-long-twist) with a warning when the resolution does |
 | Vertices one operation produces, a Solid's or a Sketch's, and those of the Sketches one union or difference takes together | 5 million by default; [`CAD.config(max_vertices:)`](/reference/geometry/engine-settings/) sets it. Under a memory limit, no more than it has room for at 1 KiB a vertex: about 4 million under 4 GiB, 1 million in the browser | `GeometryError`: lower the resolution or simplify |
 | Copies `repeat_linear` and `repeat_polar` make | 10,000 | `ValueError` |
 | Points a `sweep` follows | 10,000 | `ValueError` |
@@ -69,6 +70,7 @@ Division and `%` by zero are a `ZeroDivisionError`. See [Operators](/reference/l
 | Arrays of shapes inside Arrays, in the model a script leaves | 64 levels | `ValueError` when it is exported |
 | Values `Range#to_a` and `Range#map` build | 10 million | `ValueError`: iterate with `each` instead |
 | Arrays `Array#combination` and `Array#product` build | 10 million | `ValueError` |
+| Items the Arrays of one `Array#combination` hold together | 100 million | `ValueError` |
 | Characters `rjust` and `ljust` add, and the width of a `%` format | 1 million | `RangeError` |
 | `CAD.config(brep: { max_newton_trials: })` | 1 to 1,000 | `ArgumentError` |
 | `CAD.config(brep: { max_marching_steps: })` | 1 to 100,000 | `ArgumentError` |

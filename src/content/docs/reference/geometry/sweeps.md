@@ -103,6 +103,16 @@ negative turn winds the other way, the mirror image of the positive one: a left-
 thread = circle(r: 1).translate(x: 3).helix(20, pitch: 2)
 ```
 
+### Slices in a long twist
+
+A whole twist, `helix`'s or `extrude`'s, is cut into at most 2,048 slices: 85 turns of 24.
+
+- `slices:` times the turns above that is a `ValueError`.
+- With `slices` 0, each turn gets fewer slices than the resolution asks for, and a warning says
+  how many. Below 5 a turn (more than 409 turns) it is a `ValueError`.
+
+For a longer thread or spring, make a piece of whole turns and repeat it with `repeat_linear`.
+
 ## loft
 
 ```kupcad frame="none"

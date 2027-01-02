@@ -321,7 +321,8 @@ a.count(value)
 a.count { |item| ... }
 ```
 
-How many items there are, how many equal `value`, or how many make the block truthy.
+How many items there are, how many equal `value` (`count(nil)` counts the `nil`s), or how many make
+the block truthy.
 **Returns:** `Number`.
 
 ```kupcad
@@ -470,7 +471,8 @@ Array.
 **Returns:** `Array` of Arrays.
 
 **Raises:** `ArgumentError` when `size` isn't a whole number of 0 or more, `TypeError` when one
-of `others` isn't an Array, `ValueError` when the result would hold more than 10,000,000 Arrays.
+of `others` isn't an Array, `ValueError` when the result would hold more than 10,000,000 Arrays, or a
+`combination`'s Arrays more than 100,000,000 items together.
 
 ### to_h
 
