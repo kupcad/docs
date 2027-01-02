@@ -192,6 +192,10 @@ end
 puts Spur::TEETH # 24
 ```
 
+A plain variable assigned in the body is the body's alone: its methods don't see it, and it is gone
+after the body's `end` (see [Scopes](/reference/language/variables/#scopes)). Use a constant, or
+`@@name` for a value that changes.
+
 ## Modules
 
 ```kupcad frame="none"

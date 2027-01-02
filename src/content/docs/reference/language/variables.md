@@ -54,6 +54,25 @@ add.call(10)
 puts total # 16
 ```
 
+**A class or module body keeps its variables to itself.** It reads the variables around it, and
+what it assigns is its own, gone at the body's `end`. Its blocks see those variables; its methods
+don't. A value the methods need is a [constant or an `@@` variable](/reference/language/classes-and-modules/#constants-and-the-class-body):
+
+```kupcad
+width = 20
+
+class Plate
+  width = 5              # the body's own, not the script's
+  HOLES = width * 2      # a constant, read by the methods
+  def holes = HOLES
+  def script_width = width   # a method sees the script's, not the body's
+end
+
+puts width                   # 20
+puts Plate.new.holes         # 10
+puts Plate.new.script_width  # 20
+```
+
 **Each file has its own top level.** An imported file's variables are its own; see
 [Imports and exports](/reference/language/imports/).
 
