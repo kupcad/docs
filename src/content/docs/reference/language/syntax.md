@@ -80,7 +80,9 @@ answers a question (`empty?`) or one that changes its receiver. See
 [Variables and scope](/reference/language/variables/) for what each kind of name can see.
 
 The names of built-ins (`cube`, `puts`, `text`, `params`, `Solid`, `Math` and the rest) can't
-be assigned or redefined: `cube = 5` is the compile error `builtin-redefined`.
+be assigned or redefined: `cube = 5` is the compile error `builtin-redefined`, as are
+`cube, x = 1, 2`, `for cube in list`, `rescue => cube` and `import { part as cube }`. A
+parameter may have a built-in's name, and hides the built-in in its own body.
 
 ## Keywords
 

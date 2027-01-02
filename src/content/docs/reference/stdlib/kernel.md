@@ -282,4 +282,5 @@ the prompt says the line it stopped at.
 | `yield`, `block_given?` | [Blocks and lambdas](/reference/language/blocks-and-lambdas/) |
 
 The built-in names can't be assigned or redefined: `cube = 5` is the compile error
-`builtin-redefined`.
+`builtin-redefined`, as is any other form that gives the name to something else (see
+[Syntax](/reference/language/syntax/)).

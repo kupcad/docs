@@ -128,7 +128,8 @@ unset, as if it weren't passed.
 ## Your own errors
 
 Subclass `StandardError` (the built-in error classes are the only built-in classes that can be
-subclassed). `raise Klass, "message"` passes the message to `initialize`; a class with its own
+subclassed), under a name of your own: `ValueError` and the rest are taken, in a module too.
+`raise Klass, "message"` passes the message to `initialize`; a class with its own
 `initialize` passes a message on with `super(message)`.
 
 ```kupcad
@@ -196,7 +197,7 @@ for the code. The editor gets it as the diagnostic's code, `kupcad check --forma
 | `variable-not-captured` | At a debugger's pause: a variable, or `self`, read in a block that doesn't use it; or a variable outside a class or module body, assigned in the body. |
 | `invalid-attribute` | An `attr_reader`, `attr_writer` or `attr_accessor` given something other than a name written as a symbol or a string (`attr_reader(size)`; write `attr_reader(:size)`), or a name that is none: empty, or with anything but letters, digits and `_` in it (`attr_reader(:"a b")`, `attr_reader(:ok?)`). |
 | `invalid-test` | A [test block](/reference/language/tests/) somewhere other than the top level of a file (inside a `def`, a class, a block or a branch), a `test(...)` without a block, or one without a name written as a string literal and a block that takes no parameters, with an empty name (`test("") do`), with an argument after the name other than `skip:`, or with a `break` straight in its body (use `next` or `return` to leave a test). |
-| `builtin-redefined` | A built-in, such as `cube`, assigned or redefined. |
+| `builtin-redefined` | A built-in, such as `cube` or `ValueError`, assigned or redefined. |
 | `import-collision` | An import named like a variable of the file. |
 | `export-before-definition` | An `export` of a name the file sets only further down (`export { w }` above `w = 1`): an export reads its names where it stands, so move it below them. |
 | `used-before-definition` | A name the top level reads where only a line further down sets it (`puts(w)` above `w = 1`), outside a loop, a method or a block, which may run after it. |

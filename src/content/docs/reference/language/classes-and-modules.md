@@ -302,5 +302,6 @@ end
 Bracket.new(width: 40).solid.translate(z: 5)
 ```
 
-The error classes are the exception: subclass `StandardError` to raise your own (see
-[Errors](/reference/language/errors/#your-own-errors)).
+The error classes can be subclassed: subclass `StandardError` to raise your own (see
+[Errors](/reference/language/errors/#your-own-errors)). They can't be reopened or assigned:
+`class StandardError` and `ValueError = 3` are `builtin-redefined`.
