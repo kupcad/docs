@@ -182,38 +182,21 @@ end
 
 ## Doc comments
 
-```kupcad frame="none"
-# @doc What the method does
-#   (a line indented past its # continues it)
-# @param name What the parameter is
-# @return What it gives back
-# @example
-#   the lines of an example
-def name(...)
-```
-
-A `def` at the top level of a file, or in a class or module (listed as `Nut#solid`, a class method as `Nut.sizes`), is documented by the comment lines right above it, with
-nothing but blank space between them and the `def`: `# @doc` says what it does, `# @param name`
-describes a parameter, `# @return` (or `@returns`) what it gives back, and `# @example` holds the
-lines under it. A plain comment documents nothing. The editor's hover shows the block on the
-`def` and on each call of it, with the signature read from the `def` (`bolt(len, thread: …)`: a
-keyword parameter with its colon, one with a default followed by `…`), and
-[`kupcad doc`](/reference/tooling/cli/#kupcad-doc) lists it under `functions`.
+The comment lines right above a `def` document it, once they are tagged:
 
 ```kupcad
 # @doc A bolt along -z, its head on z = 0.
-#   The thread is cosmetic unless asked for.
-# @param len The length under the head
-# @param thread Whether to cut a real thread
-# @return A Solid
-# @example
-#   bolt(10, thread: true)
-def bolt(len, thread: false)
+# @param len [Number] The length under the head
+# @return [Solid] The bolt
+def bolt(len)
   cylinder(r: 3, h: len)
 end
 
 puts bolt(10).bbox.z_size   # 10
 ```
+
+The editor shows them on hover, and `kupcad doc` lists them.
+[Doc comments](/reference/language/doc-comments/) has every tag and how types are written.
 
 ## Recursion
 

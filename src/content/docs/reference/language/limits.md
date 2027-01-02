@@ -2,7 +2,7 @@
 title: Limits
 description: Every fixed limit of the language, the built-ins, the files a script reads and the hosts it runs in, and what happens past each.
 sidebar:
-  order: 12
+  order: 13
 ---
 
 KupCAD's limits are fixed, the same on every platform, and set far above what a model needs.

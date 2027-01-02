@@ -248,9 +248,10 @@ kupcad doc <file.kup>
 
 Prints the script's `# @title`, `# @description` and `# @author` comments (those above its first
 statement), its parameters, and its documented methods (`functions`: each top-level `def` with a
-[doc comment](/reference/language/methods/#doc-comments), its name, line, signature, `doc`,
+[doc comment](/reference/language/doc-comments/), its name, line, signature, `doc`,
 `params`, `returns` and `example`) as JSON, without running it, for a host to build controls
-from. It takes one file; anything more is an error. See
+from. A documented parameter has its `name`, its `types` (`["String", "nil"]`, empty when the
+comment names none) and its `description`; `returns` has `types` and `description`. It takes one file; anything more is an error. See
 [Parameters](/reference/inputs/parameters/#kupcad-doc).
 
 ## kupcad pkg

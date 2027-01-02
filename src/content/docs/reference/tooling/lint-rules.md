@@ -33,6 +33,7 @@ its id: `"off"`, `"info"`, `"warning"` or `"error"`.
 | [`self-subtraction`](#self-subtraction) | warning | A shape subtracted from itself. |
 | [`param-order`](#param-order) | warning | A `param` read before it is defined, or defined where a host can't find it. |
 | [`unused-param`](#unused-param) | warning | A `param` defined on its own line and never read. |
+| [`doc-comment`](#doc-comment) | warning | A doc comment that doesn't fit the method under it. |
 | [`unknown-keyword`](#unknown-keyword) | **error** | A keyword a built-in doesn't take. |
 | [`segments-as-sides`](#segments-as-sides) | warning | `segments:` 3 to 8 on a cylinder or circle. |
 | [`brep-unsupported`](#brep-unsupported) | warning | Something the B-Rep engine can't do yet, after `engine: :brep`. |
@@ -127,6 +128,22 @@ is `unused-variable`'s to report.
 ```kupcad frame="none"
 param(:width, default: 5)   # defined but never read
 cube(1)
+```
+
+### doc-comment
+
+A [doc comment](/reference/language/doc-comments/) that doesn't fit the `def` under it: a
+`# @param` for a parameter the method doesn't have, a parameter left out when others are described
+(a `&block`, and a name starting with `_`, may be), a type in brackets that is no class of KupCAD's,
+the script's or its imports', or a `# @return` type when the last line surely gives something else.
+
+```kupcad frame="none"
+# @param lenght [Number] How long     # 'lenght' isn't a parameter of bolt
+# @param d [Nubmer] How wide          # Unknown type 'Nubmer'
+# @return [Sketch] The bolt           # bolt's last line gives a value of class Solid
+def bolt(length, d)
+  cylinder(d: d, h: length)
+end
 ```
 
 ### unknown-keyword

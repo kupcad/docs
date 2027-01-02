@@ -106,9 +106,9 @@ variables beside it. [Debugger](/reference/tooling/debugger/) has the rest. The 
 terminal.
 
 When a number comes out wrong and you can't see why, stop the script there and look.
-`debugger()` on a line pauses `kupcad build` (with `--watch` or not) when it runs in a terminal,
-and gives a prompt where you can read any variable, evaluate any expression and go on line by
-line:
+`debugger()` on a line pauses `kupcad run` and `kupcad build` (with `--watch` or not) in a
+terminal, and gives a prompt where you can read any variable, evaluate any expression and go on
+line by line:
 
 ```kupcad
 width = 40
@@ -161,7 +161,7 @@ An assignment at the prompt changes the variable for the rest of the run, which 
 to try another value without editing the file. An expression that raises an error only prints
 it: the script stays paused, and the build carries on when you continue.
 
-Anywhere no one could answer the prompt (the editor's preview, the playground, `kupcad run`,
+Anywhere no one could answer the prompt (the editor's preview, the playground,
 a pipe in CI) `debugger()` does nothing, so one left in a script never stalls a build. There,
 `puts` and `.inspect` are the tools: `puts section.bbox.inspect` after a suspicious line says
 what the sketch has become.
@@ -195,7 +195,7 @@ failed assertion, or any other error, fails its own test and the next one runs; 
 reports each and exits 1 when one failed, so the step fits next to `check` and `fmt --check` in
 [the CI recipe](/recipes/parts-list-in-ci/). In the editor, a `Run test` button above each block
 runs it in a terminal. Document what the library exports with a
-[`# @doc` comment](/reference/language/methods/#doc-comments) above each `def`: the hover shows
+[`# @doc` comment](/reference/language/doc-comments/) above each `def`: the hover shows
 it to whoever calls the method. Test what the users of the library depend on:
 that a hole goes through, that a thread's major diameter is what the parameter says, that a
 gear's pitch radius matches its module and teeth.

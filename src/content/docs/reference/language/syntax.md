@@ -23,9 +23,8 @@ width = 40 # the plate's width
 ```
 
 A comment is a comment wherever it is, whatever its text. Two kinds are also read by the tools:
-`kupcad doc` reads the `# @title`, `# @description` and `# @author` comments above a script's
-first statement into its metadata (see [Parameters](/reference/inputs/parameters/#script-metadata)),
-and comments that start with `kupcad:` hide lint findings (see
+[doc comments](/reference/language/doc-comments/), whose tags name a script (`# @title`) and describe
+a method (`# @param`), and comments that start with `kupcad:`, which hide lint findings (see
 [Lint rules](/reference/tooling/lint-rules/)).
 
 ```kupcad

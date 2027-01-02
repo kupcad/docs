@@ -236,8 +236,8 @@ puts n                                                         # 333833500
 debugger()
 ```
 
-Pauses the script and opens an interactive prompt on stderr, when `kupcad build` (with
-`--watch` or not) runs from a terminal. Anywhere no one could answer it (piped input, `kupcad run`,
+Pauses the script and opens an interactive prompt on stderr, when `kupcad run` or
+`kupcad build` (with `--watch` or not) runs from a terminal. Anywhere no one could answer it (piped input,
 the language server, the viewport, the browser) it does nothing, so a forgotten breakpoint
 never stalls a build or an editor.
 
