@@ -43,7 +43,8 @@ through methods.
 
 In a class body, `attr_reader :a, :b` defines methods that read the fields `@a` and `@b`,
 `attr_writer` methods that assign them (`obj.a = 1`), and `attr_accessor` both. Compound
-assignment works through them: `obj.a += 1`. The names are written as symbols or strings:
+assignment works through them: `obj.a += 1` reads what `obj.a` gives, by a `def a` of the class's
+own too, and assigns with `a=`. The names are written as symbols or strings:
 the methods are defined while the script compiles, so a name can't be computed
 (`attr_reader(size)` is the error `invalid-attribute`). A name is made of letters, digits and
 `_`, as a variable's is: an empty one, or one with a space or a `?` in it
